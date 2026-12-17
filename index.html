@@ -445,8 +445,8 @@ function previewExamDraft(){
  const form=document.getElementById('examCreateForm');if(!form)return;
  const questions=collectExamQuestions();if(!questions)return;
  const title=form.elements.title.value.trim();if(title.length<3){alert('Enter an exam title before previewing.');form.elements.title.focus();return}
- const list=questions.map((q,i)=>(i+1)+'. '+q.text+' ('+q.points+' marks)\\n'+q.choices.map((o,j)=>String.fromCharCode(65+j)+'. '+o).join('\\n')).join('\\n\\n');
- alert('EXAM PREVIEW\\n\\n'+title+'\\n'+questions.length+' questions · '+questions.reduce((s,q)=>s+q.points,0)+' marks\\n\\n'+list);
+ const list=questions.map((q,i)=>(i+1)+'. '+q.text+' ('+q.points+' marks)\n'+q.choices.map((o,j)=>String.fromCharCode(65+j)+'. '+o).join('\n')).join('\n\n');
+ alert('EXAM PREVIEW\n\n'+title+'\n'+questions.length+' questions · '+questions.reduce((s,q)=>s+q.points,0)+' marks\n\n'+list);
 }
 async function createAcademyExam(event){
  event.preventDefault();
