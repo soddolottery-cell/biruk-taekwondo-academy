@@ -95,6 +95,76 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
 
 
 .exam-summary{margin-bottom:20px}.exam-create{margin-bottom:22px}.exam-form{display:grid;gap:14px;margin-top:18px}.exam-form label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#566277}.exam-form input,.exam-form textarea,.exam-form select{width:100%;padding:11px 12px;background:#fff;color:#25334a;border:1px solid #dfe4eb;border-radius:10px;font:inherit;font-weight:450}.exam-form textarea{resize:vertical}.exam-form small{font-size:10px;font-weight:450}.exam-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.exam-form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.exam-list{display:grid;gap:13px}.exam-list>h2{font-size:18px;margin:8px 0}.exam-card{display:grid;gap:15px}.exam-card h3{font-size:15px;margin:0 0 5px}.exam-card p{font-size:11px;color:#8792a4;margin:0}.exam-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.exam-meta span{font-size:11px;color:#647187}.exam-meta b{display:block;font-size:10px;color:#9aa4b3;margin-bottom:4px}.exam-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #edf0f4;padding-top:12px}.exam-actions .row-action{font-size:11px}@media(max-width:650px){.exam-form-grid{grid-template-columns:1fr}.exam-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-form-actions{align-items:flex-start;flex-direction:column}.exam-form-actions .btn{width:100%}}
+
+/* Simplified professional exam authoring experience */
+.exam-create{padding:clamp(20px,3vw,30px);margin-bottom:24px}
+.exam-builder-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:22px;border-bottom:1px solid #edf0f4}
+.exam-builder-heading h2{font-size:21px;margin:12px 0 4px;letter-spacing:-.03em}
+.exam-builder-heading p{font-size:12px;color:#8893a4;margin:0}
+.exam-type-pill{background:#f5f7fa;color:#6f7c90;border:1px solid #e8ecf2;border-radius:20px;padding:7px 12px;font-size:10px;font-weight:750;white-space:nowrap}
+.exam-form{gap:0;margin-top:0}
+.exam-step{padding:24px 0;border-bottom:1px solid #edf0f4}
+.exam-step-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.exam-step-title>span{width:32px;height:32px;border-radius:10px;background:#f8f0df;color:#9e7626;display:grid;place-items:center;font-size:11px;font-weight:850}
+.exam-step-title div{display:grid;gap:3px}
+.exam-step-title b{font-size:14px;color:#25334a}
+.exam-step-title small{font-size:10px;color:#98a2b1;font-weight:450}
+.question-total{margin-left:auto!important;background:#f5f7fa;border-radius:20px;padding:7px 11px;font-size:10px;color:#68768b!important;white-space:nowrap}
+.exam-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.exam-form .exam-form-grid label,.exam-form .question-prompt-label{display:grid;gap:7px;font-size:11px;font-weight:750;color:#526076}
+.exam-form .exam-form-grid input,.exam-form .exam-form-grid textarea,.exam-form .exam-form-grid select,.exam-form .question-prompt-label textarea,.exam-form .exam-option-input,.marks-field input{min-height:42px;width:100%;border:1px solid #e0e5ed;background:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;font-weight:450;color:#243249;outline:none}
+.exam-form input:focus,.exam-form textarea:focus,.exam-form select:focus{border-color:#c79a3b;box-shadow:0 0 0 3px #c79a3b1c}
+.exam-form .span-two{grid-column:1/-1}
+.belt-select-wrap{display:none}.belt-select-wrap.is-visible{display:block}
+.field-caption{display:block;font-size:11px;font-weight:750;color:#526076;margin-bottom:8px}
+.belt-picker{display:flex;flex-wrap:wrap;gap:7px}
+.belt-choice{position:relative;cursor:pointer}
+.belt-choice input{position:absolute;opacity:0;pointer-events:none}
+.belt-choice span{display:block;border:1px solid #e1e6ee;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:750;color:#657186;background:#fff}
+.belt-choice input:checked+span{border-color:#c79a3b;background:#fbf5e8;color:#87621e}
+.belt-select-wrap>small{display:block;font-size:10px;margin-top:7px}
+.question-builder{display:grid;gap:14px}
+.exam-question-card{border:1px solid #e7ebf1;background:#fbfcfe;border-radius:15px;padding:17px}
+.exam-question-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.exam-question-number{display:flex;align-items:center;gap:10px}
+.question-number{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#14213a;color:#fff;font-size:11px;font-weight:850}
+.exam-question-number b{display:block;font-size:12px;color:#25334a}
+.exam-question-number small{display:block;font-size:10px;color:#96a0af;margin-top:2px}
+.remove-question-btn,.remove-option-btn{border:0;background:transparent;color:#a0a9b6;font-size:10px;cursor:pointer;padding:6px 8px;border-radius:7px}
+.remove-question-btn:hover,.remove-option-btn:hover{background:#fff0f0;color:#b64a4a}
+.question-prompt-label{display:grid;gap:7px;font-size:11px;font-weight:750;color:#526076}
+.options-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:15px 0 9px}
+.options-heading b{font-size:11px;color:#526076}.options-heading small{font-size:9px;color:#99a3b2}
+.exam-options-list{display:grid;gap:8px}
+.exam-option-row{display:flex;align-items:center;gap:8px}
+.correct-answer-choice{flex:0 0 32px;cursor:pointer}
+.correct-answer-choice input{position:absolute;opacity:0}
+.correct-answer-choice span{width:29px;height:29px;border-radius:9px;border:1px solid #dfe4ec;background:#fff;color:#8290a4;display:grid;place-items:center;font-size:10px;font-weight:800}
+.correct-answer-choice input:checked+span{background:#eaf7f1;border-color:#9bd5bf;color:#16845b}
+.exam-option-input{flex:1}
+.remove-option-btn{font-size:17px}
+.exam-question-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.text-action{border:0;background:transparent;color:#a27a2b;font-weight:750;font-size:10px;cursor:pointer;padding:7px 0}
+.marks-field{display:flex;align-items:center;gap:8px;color:#68758a;font-size:10px;font-weight:700}
+.marks-field input{width:70px;min-height:34px;padding:6px 8px}
+.add-question-btn{width:100%;border:1px dashed #c9b078;border-radius:11px;padding:12px;background:#fffcf5;color:#98752d;font-size:11px;font-weight:800;margin-top:12px;cursor:pointer}
+.add-question-btn:hover{background:#fbf3df}
+.exam-publish-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0 5px}
+.exam-publish-bar>div:first-child{display:grid;gap:4px}
+.exam-publish-bar b{font-size:13px;color:#25334a}
+.exam-publish-bar small{font-size:10px;color:#8b96a6}
+.exam-publish-actions{display:flex;align-items:center;gap:8px}
+.exam-form-message{font-size:11px;color:#16845b;padding-top:10px}
+.exam-library-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 12px}
+.exam-library-heading h2{font-size:18px;margin:0 0 4px}
+.exam-library-heading p{font-size:11px;margin:0}
+@media(max-width:650px){
+ .exam-create{padding:17px}.exam-builder-heading{flex-direction:column}.exam-form-grid{grid-template-columns:1fr}.exam-form .span-two{grid-column:auto}
+ .exam-step{padding:19px 0}.exam-step-title{align-items:flex-start}.question-total{font-size:9px;padding:6px 8px}
+ .exam-question-card{padding:12px}.options-heading{align-items:flex-start;flex-direction:column;gap:3px}
+ .exam-publish-bar{align-items:stretch;flex-direction:column}.exam-publish-actions{width:100%}.exam-publish-actions button{flex:1}
+ .exam-library-heading{align-items:flex-start;flex-direction:column}
+}
 </style></head><body><div class="app"><aside class="side">
   <div class="brand"><div class="logo">B</div><div><b>BIRUK ACADEMY</b><small>TAEKWONDO<br>MANAGEMENT</small></div></div>
   <div class="label">OVERVIEW</div>
@@ -277,34 +347,129 @@ let academyExams=[];
 function examDate(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleString()}
 async function loadExams(){
  const el=document.getElementById('content');
- el.innerHTML='<div class="pagehead"><div><h1>Examinations</h1><p class="muted">Create exams, manage questions and release results securely.</p></div><button class="btn" onclick="loadExams()">↻ Refresh</button></div><p class="muted">Loading examination records…</p>';
+ el.innerHTML='<div class="pagehead"><div><h1>Examinations</h1><p class="muted">Create assessments, manage questions and publish student results.</p></div><button class="btn" onclick="loadExams()">↻ Refresh</button></div><p class="muted">Loading examinations…</p>';
  try{
   const d=await apiGet('/admin/exams');academyExams=Array.isArray(d.exams)?d.exams:[];
   const cards=academyExams.map(x=>{
-   const status=String(x.status||'DRAFT').toUpperCase(),published=x.isPublished!==false&&status!=='DRAFT',canRelease=!x.resultsReleased&&Date.parse(x.closeAt||x.closesAt||'')<=Date.now();
+   const status=String(x.status||'DRAFT').toUpperCase();
+   const canRelease=!x.resultsReleased&&Date.parse(x.closeAt||x.closesAt||'')<=Date.now();
    const badgeClass=status==='CLOSED'||status==='ARCHIVED'?'inactive':'';
-   const buttons='<button class="row-action" onclick="viewExamQuestions(\''+esc(x.id)+'\')">Questions ('+Number(x.totalQuestions||x.questions?.length||0)+')</button> <button class="row-action" onclick="viewExamAttempts(\''+esc(x.id)+'\')">Attempts ('+Number(x.attemptCount||0)+')</button> '+(canRelease?'<button class="row-action" onclick="releaseExamResults(\''+esc(x.id)+'\')">Release results</button>':'');
+   const buttons='<button class="row-action" onclick="viewExamQuestions(\''+esc(x.id)+'\')">View questions</button> <button class="row-action" onclick="viewExamAttempts(\''+esc(x.id)+'\')">Attempts ('+Number(x.attemptCount||0)+')</button> '+(canRelease?'<button class="row-action" onclick="releaseExamResults(\''+esc(x.id)+'\')">Release results</button>':'');
    return '<div class="card exam-card"><div class="growth-head"><div><h3>'+esc(x.title||'Untitled examination')+'</h3><p>'+esc(x.category||'Examination')+' · '+esc(x.targetBelt||'ALL BELTS')+'</p></div><span class="status '+badgeClass+'">'+esc(status.replace(/_/g,' '))+'</span></div><div class="exam-meta"><span><b>Opens</b>'+esc(examDate(x.opensAt||x.startAt))+'</span><span><b>Due</b>'+esc(examDate(x.closesAt||x.closeAt))+'</span><span><b>Questions</b>'+Number(x.totalQuestions||0)+'</span><span><b>Attempts</b>'+Number(x.attemptCount||0)+'</span></div><div class="exam-actions">'+buttons+(x.resultsReleased?'<span class="muted">Results released</span>':'')+'</div></div>';
   }).join('');
-  el.innerHTML='<div class="pagehead"><div><h1>Examinations</h1><p class="muted">Manage online examinations and student results.</p></div><button class="btn" onclick="loadExams()">↻ Refresh</button></div><div class="grid exam-summary"><div class="card metric-card"><span class="metric-label">Total examinations</span><div class="metric">'+academyExams.length+'</div></div><div class="card metric-card"><span class="metric-label">Published</span><div class="metric">'+academyExams.filter(x=>x.isPublished!==false&&x.status!=='DRAFT').length+'</div></div><div class="card metric-card"><span class="metric-label">Student attempts</span><div class="metric">'+academyExams.reduce((n,x)=>n+Number(x.attemptCount||0),0)+'</div></div><div class="card metric-card"><span class="metric-label">Results released</span><div class="metric">'+academyExams.filter(x=>x.resultsReleased===true).length+'</div></div></div><div class="card exam-create"><div class="growth-head"><div><h2>Create an examination</h2><p>New exams are saved to the existing academy examination system.</p></div></div><form id="examCreateForm" class="exam-form"><label>Examination title<input name="title" required minlength="3" maxlength="120" placeholder="e.g. Yellow Belt Theory Test"></label><label>Description<textarea name="description" rows="2" maxlength="1000" placeholder="Instructions for students"></textarea></label><div class="exam-form-grid"><label>Opens at<input name="opensAt" type="datetime-local" required></label><label>Due date &amp; time<input name="closesAt" type="datetime-local" required></label><label>Audience<select name="targetType"><option value="ALL">All active students</option><option value="BELT_RANKS">Selected belt ranks</option></select></label><label>Belt ranks<input name="belts" placeholder="WHITE,YELLOW (if selected)"></label></div><label>Questions (JSON)<textarea name="questions" rows="8" spellcheck="false" required>[{"text":"What is the meaning of Taekwondo?","choices":["The way of the hand and foot","The way of the sword","A type of uniform","A training hall"],"correctIndex":0,"points":5}]</textarea><small class="muted">Each question needs text, 4–6 choices, correctIndex (starting at 0), and points. Keep the answer key private.</small></label><div class="exam-form-actions"><span class="muted">Only administrators can create examinations.</span><button class="btn" type="submit">Create examination</button></div><div id="examFormMessage" role="status"></div></form></div><div class="exam-list"><h2>Examination library</h2>'+(cards||'<div class="card"><p class="muted">No examinations have been created yet.</p></div>')+'</div>';
+  const totalAttempts=academyExams.reduce((n,x)=>n+Number(x.attemptCount||0),0);
+  el.innerHTML='<div class="pagehead"><div><h1>Examinations</h1><p class="muted">Create and manage academy tests in one place.</p></div><button class="btn" onclick="loadExams()">↻ Refresh</button></div>'+
+   '<div class="grid exam-summary"><div class="card metric-card"><span class="metric-label">Total examinations</span><div class="metric">'+academyExams.length+'</div></div><div class="card metric-card"><span class="metric-label">Published</span><div class="metric">'+academyExams.filter(x=>x.isPublished!==false&&x.status!=='DRAFT').length+'</div></div><div class="card metric-card"><span class="metric-label">Student attempts</span><div class="metric">'+totalAttempts+'</div></div><div class="card metric-card"><span class="metric-label">Results released</span><div class="metric">'+academyExams.filter(x=>x.resultsReleased===true).length+'</div></div></div>'+
+   '<div class="card exam-create"><div class="exam-builder-heading"><div><span class="welcome-tag">EXAM BUILDER</span><h2>Create a new examination</h2><p>Complete the details, add questions, then publish your exam.</p></div><span class="exam-type-pill">Multiple choice</span></div>'+
+   '<form id="examCreateForm" class="exam-form">'+
+   '<section class="exam-step"><div class="exam-step-title"><span>01</span><div><b>Exam details</b><small>Give your exam a clear title and schedule.</small></div></div>'+
+   '<div class="exam-form-grid"><label class="span-two">Exam title<input name="title" required minlength="3" maxlength="120" placeholder="e.g. Yellow Belt Theory Examination"></label>'+
+   '<label class="span-two">Instructions for students<textarea name="description" rows="2" maxlength="1000" placeholder="Explain what students should do before they begin."></textarea></label>'+
+   '<label>Start date &amp; time<input name="opensAt" type="datetime-local" required></label><label>End date &amp; time<input name="closesAt" type="datetime-local" required></label>'+
+   '<label>Who can take this exam?<select name="targetType"><option value="ALL">All active students</option><option value="BELT_RANKS">Selected belt levels</option></select></label>'+
+   '<div class="belt-select-wrap" id="beltSelectWrap"><span class="field-caption">Select belt levels</span><div class="belt-picker">'+['WHITE','YELLOW','GREEN','BLUE','RED','BLACK'].map(b=>'<label class="belt-choice"><input type="checkbox" name="beltRank" value="'+b+'"><span>'+b+'</span></label>').join('')+'</div><small class="muted">Only used when “Selected belt levels” is chosen.</small></div></div></section>'+
+   '<section class="exam-step"><div class="exam-step-title"><span>02</span><div><b>Build your questions</b><small>Add each question and mark its correct answer.</small></div><div class="question-total" id="questionTotal">0 questions · 0 marks</div></div>'+
+   '<div id="examQuestionBuilder" class="question-builder"></div><button type="button" class="add-question-btn" onclick="addExamQuestion()">＋ Add another question</button></section>'+
+   '<section class="exam-publish-bar"><div><b>Ready to publish?</b><small id="examPublishSummary">Add questions to prepare your exam.</small></div><div class="exam-publish-actions"><button type="button" class="btn btn-light" onclick="previewExamDraft()">Preview</button><button class="btn" id="publishExamBtn" type="submit">Publish examination →</button></div></section>'+
+   '<div id="examFormMessage" role="status" class="exam-form-message"></div></form></div>'+
+   '<div class="exam-list"><div class="exam-library-heading"><div><h2>Examination library</h2><p class="muted">Previously created academy examinations.</p></div><span class="muted">'+academyExams.length+' exams</span></div>'+(cards||'<div class="card"><p class="muted">No examinations have been created yet. Create your first exam above.</p></div>')+'</div>';
   const form=document.getElementById('examCreateForm');
   const localNow=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
   form.elements.opensAt.value=localNow;
   form.elements.closesAt.value=new Date(Date.now()+86400000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-  form.elements.targetType.addEventListener('change',()=>{form.elements.belts.disabled=form.elements.targetType.value!=='BELT_RANKS';});
-  form.elements.belts.disabled=true;
+  const toggleBelts=()=>{document.getElementById('beltSelectWrap').classList.toggle('is-visible',form.elements.targetType.value==='BELT_RANKS')};
+  form.elements.targetType.addEventListener('change',toggleBelts);
   form.addEventListener('submit',createAcademyExam);
+  document.getElementById('examQuestionBuilder').addEventListener('input',updateExamDraftSummary);
+  addExamQuestion();
  }catch(e){el.innerHTML='<div class="card"><h2>Unable to load examinations</h2><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="loadExams()">Try again</button></div>'}
 }
+function examOptionMarkup(questionIndex,optionIndex){
+ const letter=String.fromCharCode(65+optionIndex);
+ return '<div class="exam-option-row"><label class="correct-answer-choice" title="Mark this as the correct answer"><input type="radio" name="correct-'+questionIndex+'" value="'+optionIndex+'" '+(optionIndex===0?'checked':'')+'><span>'+letter+'</span></label><input type="text" class="exam-option-input" data-exam-option placeholder="Answer option '+letter+'" maxlength="250"><button type="button" class="remove-option-btn" onclick="removeExamOption(this)" aria-label="Remove option" title="Remove option">×</button></div>';
+}
+function examQuestionMarkup(index){
+ return '<article class="exam-question-card" data-question-index="'+index+'"><div class="exam-question-header"><div class="exam-question-number"><span class="question-number">'+(index+1)+'</span><div><b>Question '+(index+1)+'</b><small>Multiple choice · Single correct answer</small></div></div><button type="button" class="remove-question-btn" onclick="removeExamQuestion(this)">Remove</button></div><label class="question-prompt-label">Question text<textarea data-exam-question-text required rows="2" maxlength="1000" placeholder="Write your question here…"></textarea></label><div class="options-heading"><b>Answer options</b><small>Select the circle beside the correct answer.</small></div><div class="exam-options-list">'+[0,1,2,3].map(i=>examOptionMarkup(index,i)).join('')+'</div><div class="exam-question-footer"><button type="button" class="text-action" onclick="addExamOption(this)">＋ Add answer option</button><label class="marks-field">Question marks<input data-exam-marks type="number" min="1" max="100" step="1" value="5" required></label></div></article>';
+}
+function addExamQuestion(){
+ const host=document.getElementById('examQuestionBuilder');if(!host)return;
+ const index=host.querySelectorAll('.exam-question-card').length;
+ host.insertAdjacentHTML('beforeend',examQuestionMarkup(index));updateExamDraftSummary();
+}
+function removeExamQuestion(button){
+ const host=document.getElementById('examQuestionBuilder');
+ if(host.querySelectorAll('.exam-question-card').length<=1){alert('An examination must have at least one question.');return}
+ button.closest('.exam-question-card').remove();reindexExamQuestions();updateExamDraftSummary();
+}
+function reindexExamQuestions(){
+ document.querySelectorAll('#examQuestionBuilder .exam-question-card').forEach((card,index)=>{
+  card.dataset.questionIndex=index;card.querySelector('.question-number').textContent=index+1;card.querySelector('.exam-question-number b').textContent='Question '+(index+1);
+  card.querySelectorAll('.correct-answer-choice input').forEach(input=>{input.name='correct-'+index});
+ });
+}
+function addExamOption(button){
+ const card=button.closest('.exam-question-card'),host=card.querySelector('.exam-options-list'),count=host.children.length;
+ if(count>=6){alert('A question can have a maximum of 6 answer options.');return}
+ host.insertAdjacentHTML('beforeend',examOptionMarkup(Number(card.dataset.questionIndex),count));updateExamDraftSummary();
+}
+function removeExamOption(button){
+ const host=button.closest('.exam-options-list');
+ if(host.children.length<=4){alert('Keep at least 4 answer options for each question.');return}
+ const wasChecked=button.closest('.exam-option-row').querySelector('input[type="radio"]').checked;
+ button.closest('.exam-option-row').remove();
+ const card=host.closest('.exam-question-card');
+ Array.from(host.children).forEach((row,index)=>{row.querySelector('.correct-answer-choice span').textContent=String.fromCharCode(65+index);row.querySelector('input[data-exam-option]').placeholder='Answer option '+String.fromCharCode(65+index);const radio=row.querySelector('input[type="radio"]');radio.value=index;if(wasChecked&&index===0)radio.checked=true});
+ updateExamDraftSummary();
+}
+function collectExamQuestions(showErrors=true){
+ const cards=[...document.querySelectorAll('#examQuestionBuilder .exam-question-card')],questions=[];
+ for(let i=0;i<cards.length;i++){
+  const card=cards[i],text=card.querySelector('[data-exam-question-text]').value.trim(),options=[...card.querySelectorAll('[data-exam-option]')].map(x=>x.value.trim()),correct=card.querySelector('input[type="radio"]:checked'),points=Number(card.querySelector('[data-exam-marks]').value);
+  if(text.length<3){if(showErrors)alert('Please write the text for question '+(i+1)+'.');return null}
+  if(options.length<4||options.length>6||options.some(x=>!x)){if(showErrors)alert('Complete all 4–6 answer options for question '+(i+1)+'.');return null}
+  if(!correct){if(showErrors)alert('Select the correct answer for question '+(i+1)+'.');return null}
+  if(!Number.isInteger(points)||points<1||points>100){if(showErrors)alert('Question '+(i+1)+' must have between 1 and 100 marks.');return null}
+  questions.push({text,choices:options,correctIndex:Number(correct.value),points});
+ }
+ return questions;
+}
+function updateExamDraftSummary(){
+ const host=document.getElementById('examQuestionBuilder');if(!host)return;
+ const count=host.querySelectorAll('.exam-question-card').length;
+ const marks=[...host.querySelectorAll('[data-exam-marks]')].reduce((sum,x)=>sum+(Number(x.value)||0),0);
+ const summary=count+' question'+(count===1?'':'s')+' · '+marks+' total marks';
+ const total=document.getElementById('questionTotal'),publish=document.getElementById('examPublishSummary');
+ if(total)total.textContent=summary;if(publish)publish.textContent=summary+' · Check the dates and answers before publishing.';
+}
+function previewExamDraft(){
+ const form=document.getElementById('examCreateForm');if(!form)return;
+ const questions=collectExamQuestions();if(!questions)return;
+ const title=form.elements.title.value.trim();if(title.length<3){alert('Enter an exam title before previewing.');form.elements.title.focus();return}
+ const list=questions.map((q,i)=>(i+1)+'. '+q.text+' ('+q.points+' marks)\\n'+q.choices.map((o,j)=>String.fromCharCode(65+j)+'. '+o).join('\\n')).join('\\n\\n');
+ alert('EXAM PREVIEW\\n\\n'+title+'\\n'+questions.length+' questions · '+questions.reduce((s,q)=>s+q.points,0)+' marks\\n\\n'+list);
+}
 async function createAcademyExam(event){
- event.preventDefault();const form=event.currentTarget,msg=document.getElementById('examFormMessage'),btn=form.querySelector('button[type="submit"]');
- let questions;try{questions=JSON.parse(form.elements.questions.value)}catch(e){msg.textContent='Questions must be valid JSON.';return}
- if(!Array.isArray(questions)||!questions.length){msg.textContent='Add at least one question.';return}
- const targetType=form.elements.targetType.value,belts=form.elements.belts.value.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
- if(targetType==='BELT_RANKS'&&!belts.length){msg.textContent='Enter at least one belt rank.';return}
- const body={title:form.elements.title.value.trim(),description:form.elements.description.value.trim(),targetType,targetBeltRanks:targetType==='BELT_RANKS'?belts:[],opensAt:new Date(form.elements.opensAt.value).toISOString(),closesAt:new Date(form.elements.closesAt.value).toISOString(),questions};
- btn.disabled=true;btn.textContent='Creating…';msg.textContent='';
- try{const r=await fetch(API+'/admin/exams',{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Could not create examination');msg.textContent='Examination created successfully.';await loadExams()}catch(e){msg.textContent=e.message}finally{btn.disabled=false;btn.textContent='Create examination'}
+ event.preventDefault();
+ const form=event.currentTarget,msg=document.getElementById('examFormMessage'),btn=document.getElementById('publishExamBtn');
+ const questions=collectExamQuestions();if(!questions)return;
+ const title=form.elements.title.value.trim(),targetType=form.elements.targetType.value;
+ const belts=[...form.querySelectorAll('input[name="beltRank"]:checked')].map(x=>x.value);
+ const openValue=form.elements.opensAt.value,closeValue=form.elements.closesAt.value;
+ const opensAt=Date.parse(openValue),closesAt=Date.parse(closeValue);
+ if(title.length<3){msg.textContent='Please enter an examination title with at least 3 characters.';form.elements.title.focus();return}
+ if(!Number.isFinite(opensAt)||!Number.isFinite(closesAt)||opensAt>=closesAt){msg.textContent='Please set a valid start time and an end time after the start.';return}
+ if(closesAt<=Date.now()){msg.textContent='The examination end time must be in the future.';return}
+ if(targetType==='BELT_RANKS'&&!belts.length){msg.textContent='Select at least one belt level for this exam.';return}
+ const body={title,description:form.elements.description.value.trim(),targetType,targetBeltRanks:targetType==='BELT_RANKS'?belts:[],opensAt:new Date(opensAt).toISOString(),closesAt:new Date(closesAt).toISOString(),questions};
+ btn.disabled=true;btn.textContent='Publishing…';msg.textContent='Saving exam and questions securely…';
+ try{
+  const r=await fetch(API+'/admin/exams',{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json();if(r.status===401||r.status===403){logout();return}
+  if(!r.ok||!d.success)throw new Error(d.error||'Could not publish examination');
+  msg.textContent='Examination published successfully. It is now in your examination library.';
+  await loadExams();
+ }catch(e){msg.textContent=e.message}
+ finally{if(document.getElementById('publishExamBtn')){btn.disabled=false;btn.textContent='Publish examination →'}}
 }
 async function viewExamQuestions(id){
  const exam=academyExams.find(x=>x.id===id);if(!exam)return;
