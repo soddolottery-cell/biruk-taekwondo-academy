@@ -21,7 +21,28 @@ const authHeaders={'Authorization':'Bearer '+token,'Accept':'application/json'};
 document.getElementById('userAvatar').textContent=(sessionStorage.getItem('bt_admin_email')||'A').slice(0,1).toUpperCase();
 function logout(){sessionStorage.removeItem('bt_admin_token');sessionStorage.removeItem('bt_admin_email');location.replace('./login.html')}
 async function apiGet(path){const r=await fetch(API+path,{headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();throw new Error(d.error||'Your session is no longer authorized.')}if(!r.ok||!d.success)throw new Error(d.error||'Unable to load academy information.');return d}
-async function loadOverview(){const el=document.getElementById('content');try{const s=await apiGet('/admin/student-stats');const count=Number(s.totalStudents??s.total??s.count??0);const active=Number(s.statusCounts?.ACTIVE??0);el.innerHTML='<div class="welcome"><div><h1>Welcome back 👋</h1><div class="muted">Live academy information from the secure database.</div></div><div class="muted">'+new Date().toLocaleDateString('en-ET',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div></div><div class="grid"><div class="card"><div class="metric-label">Total Students</div><div class="metric">'+count+'</div><div class="metric-label">Live database count</div></div><div class="card"><div class="metric-label">Active Students</div><div class="metric">'+active+'</div><div class="metric-label">Current active status</div></div><div class="card"><div class="metric-label">Student Summary</div><div class="metric">'+(s.beltCounts?Object.keys(s.beltCounts).filter(k=>k!=='OTHER').length:'—')+'</div><div class="metric-label">Belt categories reported</div></div><div class="card"><div class="metric-label">Connection</div><div class="metric" style="font-size:20px;color:#16845b">Secure</div><div class="metric-label">API authentication verified</div></div></div><div class="card" style="margin-top:16px"><h2>Academy data connection</h2><p class="muted">The administrator portal is authenticated and reading live student statistics. Other modules will be connected one by one after their API permissions and data structures are verified.</p><span class="status">API connected</span></div>'}catch(e){el.innerHTML='<div class="card"><h2>Could not load academy overview</h2><p class="muted">'+e.message+'</p><button class="btn" onclick="loadOverview()">Retry</button></div>'}}
+async function loadOverview(){
+ const el=document.getElementById('content');
+ try{
+  const s=await apiGet('/admin/student-stats');
+  const count=Number(s.totalStudents??0);
+  const status=s.statusCounts||{};
+  const belts=s.beltCounts||{};
+  const genders=s.genderCounts||s.sexCounts||{};
+  const active=Number(status.ACTIVE??status.Active??0);
+  const inactive=Number(status.INACTIVE??status.Inactive??0);
+  const beltEntries=Object.entries(belts).filter(([k,v])=>Number(v)>0);
+  const genderEntries=Object.entries(genders).filter(([k,v])=>Number(v)>0);
+  const palette=['#c79a3b','#6f8db8','#6caa8d','#9b83bd','#d18c72','#8b9aaa'];
+  const bars=(entries)=>entries.length?entries.map(([name,value],i)=>{
+   const n=Number(value)||0, pct=count?Math.min(100,Math.round(n/count*100)):0;
+   return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><span>'+esc(name.replace(/_/g,' '))+'</span><b>'+n+' <span class="muted">('+pct+'%)</span></b></div><div class="bar"><span style="width:'+pct+'%;background:'+palette[i%palette.length]+'"></span></div>';
+  }).join(''):'<p class="muted">No breakdown data is currently available.</p>';
+  el.innerHTML='<div class="welcome"><div><h1>Welcome back 👋</h1><div class="muted">Live academy information from the secure database.</div></div><div class="muted">'+new Date().toLocaleDateString('en-ET',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div></div><div class="grid"><div class="card"><div class="metric-label">Total Students</div><div class="metric">'+count+'</div><div class="metric-label">Live database count</div></div><div class="card"><div class="metric-label">Active Students</div><div class="metric">'+active+'</div><div class="metric-label">Current active status</div></div><div class="card"><div class="metric-label">Inactive Students</div><div class="metric">'+inactive+'</div><div class="metric-label">Current inactive status</div></div><div class="card"><div class="metric-label">Belt Categories</div><div class="metric">'+beltEntries.length+'</div><div class="metric-label">Categories in student records</div></div></div><div class="cols"><div class="card"><h2>Students by Belt</h2>'+bars(beltEntries)+'</div><div class="card"><h2>Student Gender Breakdown</h2>'+bars(genderEntries)+'</div></div><div class="card" style="margin-top:16px"><h2>Academy data connection</h2><p class="muted">Statistics are retrieved from the authenticated academy API. Other management modules will be connected after their API permissions and data structures are verified.</p><span class="status">API connected</span></div>';
+ }catch(e){
+  el.innerHTML='<div class="card"><h2>Could not load academy overview</h2><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="loadOverview()">Retry</button></div>';
+ }
+}
 let studentPageTokens=[null],studentPageIndex=0,studentCurrentRows=[];
 async function loadStudents(pageToken=null,reset=false){
  const el=document.getElementById('content');
