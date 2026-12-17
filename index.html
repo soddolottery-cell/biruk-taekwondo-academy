@@ -165,6 +165,19 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
  .exam-publish-bar{align-items:stretch;flex-direction:column}.exam-publish-actions{width:100%}.exam-publish-actions button{flex:1}
  .exam-library-heading{align-items:flex-start;flex-direction:column}
 }
+
+.question-bank-panel{border:1px solid #e9e2d2;background:#fffdf8;border-radius:13px;padding:14px;margin-bottom:14px}
+.question-bank-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.question-bank-heading>div{display:grid;gap:3px}.question-bank-heading b{font-size:12px;color:#344258}.question-bank-heading small{font-size:10px;color:#929bab}
+.question-bank-local{font-size:8px;font-weight:850;letter-spacing:.1em;color:#967128;background:#f6edd9;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.question-bank-search{width:100%;min-height:37px;border:1px solid #e3e6eb;border-radius:9px;padding:8px 11px;margin:12px 0;background:#fff;font-size:11px}
+.question-bank-items{display:grid;gap:7px;max-height:235px;overflow:auto}.question-bank-empty{padding:13px;border:1px dashed #e5dfd1;background:#fff;border-radius:9px;font-size:10px;color:#919aaa;line-height:1.6}
+.question-bank-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #eceef2;border-radius:9px;padding:9px 10px}
+.question-bank-item-copy{min-width:0;display:grid;gap:4px}.question-bank-item-copy b{font-size:10px;color:#344258;line-height:1.45;overflow-wrap:anywhere}.question-bank-item-copy small{font-size:9px;color:#98a2b1}
+.question-bank-item-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}.bank-add-btn,.bank-delete-btn,.save-bank-btn{border:1px solid #e3e7ee;background:#fff;color:#6c788c;border-radius:8px;padding:6px 9px;font-size:9px;font-weight:750;cursor:pointer}
+.bank-add-btn{color:#92702c;border-color:#e9dfc7;background:#fffcf5}.bank-delete-btn{font-size:14px;padding:4px 8px;color:#a2aaba}
+.exam-question-tools{display:flex;align-items:center;gap:5px}.save-bank-btn{color:#91702f;border-color:#e9dfc7;background:#fffcf5}.save-bank-btn.is-saved{color:#16845b;background:#edf8f2;border-color:#cbe9da}
+@media(max-width:650px){.question-bank-item{align-items:flex-start}.question-bank-item-actions{padding-top:1px}.question-bank-local{font-size:7px}.exam-question-tools{gap:3px}.save-bank-btn,.remove-question-btn{font-size:8px;padding:6px}}
 </style></head><body><div class="app"><aside class="side">
   <div class="brand"><div class="logo">B</div><div><b>BIRUK ACADEMY</b><small>TAEKWONDO<br>MANAGEMENT</small></div></div>
   <div class="label">OVERVIEW</div>
@@ -369,7 +382,7 @@ async function loadExams(){
    '<label>Who can take this exam?<select name="targetType"><option value="ALL">All active students</option><option value="BELT_RANKS">Selected belt levels</option></select></label>'+
    '<div class="belt-select-wrap" id="beltSelectWrap"><span class="field-caption">Select belt levels</span><div class="belt-picker">'+['WHITE','YELLOW','GREEN','BLUE','RED','BLACK'].map(b=>'<label class="belt-choice"><input type="checkbox" name="beltRank" value="'+b+'"><span>'+b+'</span></label>').join('')+'</div><small class="muted">Only used when “Selected belt levels” is chosen.</small></div></div></section>'+
    '<section class="exam-step"><div class="exam-step-title"><span>02</span><div><b>Build your questions</b><small>Add each question and mark its correct answer.</small></div><div class="question-total" id="questionTotal">0 questions · 0 marks</div></div>'+
-   '<div id="examQuestionBuilder" class="question-builder"></div><button type="button" class="add-question-btn" onclick="addExamQuestion()">＋ Add another question</button></section>'+
+   '<div class="question-bank-panel"><div class="question-bank-heading"><div><b>My Question Bank</b><small>Reuse questions saved on this device.</small></div><span class="question-bank-local">DEVICE LIBRARY</span></div><input id="questionBankSearch" class="question-bank-search" type="search" placeholder="Search saved questions…" oninput="renderExamQuestionBank()"><div id="questionBankItems" class="question-bank-items"></div></div><div id="examQuestionBuilder" class="question-builder"></div><button type="button" class="add-question-btn" onclick="addExamQuestion()">＋ Add another question</button></section>'+
    '<section class="exam-publish-bar"><div><b>Ready to publish?</b><small id="examPublishSummary">Add questions to prepare your exam.</small></div><div class="exam-publish-actions"><button type="button" class="btn btn-light" onclick="previewExamDraft()">Preview</button><button class="btn" id="publishExamBtn" type="submit">Publish examination →</button></div></section>'+
    '<div id="examFormMessage" role="status" class="exam-form-message"></div></form></div>'+
    '<div class="exam-list"><div class="exam-library-heading"><div><h2>Examination library</h2><p class="muted">Previously created academy examinations.</p></div><span class="muted">'+academyExams.length+' exams</span></div>'+(cards||'<div class="card"><p class="muted">No examinations have been created yet. Create your first exam above.</p></div>')+'</div>';
@@ -380,6 +393,7 @@ async function loadExams(){
   const toggleBelts=()=>{document.getElementById('beltSelectWrap').classList.toggle('is-visible',form.elements.targetType.value==='BELT_RANKS')};
   form.elements.targetType.addEventListener('change',toggleBelts);
   form.addEventListener('submit',createAcademyExam);
+  renderExamQuestionBank();
   document.getElementById('examQuestionBuilder').addEventListener('input',updateExamDraftSummary);
   addExamQuestion();
  }catch(e){el.innerHTML='<div class="card"><h2>Unable to load examinations</h2><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="loadExams()">Try again</button></div>'}
@@ -389,8 +403,46 @@ function examOptionMarkup(questionIndex,optionIndex){
  return '<div class="exam-option-row"><label class="correct-answer-choice" title="Mark this as the correct answer"><input type="radio" name="correct-'+questionIndex+'" value="'+optionIndex+'" '+(optionIndex===0?'checked':'')+'><span>'+letter+'</span></label><input type="text" class="exam-option-input" data-exam-option placeholder="Answer option '+letter+'" maxlength="250"><button type="button" class="remove-option-btn" onclick="removeExamOption(this)" aria-label="Remove option" title="Remove option">×</button></div>';
 }
 function examQuestionMarkup(index){
- return '<article class="exam-question-card" data-question-index="'+index+'"><div class="exam-question-header"><div class="exam-question-number"><span class="question-number">'+(index+1)+'</span><div><b>Question '+(index+1)+'</b><small>Multiple choice · Single correct answer</small></div></div><button type="button" class="remove-question-btn" onclick="removeExamQuestion(this)">Remove</button></div><label class="question-prompt-label">Question text<textarea data-exam-question-text required rows="2" maxlength="1000" placeholder="Write your question here…"></textarea></label><div class="options-heading"><b>Answer options</b><small>Select the circle beside the correct answer.</small></div><div class="exam-options-list">'+[0,1,2,3].map(i=>examOptionMarkup(index,i)).join('')+'</div><div class="exam-question-footer"><button type="button" class="text-action" onclick="addExamOption(this)">＋ Add answer option</button><label class="marks-field">Question marks<input data-exam-marks type="number" min="1" max="100" step="1" value="5" required></label></div></article>';
+ return '<article class="exam-question-card" data-question-index="'+index+'"><div class="exam-question-header"><div class="exam-question-number"><span class="question-number">'+(index+1)+'</span><div><b>Question '+(index+1)+'</b><small>Multiple choice · Single correct answer</small></div></div><div class="exam-question-tools"><button type="button" class="save-bank-btn" onclick="saveExamQuestionToBank(this)">＋ Save to bank</button><button type="button" class="remove-question-btn" onclick="removeExamQuestion(this)">Remove</button></div></div><label class="question-prompt-label">Question text<textarea data-exam-question-text required rows="2" maxlength="1000" placeholder="Write your question here…"></textarea></label><div class="options-heading"><b>Answer options</b><small>Select the circle beside the correct answer.</small></div><div class="exam-options-list">'+[0,1,2,3].map(i=>examOptionMarkup(index,i)).join('')+'</div><div class="exam-question-footer"><button type="button" class="text-action" onclick="addExamOption(this)">＋ Add answer option</button><label class="marks-field">Question marks<input data-exam-marks type="number" min="1" max="100" step="1" value="5" required></label></div></article>';
 }
+
+const EXAM_QUESTION_BANK_KEY='biruk_academy_exam_question_bank_v1';
+function readExamQuestionBank(){try{const d=JSON.parse(localStorage.getItem(EXAM_QUESTION_BANK_KEY)||'[]');return Array.isArray(d)?d.filter(x=>x&&typeof x.id==='string'&&typeof x.text==='string'&&Array.isArray(x.choices)):[]}catch(e){return []}}
+function writeExamQuestionBank(items){try{localStorage.setItem(EXAM_QUESTION_BANK_KEY,JSON.stringify(items));return true}catch(e){alert('Could not save your question bank on this device. Check browser storage.');return false}}
+function renderExamQuestionBank(){
+ const host=document.getElementById('questionBankItems');if(!host)return;
+ const q=(document.getElementById('questionBankSearch')?.value||'').trim().toLowerCase();
+ const items=readExamQuestionBank().filter(x=>!q||(x.text+' '+x.choices.join(' ')).toLowerCase().includes(q));
+ if(!items.length){host.innerHTML='<div class="question-bank-empty">'+(q?'No saved questions match your search.':'Your question bank is empty. Save a question below to reuse it in future exams.')+'</div>';return}
+ host.innerHTML=items.map(x=>'<div class="question-bank-item"><div class="question-bank-item-copy"><b>'+esc(x.text)+'</b><small>'+x.choices.length+' options · '+Number(x.points||1)+' marks · Saved '+esc(new Date(x.savedAt||Date.now()).toLocaleDateString())+'</small></div><div class="question-bank-item-actions"><button type="button" class="bank-add-btn" onclick="addQuestionFromBank(\''+esc(x.id)+'\')">＋ Add</button><button type="button" class="bank-delete-btn" onclick="deleteQuestionFromBank(\''+esc(x.id)+'\')" aria-label="Delete saved question">×</button></div></div>').join('');
+}
+function saveExamQuestionToBank(button){
+ const card=button.closest('.exam-question-card'),text=card.querySelector('[data-exam-question-text]').value.trim(),choices=[...card.querySelectorAll('[data-exam-option]')].map(x=>x.value.trim()),selected=card.querySelector('input[type="radio"]:checked'),points=Number(card.querySelector('[data-exam-marks]').value);
+ if(text.length<3){alert('Write the question before saving it.');return}
+ if(choices.length<4||choices.length>6||choices.some(x=>!x)){alert('Complete all 4–6 answer options before saving.');return}
+ if(!selected){alert('Select the correct answer before saving.');return}
+ if(!Number.isInteger(points)||points<1||points>100){alert('Enter valid marks before saving.');return}
+ const items=readExamQuestionBank(),duplicate=items.find(x=>x.text.trim().toLowerCase()===text.toLowerCase());
+ if(duplicate&&!confirm('A question with this text is already saved. Save another copy?'))return;
+ const id=crypto.randomUUID?crypto.randomUUID():'q_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+ items.unshift({id,text,choices,correctIndex:Number(selected.value),points,savedAt:new Date().toISOString()});
+ if(writeExamQuestionBank(items)){button.textContent='✓ Saved';button.classList.add('is-saved');renderExamQuestionBank()}
+}
+function addQuestionFromBank(id){
+ const item=readExamQuestionBank().find(x=>x.id===id);if(!item)return;
+ const host=document.getElementById('examQuestionBuilder'),index=host.querySelectorAll('.exam-question-card').length;
+ host.insertAdjacentHTML('beforeend',examQuestionMarkup(index));
+ const card=host.lastElementChild,optionHost=card.querySelector('.exam-options-list'),addButton=card.querySelector('.text-action');
+ while(optionHost.children.length>item.choices.length)removeExamOption(optionHost.lastElementChild.querySelector('.remove-option-btn'));
+ while(optionHost.children.length<item.choices.length)addExamOption(addButton);
+ card.querySelector('[data-exam-question-text]').value=item.text;
+ [...card.querySelectorAll('[data-exam-option]')].forEach((input,i)=>input.value=item.choices[i]||'');
+ [...card.querySelectorAll('input[type="radio"]')].forEach((radio,i)=>radio.checked=i===Number(item.correctIndex));
+ card.querySelector('[data-exam-marks]').value=Number(item.points)||1;
+ updateExamDraftSummary();card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function deleteQuestionFromBank(id){if(!confirm('Remove this question from your saved question bank?'))return;writeExamQuestionBank(readExamQuestionBank().filter(x=>x.id!==id));renderExamQuestionBank()}
+
 function addExamQuestion(){
  const host=document.getElementById('examQuestionBuilder');if(!host)return;
  const index=host.querySelectorAll('.exam-question-card').length;
