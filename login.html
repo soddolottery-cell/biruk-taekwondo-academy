@@ -2,6 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111d35"><title>Sign in | Biruk Taekwondo Academy</title>
 <style>
 :root{--navy:#111d35;--gold:#c79a3b;--ink:#19243a;--muted:#778197;--line:#e8ebf1}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#101b32,#1e3152);font:15px system-ui,Arial;color:var(--ink);padding:20px}.panel{width:min(430px,100%);background:#fff;border-radius:18px;padding:34px;box-shadow:0 24px 70px #0004}.brand{display:flex;align-items:center;gap:13px;margin-bottom:28px}.logo{background:linear-gradient(135deg,#e8c978,#a97820);color:#17213a;border-radius:12px;padding:14px;font-weight:900;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;margin-top:3px}.eyebrow{color:#9b762e;font-size:11px;font-weight:800;letter-spacing:1.5px}h1{font-size:25px;margin:8px 0}.sub{color:var(--muted);line-height:1.6;margin:0 0 24px}label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;font:inherit;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c79a3b20}.btn{width:100%;border:0;background:var(--navy);color:white;padding:14px;border-radius:9px;font-weight:750;margin-top:22px;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.error{display:none;background:#fff0f0;color:#a33;padding:11px;border-radius:8px;font-size:12px;margin-top:15px}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}.show{float:right;color:#8a6a2c;cursor:pointer;font-size:11px}
+
+/* Academy admin visual system */
+:root{--navy:#14213a;--gold:#c79a3b;--ink:#18243a;--muted:#718096;--line:#e7ebf2}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 15% 15%,#34496c 0,transparent 34%),linear-gradient(135deg,#101a2e,#1b2c49);padding:clamp(14px,4vw,28px)}
+.panel{width:min(440px,100%);padding:clamp(24px,5vw,38px);border:1px solid #ffffff35;border-radius:22px;box-shadow:0 28px 90px #07132666}
+.logo{width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:14px;box-shadow:0 5px 14px #0002}
+.brand b{font-size:15px;letter-spacing:-.02em}.brand small{font-size:9px;letter-spacing:.14em}
+.eyebrow{font-size:10px;letter-spacing:.17em}
+h1{font-size:27px;font-weight:800;letter-spacing:-.04em;color:#17243b}
+.sub{font-size:13px}
+label{font-size:11px;color:#344258;margin:17px 0 8px}
+input{min-height:46px;border:1px solid #dfe5ee;border-radius:10px;padding:12px 13px;font-size:13px;transition:border .15s,box-shadow .15s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c79a3b20}
+.btn{min-height:46px;margin-top:23px;border-radius:10px;font-size:12px;letter-spacing:.01em;box-shadow:0 5px 14px #14213a24;transition:transform .15s,background .15s}
+.btn:hover{background:#263b5d;transform:translateY(-1px)}.btn:focus-visible,.show:focus-visible{outline:3px solid #c79a3b66;outline-offset:3px}
+.error{border:1px solid #f5cccc;border-radius:10px;line-height:1.5}
+.foot{font-size:10px;line-height:1.6}
+@media(max-width:420px){body{padding:12px}.panel{border-radius:18px}.brand{margin-bottom:25px}h1{font-size:24px}}
+
 </style></head><body><main class="panel"><div class="brand"><div class="logo">BT</div><div><b>Biruk Taekwondo Academy</b><small>SECURE ADMINISTRATION PORTAL</small></div></div><div class="eyebrow">STAFF ACCESS</div><h1>Welcome back</h1><p class="sub">Sign in with your academy administrator account to continue.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com"><label for="password">Password <span class="show" id="toggle">Show</span></label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><div class="error" id="error" role="alert"></div><button class="btn" id="submit" type="submit">Sign in securely</button></form><div class="foot">Access is restricted to active academy staff with an assigned role.</div></main>
 <script>
 const API='https://biruk-taekwondo-api.biruktesfa8181.workers.dev';
