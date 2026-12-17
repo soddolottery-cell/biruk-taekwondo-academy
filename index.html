@@ -70,6 +70,7 @@ function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function filterLive(){const q=(document.getElementById('searchLive')?.value||'').trim().toLowerCase(),status=document.getElementById('statusLive')?.value||'',belt=document.getElementById('beltLive')?.value||'';let shown=0;document.querySelectorAll('#liveRows tr[data-search]').forEach(r=>{const match=r.dataset.search.includes(q)&&(!status||r.dataset.status===status)&&(!belt||r.dataset.belt===belt);r.style.display=match?'':'none';if(match)shown++});const count=document.getElementById('studentFilterCount');if(count)count.textContent=shown+' of '+document.querySelectorAll('#liveRows tr[data-search]').length+' students shown on this page'}
 function clearStudentFilters(){['searchLive','statusLive','beltLive'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});filterLive()}
 
+let profileOriginal={};
 async function openStudentProfile(studentId){
  const modal=document.getElementById('profileModal'),msg=document.getElementById('profileMessage');
  modal.style.display='flex';msg.textContent='Loading secure student profile…';
@@ -78,6 +79,7 @@ async function openStudentProfile(studentId){
   const d=await apiGet('/students/'+encodeURIComponent(studentId));const s=d.student||{};
   document.getElementById('profileSub').textContent='Student ID: '+studentId;
   const fields={pfName:s.name||'',pfPhone:s.phone||'',pfDob:s.dateOfBirth||'',pfGender:String(s.gender||'').toUpperCase(),pfEmergency:s.emergencyContact||'',pfEmergencyPhone:s.emergencyPhone||'',pfBelt:String(s.currentBelt||s.belt||'WHITE').toUpperCase(),pfStatus:String(s.status||'ACTIVE').toUpperCase(),pfNotes:s.notes||''};
+  profileOriginal={name:fields.pfName,phone:fields.pfPhone,dateOfBirth:fields.pfDob,gender:fields.pfGender,emergencyContact:fields.pfEmergency,emergencyPhone:fields.pfEmergencyPhone,currentBelt:fields.pfBelt,status:fields.pfStatus,notes:fields.pfNotes};
   Object.keys(fields).forEach(id=>{const el=document.getElementById(id);if(el)el.value=fields[id]});
   msg.textContent='Review the information and save only the fields you change.';
  }catch(e){msg.textContent='Could not load this student: '+e.message}
@@ -87,9 +89,11 @@ async function saveStudentProfile(event){
  event.preventDefault();
  const id=document.getElementById('profileStudentId').value,msg=document.getElementById('profileMessage'),btn=document.getElementById('profileSave');
  const fields={name:document.getElementById('pfName').value.trim(),phone:document.getElementById('pfPhone').value.trim(),dateOfBirth:document.getElementById('pfDob').value,gender:document.getElementById('pfGender').value,emergencyContact:document.getElementById('pfEmergency').value.trim(),emergencyPhone:document.getElementById('pfEmergencyPhone').value.trim(),currentBelt:document.getElementById('pfBelt').value,status:document.getElementById('pfStatus').value,notes:document.getElementById('pfNotes').value.trim()};
+ const changed={};Object.keys(fields).forEach(key=>{if(fields[key]!==profileOriginal[key])changed[key]=fields[key]});
+ if(!Object.keys(changed).length){msg.textContent='No changes to save.';return}
  btn.disabled=true;btn.textContent='Saving…';msg.textContent='Saving changes securely…';
  try{
-  const response=await fetch(API+'/students/'+encodeURIComponent(id),{method:'PATCH',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify(fields)});
+  const response=await fetch(API+'/students/'+encodeURIComponent(id),{method:'PATCH',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify(changed)});
   const result=await response.json();
   if(response.status===401||response.status===403&&result.error&&result.error.toLowerCase().includes('session')){logout();return}
   if(!response.ok||!result.success)throw new Error(result.error||'Unable to save student changes.');
