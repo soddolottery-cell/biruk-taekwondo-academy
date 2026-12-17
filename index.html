@@ -301,7 +301,7 @@ if(!token) location.replace('./login.html');
 const authHeaders={'Authorization':'Bearer '+token,'Accept':'application/json'};
 document.getElementById('userAvatar').textContent=(sessionStorage.getItem('bt_admin_email')||'A').slice(0,1).toUpperCase();
 function logout(){sessionStorage.removeItem('bt_admin_token');sessionStorage.removeItem('bt_admin_email');location.replace('./login.html')}
-async function apiGet(path){const r=await fetch(API+path,{headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();throw new Error(d.error||'Your session is no longer authorized.')}if(!r.ok||!d.success)throw new Error(d.error||'Unable to load academy information.');return d}
+async function apiGet(path){const r=await fetch(API+path,{headers:authHeaders});const d=await r.json();if(r.status===401){logout();throw new Error(d.error||'Your session has expired. Please sign in again.')}if(r.status===403){throw new Error(d.error||'Your account does not have permission to open this section.')}if(!r.ok||!d.success)throw new Error(d.error||'Unable to load academy information.');return d}
 async function loadOverview(){
  const el=document.getElementById('content');
  const now=new Date();
