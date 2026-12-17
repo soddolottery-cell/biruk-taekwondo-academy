@@ -178,6 +178,87 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
 .bank-add-btn{color:#92702c;border-color:#e9dfc7;background:#fffcf5}.bank-delete-btn{font-size:14px;padding:4px 8px;color:#a2aaba}
 .exam-question-tools{display:flex;align-items:center;gap:5px}.save-bank-btn{color:#91702f;border-color:#e9dfc7;background:#fffcf5}.save-bank-btn.is-saved{color:#16845b;background:#edf8f2;border-color:#cbe9da}
 @media(max-width:650px){.question-bank-item{align-items:flex-start}.question-bank-item-actions{padding-top:1px}.question-bank-local{font-size:7px}.exam-question-tools{gap:3px}.save-bank-btn,.remove-question-btn{font-size:8px;padding:6px}}
+
+/* Professional academy finance workspace */
+.finance-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 18px}
+.finance-heading h1{font-size:clamp(24px,2.2vw,31px);margin:10px 0 5px;letter-spacing:-.04em;color:#17243b}
+.finance-heading p{font-size:12px;margin:0}.finance-heading-actions{display:flex;gap:8px;flex-wrap:wrap}
+.finance-tabs{display:flex;gap:5px;overflow:auto;padding:6px;margin-bottom:18px;background:#e9edf3;border-radius:13px}
+.finance-tabs button{border:0;border-radius:9px;padding:10px 14px;background:transparent;color:#6e7b8f;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
+.finance-tabs button.active{background:#fff;color:#1b2a43;box-shadow:0 2px 8px #14213a15}
+.finance-loading{display:flex;align-items:center;gap:11px;padding:30px;color:#7c899d;font-size:12px}
+.finance-spinner{width:20px;height:20px;border:2px solid #e7eaf0;border-top-color:#c79a3b;border-radius:50%;animation:finance-spin .8s linear infinite}
+@keyframes finance-spin{to{transform:rotate(360deg)}}
+.finance-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.finance-metric-card{background:#fff;border:1px solid #e8ecf2;border-radius:16px;padding:20px;box-shadow:0 4px 16px #15233b08;min-width:0}
+.finance-metric-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7d899b;font-size:11px;font-weight:650}
+.finance-metric-card>strong{display:block;font-size:clamp(22px,2.1vw,29px);letter-spacing:-.04em;color:#1a2942;margin:17px 0 4px;overflow-wrap:anywhere}
+.finance-metric-card>strong small{font-size:12px;color:#8792a4;letter-spacing:0}
+.finance-metric-card p{margin:0;color:#9aa4b2;font-size:10px}
+.finance-metric-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f7f0df;color:#98732e;font-size:12px;font-weight:850}
+.finance-metric-icon.amber{background:#fff4df;color:#b17b20}.finance-metric-icon.green{background:#eaf7f1;color:#16845b}
+.finance-overview-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:15px;align-items:start}
+.finance-side-stack{display:grid;gap:15px}.finance-panel{padding:20px;margin:0 0 15px;min-width:0}
+.finance-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.finance-panel-head h2{font-size:15px;color:#1b2941;margin:0 0 4px}
+.finance-panel-head p{font-size:10px;margin:0}
+.finance-text-btn{border:0;background:transparent;color:#a17c31;font-size:11px;font-weight:800;cursor:pointer;padding:7px}
+.finance-table-wrap{border-radius:12px;max-width:100%}
+.finance-table-wrap table{min-width:700px}
+.finance-subtext{display:block;font-size:9px;color:#9aa4b2;margin-top:3px}
+.finance-status{display:inline-flex;padding:5px 9px;border-radius:30px;font-size:9px;font-weight:850;letter-spacing:.035em;white-space:nowrap}
+.finance-paid{background:#eaf7f1;color:#17825c}.finance-pending{background:#fff3dc;color:#9c6c1c}.finance-rejected{background:#fceeee;color:#ba4d4d}.finance-voided{background:#eef0f4;color:#727e90}
+.finance-status-list{display:grid;gap:12px}.finance-status-list>div{display:flex;align-items:center;gap:9px;font-size:11px;color:#657186}.finance-status-list b{margin-left:auto;color:#29364a}
+.finance-dot{width:8px;height:8px;border-radius:50%}.finance-dot.green{background:#25a77e}.finance-dot.amber{background:#e2ad45}.finance-dot.red{background:#d56c6c}.finance-dot.grey{background:#9aa4b3}
+.finance-method-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef0f4;font-size:10px;color:#667388}.finance-method-row:last-child{border-bottom:0}.finance-method-row b{color:#26344a;font-size:11px}
+.finance-empty{font-size:10px}
+.finance-quick-actions{margin-top:15px}.finance-action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.finance-action-grid button{display:grid;gap:6px;text-align:left;background:#fbfcfe;border:1px solid #e8edf3;border-radius:12px;padding:14px;cursor:pointer}
+.finance-action-grid button:hover{border-color:#d4bd88;background:#fffcf5}
+.finance-action-grid button>span{width:27px;height:27px;border-radius:8px;background:#f5edd9;color:#94702a;display:grid;place-items:center;font-size:11px;font-weight:850}
+.finance-action-grid b{font-size:11px;color:#29364b}.finance-action-grid small{font-size:9px;color:#98a2b0;line-height:1.5}
+.finance-filterbar{display:grid;grid-template-columns:minmax(200px,1fr) 160px 170px;gap:9px;margin-bottom:14px}
+.finance-filterbar input,.finance-filterbar select,.finance-form input,.finance-form select,.finance-form textarea,.finance-add-account-form input,.finance-account-row input{min-height:40px;width:100%;border:1px solid #dfe5ed;background:#fff;border-radius:9px;padding:9px 11px;color:#27354b;font:inherit;font-size:11px;outline:none}
+.finance-filterbar input:focus,.finance-filterbar select:focus,.finance-form input:focus,.finance-form select:focus,.finance-form textarea:focus,.finance-add-account-form input:focus,.finance-account-row input:focus{border-color:#c79a3b;box-shadow:0 0 0 3px #c79a3b20}
+.finance-actions-cell{white-space:nowrap}.finance-void-action{color:#b44c4c;border-color:#f0d6d6;background:#fffafa}
+.finance-note{font-size:10px;line-height:1.6;color:#8d98a7;margin:12px 0 0}
+.finance-form-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);gap:15px;align-items:start}
+.finance-form-section{padding:16px 0;border-bottom:1px solid #eef0f4}.finance-form-section>b{display:block;font-size:12px;color:#2b394f;margin-bottom:12px}
+.finance-form{display:grid;gap:15px}.finance-student-lookup{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}
+.finance-student-lookup label,.finance-form label,.finance-add-account-form label,.finance-account-row label{display:grid;gap:6px;font-size:10px;font-weight:750;color:#637087}
+.finance-student-lookup button{height:40px}
+.finance-student-result{min-height:36px;margin-top:8px;padding:9px 11px;border-radius:9px;background:#f6f8fb;color:#8b96a5;font-size:10px}
+.finance-student-result b{display:block;color:#237b5d;font-size:11px}.finance-student-result span{display:block;color:#8995a4;margin-top:2px}
+.finance-inline-error{color:#b34e4e!important}
+.finance-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.finance-form-grid .span-two{grid-column:1/-1}
+.finance-form textarea{resize:vertical;min-height:75px}
+.finance-form-warning{display:flex;gap:10px;padding:12px 13px;border:1px solid #f0e3c6;background:#fffaf0;border-radius:10px;color:#896c34;font-size:10px;line-height:1.5}
+.finance-form-warning b{white-space:nowrap}
+.finance-form-footer{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:14px}
+.finance-record-aside{display:grid;gap:14px}.finance-record-aside h3,.finance-add-account-form h3,.finance-settings-grid h3{font-size:13px;color:#2b394f;margin:0 0 12px}
+.finance-record-aside ul,.finance-settings-grid ul{padding-left:17px;margin:0;color:#778498;font-size:10px;line-height:1.8}
+.finance-aside-amount{font-size:26px;letter-spacing:-.04em;color:#182942;display:block;margin:14px 0}
+.finance-current-fee{display:grid;gap:7px;padding:16px;background:#f8f5ed;border:1px solid #efe6d3;border-radius:12px}
+.finance-current-fee>span{font-size:10px;color:#89784f}.finance-current-fee strong{font-size:27px;color:#1c2b44;letter-spacing:-.04em}.finance-current-fee small{font-size:10px;color:#8e805e;letter-spacing:0}
+.finance-settings-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);gap:15px;align-items:start}
+.finance-scheduled-fee{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin:13px 0;background:#edf8f2;border:1px solid #d5eee2;border-radius:10px}
+.finance-scheduled-fee>div{display:grid;gap:4px}.finance-scheduled-fee b{font-size:10px;color:#237b5d}.finance-scheduled-fee span{font-size:11px;color:#397a62}
+.finance-history-panel{margin-top:15px}
+.finance-account-count{padding:6px 10px;border-radius:20px;background:#f2f4f7;color:#788598;font-size:9px;font-weight:800}
+.finance-account-list{display:grid;gap:10px}
+.finance-account-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px;border:1px solid #e9edf2;border-radius:12px;background:#fcfdff}
+.finance-account-row-icon{width:34px;height:34px;border-radius:10px;background:#f6efdf;color:#9c762e;display:grid;place-items:center;font-size:17px}
+.finance-account-row-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.finance-add-account-form{margin-top:20px;padding:16px;border:1px dashed #d8dfe9;border-radius:12px;background:#fbfcfe}
+.finance-add-account-form h3{margin-bottom:13px}
+.finance-add-account-form .btn{margin-top:12px}
+.finance-reference-field{display:none}
+.finance-settings-grid .finance-form{margin-top:17px}
+@media(max-width:1050px){.finance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-overview-grid{grid-template-columns:1fr}.finance-side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.finance-heading{align-items:flex-start;flex-direction:column}.finance-heading-actions{width:100%}.finance-heading-actions .btn{flex:1}.finance-tabs{margin:0 -2px 15px}.finance-metrics{gap:9px}.finance-metric-card{padding:14px}.finance-metric-card>strong{font-size:22px}.finance-overview-grid,.finance-settings-grid,.finance-form-layout{grid-template-columns:1fr}.finance-side-stack{grid-template-columns:1fr}.finance-filterbar{grid-template-columns:1fr 1fr}.finance-filterbar input{grid-column:1/-1}.finance-form-grid{grid-template-columns:1fr}.finance-form-grid .span-two{grid-column:auto}.finance-account-row{grid-template-columns:28px minmax(0,1fr);gap:9px}.finance-account-row-fields{grid-column:1/-1;grid-template-columns:1fr}.finance-account-row>.row-action{grid-column:2;justify-self:start}.finance-form-footer{align-items:flex-start;flex-direction:column}.finance-form-footer .btn{width:100%}.finance-student-lookup{grid-template-columns:1fr}.finance-student-lookup button{width:100%}.finance-quick-actions{padding:15px}.finance-action-grid{gap:8px}.finance-action-grid button{padding:11px}.finance-panel{padding:15px}}
+@media(max-width:390px){.finance-metrics{grid-template-columns:1fr}.finance-action-grid{grid-template-columns:1fr}.finance-filterbar{grid-template-columns:1fr}.finance-filterbar input{grid-column:auto}}
+
 </style></head><body><div class="app"><aside class="side">
   <div class="brand"><div class="logo">B</div><div><b>BIRUK ACADEMY</b><small>TAEKWONDO<br>MANAGEMENT</small></div></div>
   <div class="label">OVERVIEW</div>
@@ -323,37 +404,210 @@ function toggleMobileNav(){const app=document.querySelector(".app"),btn=document
 function closeMobileNav(){const app=document.querySelector(".app"),btn=document.getElementById("mobileMenu");app.classList.remove("nav-open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open navigation");btn.textContent="☰"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMobileNav()});document.addEventListener("click",e=>{const app=document.querySelector(".app");if(app.classList.contains("nav-open")&&!e.target.closest(".side")&&!e.target.closest("#mobileMenu"))closeMobileNav()});
 
-let paymentRows=[];
-async function loadPayments(){
+
+let paymentRows=[],financeAccounts=[],financeAccountsDraft=[],financeSettings={},financeHistory=[],financeTab='overview',financeStudent=null;
+const ETH_MONTH_NAMES=['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miazia','Ginbot','Sene','Hamle','Nehase','Pagume'];
+function financeMoney(v){return Number(v||0).toLocaleString('en-US')}
+function financeDate(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-ET',{year:'numeric',month:'short',day:'numeric'})}
+function financePeriod(x){return x.billingPeriod||((ETH_MONTH_NAMES[Number(x.billingMonth)-1]||x.billingMonth||'')+' '+(x.billingYear||''))||'—'}
+function financeStatusClass(s){s=String(s||'').toUpperCase();return s==='VERIFIED'?'finance-paid':s==='PENDING'?'finance-pending':s==='VOIDED'?'finance-voided':'finance-rejected'}
+async function financeRequest(method,path,body){
+ const options={method,headers:{...authHeaders,'Accept':'application/json'}};
+ if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
+ const r=await fetch(API+path,options);let d={};try{d=await r.json()}catch{}
+ if(r.status===401||r.status===403){logout();throw new Error(d.error||'Your session is no longer authorized.')}
+ if(!r.ok||d.success===false)throw new Error(d.error||'The finance request could not be completed.');
+ return d;
+}
+function financeDefaultPeriod(){
+ const parts=new Intl.DateTimeFormat('en-u-ca-ethiopic',{timeZone:'Africa/Addis_Ababa',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),v={};
+ parts.forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});
+ let year=v.year,month=v.month;
+ if(v.day>=25){month++;if(month>13){month=1;year++}}
+ return {year,month};
+}
+async function loadPayments(tab){
+ financeTab=tab||financeTab||'overview';
  const el=document.getElementById('content');
- el.innerHTML='<div class="pagehead"><div><h1>Fees & Payments</h1><p class="muted">Review submitted monthly fee receipts and check academy fee settings.</p></div><button class="btn" onclick="loadPayments()">Refresh</button></div><div class="muted">Loading secure payment records…</div>';
+ el.innerHTML='<div class="pagehead"><div><h1>Fees & Payments</h1><p class="muted">Academy collections, fee settings and bank accounts.</p></div><span class="status">SECURE FINANCE</span></div><div class="finance-loading"><div class="finance-spinner"></div>Loading academy finance records…</div>';
  try{
-  const results=await Promise.all([apiGet('/admin/payment-submissions'),apiGet('/fees/settings')]);
-  const data=results[0],settings=results[1].settings||{};
-  paymentRows=Array.isArray(data.submissions)?data.submissions:[];
-  const pending=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
-  const verified=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED');
-  const rejected=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='REJECTED');
-  const fmt=x=>Number(x||0).toLocaleString();
-  const row=x=>{
-   const period=x.billingPeriod||[x.ethiopianMonthName||x.ethiopianMonth||'',x.ethiopianYear||''].filter(Boolean).join(' ')||'—';
-   const state=String(x.status||'UNKNOWN').toUpperCase();
-   const stateClass=state==='REJECTED'?'inactive':'';
-   const actions='<button class="row-action" onclick="viewPaymentEvidence(&quot;'+esc(x.id)+'&quot;)">Receipt</button> '+(state==='PENDING'?'<button class="row-action" onclick="decidePayment(&quot;'+esc(x.id)+'&quot;,&quot;APPROVE&quot;)">Approve</button> <button class="row-action" onclick="decidePayment(&quot;'+esc(x.id)+'&quot;,&quot;REJECT&quot;)">Reject</button>':'');
-   return '<tr><td><b>'+esc(x.studentId||'—')+'</b><div class="muted">'+esc(x.studentName||'Student')+'</div></td><td>'+esc(period)+'</td><td><b>'+esc(fmt(x.amountETB??x.amount))+' '+esc(x.currency||'ETB')+'</b></td><td>'+esc(x.bankReference||'—')+'</td><td><span class="status '+stateClass+'">'+esc(state)+'</span></td><td>'+actions+'</td></tr>';
-  };
-  const scheduled=settings.pendingMonthlyFeeETB!=null?'<div class="notice">Scheduled fee: <b>'+fmt(settings.pendingMonthlyFeeETB)+' ETB</b> · Effective Ethiopian month '+esc(settings.pendingEffectiveMonth||'—')+'/'+esc(settings.pendingEffectiveYear||'—')+'</div>':'<p class="muted" style="font-size:11px;margin-top:8px">No future fee change is scheduled.</p>';
-  el.innerHTML='<div class="pagehead"><div><h1>Fees & Payments</h1><p class="muted">Live payment submissions from the academy database.</p></div><button class="btn" onclick="loadPayments()">↻ Refresh</button></div><div class="grid"><div class="card metric-card"><div class="metric-label">Monthly fee</div><div class="metric">'+fmt(settings.monthlyFeeETB)+' ETB</div><div class="metric-note">Current academy fee · Ethiopian calendar</div></div><div class="card metric-card"><div class="metric-label">Pending review</div><div class="metric">'+fmt(pending.length)+'</div><div class="metric-note">Receipts awaiting administrator decision</div></div><div class="card metric-card"><div class="metric-label">Verified submissions</div><div class="metric">'+fmt(verified.length)+'</div><div class="metric-note">Approved payment evidence</div></div><div class="card metric-card"><div class="metric-label">Rejected submissions</div><div class="metric">'+fmt(rejected.length)+'</div><div class="metric-note">Receipts not accepted</div></div></div><div class="card" style="margin-top:20px"><h2>Fee settings</h2><p class="muted" style="font-size:12px">Current monthly membership fee</p><b style="font-size:23px">'+fmt(settings.monthlyFeeETB)+' ETB</b>'+scheduled+'</div><div class="card" style="margin-top:20px"><div class="growth-head"><div><h2>Payment review queue</h2><p>Review receipts before confirming a student payment.</p></div><span class="status">'+pending.length+' pending</span></div><div class="tablebox" style="margin-top:16px;overflow:auto"><table><thead><tr><th>STUDENT</th><th>BILLING PERIOD</th><th>AMOUNT</th><th>REFERENCE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>'+ (paymentRows.length?paymentRows.sort((a,b)=>String(b.submittedAt||'').localeCompare(String(a.submittedAt||''))).map(row).join(''):'<tr><td colspan="6" class="muted">No payment submissions found.</td></tr>')+'</tbody></table></div><p class="muted" style="font-size:10px;margin-top:12px">Only administrators can approve or reject payment evidence. Approval updates the existing payment record and sends a Telegram notification when the student is linked.</p></div>';
- }catch(e){el.innerHTML='<div class="card"><h2>Unable to load fees and payments</h2><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="loadPayments()">Try again</button></div>'}
+  const results=await Promise.all([apiGet('/admin/payment-submissions'),apiGet('/fees/settings'),apiGet('/admin/payment-accounts'),apiGet('/admin/fee-history')]);
+  paymentRows=Array.isArray(results[0].submissions)?results[0].submissions:[];
+  financeSettings=results[1].settings||{};
+  financeAccounts=Array.isArray(results[2].accounts)?results[2].accounts:[];
+  financeHistory=Array.isArray(results[3].history)?results[3].history:[];
+  financeAccountsDraft=financeAccounts.map(x=>({...x}));
+  renderFinance();
+ }catch(e){el.innerHTML='<div class="card"><h2>Unable to load Finance Management</h2><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="loadPayments()">Try again</button></div>'}
+}
+function financeTabs(){
+ return '<div class="finance-tabs">'+
+ '<button class="'+(financeTab==='overview'?'active':'')+'" onclick="switchFinanceTab(\'overview\')">Overview</button>'+
+ '<button class="'+(financeTab==='history'?'active':'')+'" onclick="switchFinanceTab(\'history\')">Payment history</button>'+
+ '<button class="'+(financeTab==='record'?'active':'')+'" onclick="switchFinanceTab(\'record\')">＋ Record payment</button>'+
+ '<button class="'+(financeTab==='fees'?'active':'')+'" onclick="switchFinanceTab(\'fees\')">Fee settings</button>'+
+ '<button class="'+(financeTab==='accounts'?'active':'')+'" onclick="switchFinanceTab(\'accounts\')">Bank accounts</button></div>';
+}
+function renderFinance(){
+ const el=document.getElementById('content');
+ const pending=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
+ const verified=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED');
+ const rejected=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='REJECTED');
+ const voided=paymentRows.filter(x=>String(x.status||'').toUpperCase()==='VOIDED');
+ const totalVerified=verified.reduce((s,x)=>s+Number(x.amountETB??x.amount??0),0);
+ const heading='<div class="finance-heading"><div><span class="welcome-tag">ACADEMY FINANCE</span><h1>Fees & Payments</h1><p class="muted">Manage student fees, incoming payments and academy bank accounts.</p></div><div class="finance-heading-actions"><button class="btn btn-light" onclick="loadPayments()">↻ Refresh</button><button class="btn" onclick="switchFinanceTab(\'record\')">＋ Record payment</button></div></div>';
+ el.innerHTML=heading+financeTabs()+(financeTab==='overview'?renderFinanceOverview(pending,verified,rejected,voided,totalVerified):financeTab==='history'?renderFinanceHistory():financeTab==='record'?renderFinanceRecord():financeTab==='fees'?renderFinanceFees():renderFinanceAccounts());
+ if(financeTab==='record')setupFinanceRecordForm();
+ if(financeTab==='accounts')setupFinanceAccountForm();
+ if(financeTab==='fees')setupFinanceFeeForm();
+}
+function switchFinanceTab(tab){financeTab=tab;renderFinance();document.getElementById('content').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderFinanceOverview(pending,verified,rejected,voided,totalVerified){
+ const recent=[...paymentRows].sort((a,b)=>String(b.submittedAt||b.recordedAt||'').localeCompare(String(a.submittedAt||a.recordedAt||''))).slice(0,7);
+ const monthCounts={};paymentRows.forEach(x=>{if(String(x.status||'').toUpperCase()==='VERIFIED'){const k=financePeriod(x);monthCounts[k]=(monthCounts[k]||0)+Number(x.amountETB??x.amount??0)}});
+ const methods={};verified.forEach(x=>{const k=x.paymentMethod||((x.source==='ADMIN_MANUAL')?'Manual entry':'Online receipt');methods[k]=(methods[k]||0)+Number(x.amountETB??x.amount??0)});
+ const methodRows=Object.entries(methods).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="finance-method-row"><span>'+esc(k.replace(/_/g,' '))+'</span><b>'+financeMoney(v)+' ETB</b></div>').join('');
+ return '<div class="finance-metrics">'+
+ '<div class="finance-metric-card"><div class="finance-metric-top"><span>Monthly membership fee</span><span class="finance-metric-icon">ETB</span></div><strong>'+financeMoney(financeSettings.monthlyFeeETB??200)+' <small>ETB</small></strong><p>Current approved monthly fee</p></div>'+
+ '<div class="finance-metric-card"><div class="finance-metric-top"><span>Awaiting review</span><span class="finance-metric-icon amber">◷</span></div><strong>'+pending.length+'</strong><p>Payment receipts awaiting decision</p></div>'+
+ '<div class="finance-metric-card"><div class="finance-metric-top"><span>Verified payments</span><span class="finance-metric-icon green">✓</span></div><strong>'+verified.length+'</strong><p>Approved and recorded payments</p></div>'+
+ '<div class="finance-metric-card"><div class="finance-metric-top"><span>Verified collection</span><span class="finance-metric-icon">↗</span></div><strong>'+financeMoney(totalVerified)+' <small>ETB</small></strong><p>All verified records in the loaded history</p></div></div>'+
+ '<div class="finance-overview-grid"><section class="card finance-panel"><div class="finance-panel-head"><div><h2>Payment activity</h2><p class="muted">Latest fee transactions from the academy database.</p></div><button class="finance-text-btn" onclick="switchFinanceTab(\'history\')">View all →</button></div>'+
+ '<div class="tablebox finance-table-wrap"><table><thead><tr><th>STUDENT</th><th>PERIOD</th><th>AMOUNT</th><th>METHOD</th><th>STATUS</th></tr></thead><tbody>'+
+ (recent.length?recent.map(x=>'<tr><td><b>'+esc(x.studentName||'Student')+'</b><small class="finance-subtext">'+esc(x.studentId||'')+'</small></td><td>'+esc(financePeriod(x))+'</td><td><b>'+financeMoney(x.amountETB??x.amount)+' ETB</b></td><td>'+esc(x.paymentMethod||((x.source==='ADMIN_MANUAL')?'Manual':'Online'))+'</td><td><span class="finance-status '+financeStatusClass(x.status)+'">'+esc(x.status||'UNKNOWN')+'</span></td></tr>').join(''):'<tr><td colspan="5" class="muted">No payment records found.</td></tr>')+
+ '</tbody></table></div></section><div class="finance-side-stack"><section class="card finance-panel"><div class="finance-panel-head"><div><h2>Payment status</h2><p class="muted">Records by current status.</p></div></div>'+
+ '<div class="finance-status-list"><div><span class="finance-dot green"></span>Verified <b>'+verified.length+'</b></div><div><span class="finance-dot amber"></span>Pending review <b>'+pending.length+'</b></div><div><span class="finance-dot red"></span>Rejected <b>'+rejected.length+'</b></div><div><span class="finance-dot grey"></span>Voided <b>'+voided.length+'</b></div></div></section>'+
+ '<section class="card finance-panel"><div class="finance-panel-head"><div><h2>Collections by method</h2><p class="muted">Verified payment amounts.</p></div></div>'+(methodRows||'<p class="muted finance-empty">No verified payment data yet.</p>')+'</section></div></div>'+
+ '<section class="card finance-panel finance-quick-actions"><div><h2>Finance actions</h2><p class="muted">Common tasks for the academy office.</p></div><div class="finance-action-grid"><button onclick="switchFinanceTab(\'record\')"><span>＋</span><b>Record payment</b><small>Cash, bank transfer or Telebirr</small></button><button onclick="switchFinanceTab(\'fees\')"><span>ETB</span><b>Set new fee</b><small>Schedule the next monthly fee</small></button><button onclick="switchFinanceTab(\'accounts\')"><span>⌂</span><b>Manage accounts</b><small>Add or deactivate bank accounts</small></button><button onclick="switchFinanceTab(\'history\')"><span>▤</span><b>Payment history</b><small>Find, review or reverse a payment</small></button></div></section>';
+}
+function renderFinanceHistory(){
+ const statuses=['ALL','PENDING','VERIFIED','REJECTED','VOIDED'];
+ return '<section class="card finance-panel"><div class="finance-panel-head"><div><h2>Payment history</h2><p class="muted">All payment submissions, manual entries, rejections and reversals.</p></div><button class="btn btn-light" onclick="exportFinanceReport()">↓ Export CSV</button></div>'+
+ '<div class="finance-filterbar"><input id="financeSearch" type="search" placeholder="Search student name, ID or reference…" oninput="filterFinanceHistory()"><select id="financeStatusFilter" onchange="filterFinanceHistory()">'+statuses.map(s=>'<option value="'+s+'">'+(s==='ALL'?'All statuses':s.replace('_',' '))+'</option>').join('')+'</select><select id="financeMethodFilter" onchange="filterFinanceHistory()"><option value="ALL">All methods</option><option value="CASH">Cash</option><option value="BANK_TRANSFER">Bank transfer</option><option value="TELEBIRR">Telebirr</option><option value="OTHER">Other</option></select></div>'+
+ '<div class="tablebox finance-table-wrap"><table><thead><tr><th>STUDENT</th><th>BILLING PERIOD</th><th>DATE</th><th>METHOD</th><th>REFERENCE</th><th>AMOUNT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="financeHistoryRows">'+financeHistoryRows(paymentRows)+'</tbody></table></div><p class="finance-note">Voiding a verified payment keeps the original record and audit history. Pending receipts should be approved or rejected, not voided.</p></section>';
+}
+function financeHistoryRows(items){
+ if(!items.length)return '<tr><td colspan="8" class="muted">No matching payment records.</td></tr>';
+ return items.map(x=>{
+  const state=String(x.status||'UNKNOWN').toUpperCase(),method=x.paymentMethod||((x.source==='ADMIN_MANUAL')?'MANUAL ENTRY':'ONLINE RECEIPT');
+  const receipt=x.contentType?'<button class="row-action" onclick="viewPaymentEvidence(\\''+esc(x.id)+'\\')">Receipt</button>':'';
+  const actions=state==='PENDING'?receipt+' <button class="row-action" onclick="decidePayment(\\''+esc(x.id)+'\\',\\'APPROVE\\')">Approve</button> <button class="row-action" onclick="decidePayment(\\''+esc(x.id)+'\\',\\'REJECT\\')">Reject</button>':state==='VERIFIED'?receipt+' <button class="row-action finance-void-action" onclick="voidFinancePayment(\\''+esc(x.id)+'\\')">Void payment</button>':receipt;
+  return '<tr data-finance-search="'+esc([x.studentName,x.studentId,x.bankReference,financePeriod(x),method].join(' ').toLowerCase())+'" data-finance-status="'+esc(state)+'" data-finance-method="'+esc(String(x.paymentMethod||'ONLINE_RECEIPT').toUpperCase())+'"><td><b>'+esc(x.studentName||'Student')+'</b><small class="finance-subtext">'+esc(x.studentId||'')+'</small></td><td>'+esc(financePeriod(x))+'</td><td>'+esc(financeDate(x.recordedAt||x.submittedAt||x.voidedAt))+'</td><td>'+esc(method.replace(/_/g,' '))+'</td><td>'+esc(x.bankReference||'—')+'</td><td><b>'+financeMoney(x.amountETB??x.amount)+' ETB</b></td><td><span class="finance-status '+financeStatusClass(state)+'">'+esc(state)+'</span></td><td class="finance-actions-cell">'+(actions||'—')+'</td></tr>';
+ }).join('');
+}
+function filterFinanceHistory(){
+ const q=(document.getElementById('financeSearch')?.value||'').trim().toLowerCase(),status=document.getElementById('financeStatusFilter')?.value||'ALL',method=document.getElementById('financeMethodFilter')?.value||'ALL';
+ const filtered=paymentRows.filter(x=>(status==='ALL'||String(x.status||'').toUpperCase()===status)&&(method==='ALL'||String(x.paymentMethod||'ONLINE_RECEIPT').toUpperCase()===method)&&([x.studentName,x.studentId,x.bankReference,financePeriod(x),x.paymentMethod,x.source].join(' ').toLowerCase().includes(q)));
+ const target=document.getElementById('financeHistoryRows');if(target)target.innerHTML=financeHistoryRows(filtered);
+}
+function renderFinanceRecord(){
+ const p=financeDefaultPeriod(),monthOptions=ETH_MONTH_NAMES.map((n,i)=>'<option value="'+(i+1)+'" '+(p.month===i+1?'selected':'')+'>'+n+'</option>').join('');
+ return '<div class="finance-form-layout"><section class="card finance-panel"><div class="finance-panel-head"><div><span class="welcome-tag">NEW TRANSACTION</span><h2>Record a student payment</h2><p class="muted">Use this for fees received directly by the academy office.</p></div></div>'+
+ '<form id="financeRecordForm" class="finance-form"><div class="finance-form-section"><b>1. Student information</b><div class="finance-student-lookup"><label>Student ID<input id="financeStudentId" inputmode="numeric" maxlength="5" placeholder="e.g. 10001" required></label><button type="button" class="btn btn-light" onclick="lookupFinanceStudent()">Find student</button></div><div id="financeStudentResult" class="finance-student-result">Enter the student's five-digit ID and select Find student.</div></div>'+
+ '<div class="finance-form-section"><b>2. Payment details</b><div class="finance-form-grid"><label>Billing month<select id="financeBillingMonth" required>'+monthOptions+'</select></label><label>Ethiopian year<input id="financeBillingYear" type="number" min="2010" max="3000" value="'+p.year+'" required></label><label>Amount (ETB)<input id="financeAmount" type="number" min="1" step="1" value="'+Number(financeSettings.monthlyFeeETB??200)+'" required></label><label>Payment date<input id="financePaymentDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required></label><label>Payment method<select id="financePaymentMethod" required><option value="CASH">Cash</option><option value="BANK_TRANSFER">Bank transfer</option><option value="TELEBIRR">Telebirr</option><option value="OTHER">Other</option></select></label><label id="financeAccountField">Bank / receiving account<select id="financeBankAccount"><option value="">Select an account (optional)</option>'+financeAccounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.bankName)+' · '+esc(a.accountNumber)+'</option>').join('')+'</select></label><label id="financeReferenceField" class="finance-reference-field">Transaction reference<input id="financeBankReference" maxlength="100" placeholder="Bank or Telebirr transaction ID"></label><label class="span-two">Office notes<textarea id="financeNotes" rows="3" maxlength="500" placeholder="Optional internal note, receipt number or cashier details"></textarea></label></div></div>'+
+ '<div class="finance-form-warning"><b>Important</b><span>Manual entry records a full monthly fee and marks it verified immediately. Partial payments and split instalments are not enabled.</span></div><div class="finance-form-footer"><button type="button" class="btn btn-light" onclick="switchFinanceTab(\'history\')">Cancel</button><button type="submit" class="btn" id="financeRecordSubmit">Save payment</button></div><div id="financeRecordMessage" role="status"></div></form></section>'+
+ '<aside class="finance-record-aside"><div class="card finance-panel"><h3>Before you save</h3><ul><li>Confirm the student ID and name.</li><li>Choose the correct Ethiopian billing month.</li><li>Check the amount received.</li><li>For transfers, enter the transaction reference.</li></ul></div><div class="card finance-panel"><h3>Current monthly fee</h3><strong class="finance-aside-amount">'+financeMoney(financeSettings.monthlyFeeETB??200)+' ETB</strong><p class="muted">The backend checks the fee that applies to the selected billing month.</p></div></aside></div>';
+}
+function setupFinanceRecordForm(){
+ const form=document.getElementById('financeRecordForm');if(!form)return;
+ form.elements?.financePaymentMethod;
+ document.getElementById('financePaymentMethod').addEventListener('change',toggleFinancePaymentFields);
+ form.addEventListener('submit',saveFinanceManualPayment);
+ toggleFinancePaymentFields();
+}
+function toggleFinancePaymentFields(){
+ const method=document.getElementById('financePaymentMethod')?.value||'CASH';
+ const account=document.getElementById('financeAccountField'),ref=document.getElementById('financeReferenceField');
+ if(account)account.style.display=(method==='BANK_TRANSFER'||method==='TELEBIRR')?'grid':'none';
+ if(ref)ref.style.display=(method==='BANK_TRANSFER'||method==='TELEBIRR')?'grid':'none';
+}
+async function lookupFinanceStudent(){
+ const input=document.getElementById('financeStudentId'),id=input.value.trim(),host=document.getElementById('financeStudentResult');
+ if(!/^\d{5}$/.test(id)){host.innerHTML='<span class="finance-inline-error">Enter a valid five-digit student ID.</span>';financeStudent=null;return}
+ host.textContent='Checking student record…';
+ try{const d=await apiGet('/students/'+encodeURIComponent(id)),s=d.student||{};if(String(s.status||'ACTIVE').toUpperCase()!=='ACTIVE')throw new Error('This student is not active.');financeStudent=s;host.innerHTML='<b>'+esc(s.name||'Student')+'</b><span>ID '+esc(s.studentId||id)+' · '+esc(s.currentBelt||s.belt||'WHITE')+' belt · Active</span>'}
+ catch(e){financeStudent=null;host.innerHTML='<span class="finance-inline-error">'+esc(e.message)+'</span>'}
+}
+async function saveFinanceManualPayment(event){
+ event.preventDefault();const msg=document.getElementById('financeRecordMessage'),btn=document.getElementById('financeRecordSubmit');
+ if(!financeStudent||String(financeStudent.studentId||'')!==document.getElementById('financeStudentId').value.trim()){msg.textContent='Find and confirm the student before saving.';return}
+ const accountId=document.getElementById('financeBankAccount').value,account=financeAccounts.find(x=>x.id===accountId)||{};
+ const body={studentId:document.getElementById('financeStudentId').value.trim(),billingYear:Number(document.getElementById('financeBillingYear').value),billingMonth:Number(document.getElementById('financeBillingMonth').value),amountETB:Number(document.getElementById('financeAmount').value),paymentDate:document.getElementById('financePaymentDate').value,paymentMethod:document.getElementById('financePaymentMethod').value,bankName:account.bankName||'',bankReference:document.getElementById('financeBankReference').value.trim(),notes:document.getElementById('financeNotes').value.trim()};
+ if(!confirm('Record '+financeMoney(body.amountETB)+' ETB for '+financeStudent.name+' ('+body.studentId+') for '+ETH_MONTH_NAMES[body.billingMonth-1]+' '+body.billingYear+'? This will mark the monthly fee as verified.'))return;
+ btn.disabled=true;btn.textContent='Saving…';msg.textContent='Saving payment and audit record…';
+ try{const d=await financeRequest('POST','/admin/payment-submissions/manual',body);msg.textContent=d.message||'Payment recorded.';alert('Payment recorded successfully.');financeStudent=null;await loadPayments('history')}
+ catch(e){msg.textContent=e.message}
+ finally{btn.disabled=false;btn.textContent='Save payment'}
+}
+function renderFinanceFees(){
+ const scheduled=financeSettings.pendingMonthlyFeeETB!=null;
+ const historyRows=financeHistory.slice(0,12).map(x=>'<tr><td>'+esc(financeDate(x.changedAt||x.cancelledAt))+'</td><td>'+financeMoney(x.previousMonthlyFeeETB??x.cancelledFeeETB??0)+' ETB</td><td><b>'+financeMoney(x.newMonthlyFeeETB??x.cancelledFeeETB??0)+' ETB</b></td><td>'+esc((x.action||'SCHEDULED').replace(/_/g,' '))+'</td><td>'+esc((ETH_MONTH_NAMES[Number(x.effectiveMonth)-1]||'')+' '+(x.effectiveYear||''))+'</td></tr>').join('');
+ return '<div class="finance-settings-grid"><section class="card finance-panel"><div class="finance-panel-head"><div><span class="welcome-tag">FEE STRUCTURE</span><h2>Monthly membership fee</h2><p class="muted">Set the standard monthly training fee for students.</p></div></div><div class="finance-current-fee"><span>Current fee</span><strong>'+financeMoney(financeSettings.monthlyFeeETB??200)+' <small>ETB / month</small></strong></div>'+
+ (scheduled?'<div class="finance-scheduled-fee"><div><b>Upcoming fee change</b><span>'+financeMoney(financeSettings.pendingMonthlyFeeETB)+' ETB from '+esc(ETH_MONTH_NAMES[Number(financeSettings.pendingEffectiveMonth)-1]||'Month '+financeSettings.pendingEffectiveMonth)+' '+esc(financeSettings.pendingEffectiveYear)+'</span></div><button class="row-action finance-void-action" onclick="cancelScheduledFinanceFee()">Cancel change</button></div>':'<p class="finance-note">No future fee change is scheduled.</p>')+
+ '<form id="financeFeeForm" class="finance-form"><label>New monthly fee (ETB)<input id="financeNewFee" type="number" min="1" max="100000" step="1" value="'+financeSettings.monthlyFeeETB+'" required></label><button class="btn" type="submit">Schedule new fee →</button><p class="finance-note">The new rate takes effect from the next Ethiopian month. Existing payments and past periods are not changed.</p><div id="financeFeeMessage" role="status"></div></form></section>'+
+ '<aside class="card finance-panel"><h3>Fee management guidelines</h3><ul><li>Fee changes are scheduled for the next Ethiopian month.</li><li>Payment records keep the rate that applied to their billing period.</li><li>Students with a verified payment are not charged again for that month.</li><li>Cancelled changes remain in the fee audit history.</li></ul></aside></div>'+
+ '<section class="card finance-panel finance-history-panel"><div class="finance-panel-head"><div><h2>Fee change history</h2><p class="muted">Administrator changes and cancellations.</p></div></div><div class="tablebox finance-table-wrap"><table><thead><tr><th>DATE</th><th>PREVIOUS / CANCELLED</th><th>NEW RATE</th><th>ACTION</th><th>EFFECTIVE PERIOD</th></tr></thead><tbody>'+(historyRows||'<tr><td colspan="5" class="muted">No fee changes have been recorded.</td></tr>')+'</tbody></table></div></section>';
+}
+function setupFinanceFeeForm(){const form=document.getElementById('financeFeeForm');if(form)form.addEventListener('submit',scheduleFinanceFee)}
+async function scheduleFinanceFee(event){
+ event.preventDefault();const msg=document.getElementById('financeFeeMessage'),amount=Number(document.getElementById('financeNewFee').value);
+ if(!Number.isInteger(amount)||amount<1||amount>100000){msg.textContent='Enter a whole ETB amount between 1 and 100,000.';return}
+ if(!confirm('Schedule the new monthly fee of '+financeMoney(amount)+' ETB for the next Ethiopian month?'))return;
+ try{const d=await financeRequest('PATCH','/fees/settings',{monthlyFeeETB:amount});msg.textContent=d.message||'New fee scheduled.';await loadPayments('fees')}catch(e){msg.textContent=e.message}
+}
+async function cancelScheduledFinanceFee(){
+ if(!confirm('Cancel the pending monthly fee change? The current fee will remain active.'))return;
+ try{await financeRequest('PATCH','/fees/settings',{cancelPendingChange:true});alert('Scheduled fee change cancelled.');await loadPayments('fees')}catch(e){alert(e.message)}
+}
+function renderFinanceAccounts(){
+ return '<section class="card finance-panel"><div class="finance-panel-head"><div><span class="welcome-tag">PAYMENT CHANNELS</span><h2>Bank and payment accounts</h2><p class="muted">These accounts are displayed to students when they submit payment evidence.</p></div><span class="finance-account-count">'+financeAccountsDraft.length+' / 10 accounts</span></div>'+
+ '<div class="finance-account-list" id="financeAccountList">'+financeAccountsDraft.map((a,i)=>financeAccountRow(a,i)).join('')+'</div>'+
+ '<form id="financeAddAccountForm" class="finance-add-account-form"><h3>Add a receiving account</h3><div class="finance-form-grid"><label>Bank / provider name<input id="financeNewBankName" maxlength="80" placeholder="e.g. Commercial Bank of Ethiopia" required></label><label>Account number<input id="financeNewBankNumber" maxlength="40" placeholder="Bank account number" required></label><label class="span-two">Account holder name<input id="financeNewBankHolder" maxlength="120" placeholder="Official account name" required></label></div><button class="btn btn-light" type="submit">＋ Add account to list</button></form>'+
+ '<div class="finance-form-footer"><span class="finance-note">Removing an account deactivates it for new payments; existing payment history is retained.</span><button class="btn" onclick="saveFinanceAccounts()">Save account changes</button></div><div id="financeAccountMessage" role="status"></div></section>';
+}
+function financeAccountRow(a,i){
+ return '<div class="finance-account-row" data-account-id="'+esc(a.id||'')+'"><div class="finance-account-row-icon">⌂</div><div class="finance-account-row-fields"><label>Bank / provider<input data-account-field="bankName" value="'+esc(a.bankName||'')+'" maxlength="80"></label><label>Account number<input data-account-field="accountNumber" value="'+esc(a.accountNumber||'')+'" maxlength="40"></label><label>Account holder<input data-account-field="accountName" value="'+esc(a.accountName||'')+'" maxlength="120"></label></div><button class="row-action finance-void-action" type="button" onclick="removeFinanceAccount('+i+')">Deactivate</button></div>';
+}
+function setupFinanceAccountForm(){const form=document.getElementById('financeAddAccountForm');if(form)form.addEventListener('submit',addFinanceAccount)}
+function addFinanceAccount(event){
+ event.preventDefault();
+ if(financeAccountsDraft.length>=10){alert('A maximum of 10 active payment accounts is supported.');return}
+ const bankName=document.getElementById('financeNewBankName').value.trim(),accountNumber=document.getElementById('financeNewBankNumber').value.trim(),accountName=document.getElementById('financeNewBankHolder').value.trim();
+ if(bankName.length<2||accountNumber.length<4||accountName.length<2){alert('Complete the bank name, account number and holder name.');return}
+ financeAccountsDraft.push({id:'',bankName,accountNumber,accountName,active:true});renderFinance();document.getElementById('financeAccountMessage').textContent='Account added to the unsaved list. Select Save account changes to confirm.';
+}
+function collectFinanceAccountRows(){
+ return [...document.querySelectorAll('.finance-account-row')].map(row=>({id:row.dataset.accountId||undefined,bankName:row.querySelector('[data-account-field="bankName"]').value.trim(),accountNumber:row.querySelector('[data-account-field="accountNumber"]').value.trim(),accountName:row.querySelector('[data-account-field="accountName"]').value.trim()}));
+}
+function removeFinanceAccount(index){
+ if(!confirm('Deactivate this payment account for new student payments?'))return;
+ const rows=collectFinanceAccountRows();rows.splice(index,1);financeAccountsDraft=rows;renderFinance();
+}
+async function saveFinanceAccounts(){
+ const msg=document.getElementById('financeAccountMessage'),accounts=collectFinanceAccountRows();
+ if(accounts.length>10){msg.textContent='A maximum of 10 accounts is supported.';return}
+ for(const a of accounts){if(a.bankName.length<2||a.accountNumber.length<4||a.accountName.length<2){msg.textContent='Each account requires a bank name, account number and holder name.';return}}
+ if(!confirm('Save '+accounts.length+' active payment account(s)? Removed accounts will be deactivated.'))return;
+ try{const d=await financeRequest('PUT','/admin/payment-accounts',{accounts});msg.textContent=d.message||'Payment accounts saved.';await loadPayments('accounts')}catch(e){msg.textContent=e.message}
 }
 async function decidePayment(id,decision){
  let note='';
  if(decision==='REJECT'){note=prompt('Please enter the reason for rejecting this receipt:');if(note===null)return;if(!note.trim()){alert('A rejection reason is required.');return}}
  if(decision==='APPROVE'&&!confirm('Confirm that you have checked this receipt and want to approve the payment?'))return;
- try{const r=await fetch(API+'/admin/payment-submissions/'+encodeURIComponent(id)+'/decision',{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify({decision,note})});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Payment review failed');alert(d.message||'Payment updated.');await loadPayments()}catch(e){alert(e.message)}
+ try{const d=await financeRequest('POST','/admin/payment-submissions/'+encodeURIComponent(id)+'/decision',{decision,note});alert(d.message||'Payment updated.');await loadPayments('history')}catch(e){alert(e.message)}
+}
+async function voidFinancePayment(id){
+ const reason=prompt('Why are you reversing this verified payment? This reason will be stored in the audit history.');if(reason===null)return;if(reason.trim().length<5){alert('Enter a reason of at least five characters.');return}
+ if(!confirm('Void this payment? The original record will remain in the audit history and the student's monthly fee will become unpaid.'))return;
+ try{const d=await financeRequest('POST','/admin/payment-submissions/'+encodeURIComponent(id)+'/void',{reason});alert(d.message||'Payment voided.');await loadPayments('history')}catch(e){alert(e.message)}
 }
 async function viewPaymentEvidence(id){
  try{const r=await fetch(API+'/admin/payment-submissions/'+encodeURIComponent(id)+'/evidence',{headers:authHeaders});if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'Could not open receipt')}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download='payment-evidence-'+id;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){alert(e.message)}
+}
+function exportFinanceReport(){
+ const rows=[['Student ID','Student name','Billing period','Amount ETB','Payment method','Bank reference','Status','Recorded date','Source','Void reason'],...paymentRows.map(x=>[x.studentId,x.studentName,financePeriod(x),x.amountETB??x.amount,x.paymentMethod||'',x.bankReference||'',x.status||'',x.recordedAt||x.submittedAt||'',x.source||'',x.voidReason||''])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download='biruk-academy-payment-history.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 
 let academyExams=[];
