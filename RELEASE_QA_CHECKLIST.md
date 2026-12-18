@@ -154,3 +154,17 @@ Cloudflare accepted the Worker package with no upload errors and reported `has_p
 
 Version 209 ID: `91726a8c-eb2c-4c33-ad7d-e641828e9159`.
 Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. Authenticated payment approval/rejection testing has not been performed.
+
+
+## Staff login and role-aware navigation review — 18 Dec 2026
+
+- [ ] Sign in with an active ADMIN account; confirm the server returns a valid session and the correct role is shown in the portal.
+- [ ] Sign in with a COACH account; confirm only permitted coach workflows are visible and direct requests to ADMIN-only APIs still return 403.
+- [ ] Sign in with a REGISTRATION_OFFICER account; confirm only permitted registration workflows are visible and direct requests to ADMIN-only APIs still return 403.
+- [ ] Sign in with a STUDENT_ADMIN account; confirm the narrow student-management scope is respected in both navigation and direct API requests.
+- [ ] Confirm inactive or removed staff roles cannot retain access by reusing an old session token.
+- [ ] Confirm expired/invalid tokens clear the session and return the user to login.
+- [ ] Confirm the portal never trusts a role value from local/session storage or a client request.
+- [ ] Confirm the server-verified role endpoint returns only the minimum session fields required by the UI.
+
+**Review finding:** the current frontend stores the Firebase ID token and checks access through `GET /students?limit=1`, but does not yet fetch a verified staff role for role-aware navigation. This is a usability gap, not a replacement for backend authorization. Do not implement a new Worker endpoint until the exact latest staged Worker source is available, to avoid overwriting versions 206–209.
