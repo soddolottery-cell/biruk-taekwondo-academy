@@ -6,7 +6,7 @@ A digital management platform for Biruk Taekwondo Academy, combining a student T
 
 - **Student Telegram bot** — student registration, account linking, profile, fees and payment workflows, belt progress, notifications, and published examination results.
 - **Student Mini App** — mobile student portal for academy information and self-service.
-- **Admin Portal** — dashboard, student directory and profiles, fees and payments, examinations, staff roles, and settings.
+- **Admin Portal** — dashboard, student directory and profiles, fees and payments, examinations, belt progression, coach and training-group assignments, reports, staff roles, and settings.
 - **Backend** — Cloudflare Worker with Firestore integration.
 
 ## Product principles
@@ -49,3 +49,8 @@ See:
 - Database: Firestore.
 
 Do not commit API keys, service-account JSON, bot tokens, passwords, or other secrets.
+
+
+## Development status
+
+The current development branch includes improvements to reporting, belt progression and audit history, and coach/training-group assignments. The new coach-assignment and belt-promotion backend APIs are staged in Cloudflare Worker version 202 and remain undeployed pending authenticated integration testing and release approval.
