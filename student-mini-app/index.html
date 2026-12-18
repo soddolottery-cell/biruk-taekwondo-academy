@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a29">
+<title>Biruk Taekwondo Academy</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1320;--surface:#111e2e;--surface2:#17263a;--surface3:#20334a;--ink:#f4f6fa;--muted:#9aaabd;--line:#26384d;--gold:#e4c16d;--gold2:#b78c3d;--green:#55c99a;--red:#f18b8b;--tg-bg:var(--bg);--tg-text:var(--ink);--tg-hint:var(--muted);--tg-button:var(--gold);--tg-button-text:#17202c}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 85% -8%,#253b55 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 calc(88px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}.app{max-width:720px;margin:auto;padding:14px 16px 28px}.topline{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 15px}.brand{display:flex;align-items:center;gap:10px}.crest{width:40px;height:40px;border:1px solid #caa85e;border-radius:13px;background:linear-gradient(145deg,#f0d994,#bd913d);display:grid;place-items:center;color:#18263a;font-weight:950;letter-spacing:-1px;box-shadow:0 5px 18px #d3ad5430}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:.17em;font-weight:850}.brand strong{display:block;font-size:12px;letter-spacing:.045em}.secure{font-size:9px;color:#a6b5c5;border:1px solid var(--line);border-radius:20px;padding:6px 9px;display:flex;align-items:center;gap:5px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px #55c99a80}
+.hero{position:relative;overflow:hidden;border:1px solid #d8b45c55;border-radius:23px;padding:20px;background:linear-gradient(130deg,#1a2c42 0%,#142236 58%,#263b50 100%);box-shadow:0 16px 38px #0005;margin-bottom:17px}.hero:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #d9b75c25;border-radius:50%;right:-95px;top:-100px;box-shadow:0 0 0 20px #d9b75c08,0 0 0 42px #d9b75c06}.hero:after{content:"🥋";position:absolute;right:17px;bottom:4px;font-size:76px;opacity:.12;filter:grayscale(1);transform:rotate(-12deg)}.hero-content{position:relative;z-index:1}.eyebrow{font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:850}.greeting{margin-top:22px;color:#b9c6d4;font-size:12px}.hero h1{font-size:26px;letter-spacing:-.045em;line-height:1.12;margin:4px 0 7px;max-width:75%}.hero p{font-size:11px;color:#bdc9d7;margin:0}.hero-foot{display:flex;align-items:center;gap:7px;margin-top:17px;color:#e5d5ad;font-size:9px;letter-spacing:.06em}.hero-foot span{height:1px;width:26px;background:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.section-head h2{font-size:14px;margin:0;letter-spacing:-.015em}.section-head small{font-size:9px;color:var(--muted)}
+.profile-card{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#17283b,#132033);border:1px solid #2b4057;border-radius:18px;padding:13px}.avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f0d994,#bd913d);color:#17263a;font-size:16px;font-weight:900}.profile-copy{min-width:0;flex:1}.profile-copy strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profile-copy small{font-size:10px;color:var(--muted)}.member-tag{border:1px solid #d6b45b55;color:var(--gold);border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0;box-shadow:0 5px 18px #0002}.tile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.tile-icon{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#d9b45b17;color:var(--gold);font-size:16px}.tile-kicker{font-size:9px;color:var(--muted)}.tile strong{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.tile small{display:block;font-size:9px;color:var(--muted);margin-top:5px}.progress-card{background:linear-gradient(115deg,#192b40,#142236);border:1px solid #34475a;border-radius:18px;padding:15px}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress-top strong{font-size:12px}.belt-label{font-size:9px;color:var(--gold);font-weight:800;border:1px solid #d6b45b55;padding:5px 8px;border-radius:20px}.belt-track{display:flex;align-items:center;gap:5px;margin:16px 0 9px}.belt-step{height:7px;border-radius:9px;flex:1;background:#35465a}.belt-step.done{background:linear-gradient(90deg,#b88b3a,#edcf82);box-shadow:0 0 10px #d9b45b40}.progress-note{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}.list{display:grid}.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.list-row strong{font-size:11px}.list-row small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.list-value{font-size:10px;color:#dce4ec;text-align:right;overflow-wrap:anywhere}.pill{font-size:9px;font-weight:800;padding:5px 9px;border-radius:20px;background:#153e36;color:#70d9b2;white-space:nowrap}.pill.pending{background:#49391e;color:#f0ce7e}.pill.neutral{background:#26364a;color:#b7c4d3}
+.notice{background:#1c2c40;border:1px solid #34485e;border-radius:14px;padding:13px;color:#c0ccda;font-size:10px}.notice b{color:var(--gold)}.empty-icon{font-size:20px;margin-bottom:5px}
+.page{display:none}.page.active{display:block}.nav{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#101b2aee;backdrop-filter:blur(18px);border-top:1px solid #314156;display:flex;justify-content:center;gap:3px}.nav button{border:0;background:transparent;color:#8fa0b4;border-radius:13px;min-width:0;flex:1;padding:7px 3px 6px;font-size:9px;font-weight:750;display:grid;justify-items:center;gap:4px}.nav button .nav-icon{font-size:17px;line-height:1.1}.nav button.active{background:#d6b45b18;color:var(--gold)}
+.state{max-width:390px;margin:22vh auto 0;text-align:center;padding:26px}.state .crest{margin:0 auto 17px}.state h2{font-size:19px;margin:8px 0}.state p{font-size:12px;color:var(--muted);line-height:1.6}.retry{border:0;border-radius:12px;background:linear-gradient(120deg,#efd58d,#bd913e);color:#18263a;padding:12px 20px;font-weight:850;font-size:12px}.loading{width:27px;height:27px;border:2px solid #35465a;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:18px auto}@keyframes spin{to{transform:rotate(360deg)}}.hidden{display:none!important}
+@media(min-width:560px){.app{padding:22px 22px 32px}.hero{padding:26px}.hero h1{font-size:30px}.grid{gap:13px}.tile{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="loading" class="state"><div class="crest">BT</div><div class="loading"></div><h2>Preparing your academy</h2><p>Securely connecting your Telegram account…</p></main>
+<main id="outside" class="state hidden"><div class="crest">BT</div><h2>Open inside Telegram</h2><p>This student portal is designed to open from the official academy bot. Return to your Telegram chat and tap <b>Open Student Portal</b>.</p></main>
+<main id="error" class="state hidden"><div class="crest">BT</div><h2 id="errorTitle">Student portal unavailable</h2><p id="errorText">Please try again from the academy Telegram bot.</p><button class="retry" id="retry">Try again</button></main>
+<div id="app" class="app hidden">
+<div class="topline"><div class="brand"><div class="crest">BT</div><div><small>OFFICIAL STUDENT PORTAL</small><strong>BIRUK TAEKWONDO ACADEMY</strong></div></div><div class="secure"><i class="dot"></i> SECURE</div></div>
+<header class="hero"><div class="hero-content"><div class="eyebrow">DISCIPLINE · RESPECT · EXCELLENCE</div><div class="greeting">WELCOME BACK</div><h1 id="studentName">Athlete</h1><p>Your journey. Your discipline. Your progress.</p><div class="hero-foot"><span></span> TRAIN WITH PURPOSE</div></div></header>
+<section id="home" class="page active">
+<div class="profile-card"><div class="avatar" id="initials">BT</div><div class="profile-copy"><strong id="profileName">Academy Student</strong><small id="studentMeta">Student profile</small></div><div class="member-tag" id="memberTag">MEMBER</div></div>
+<div class="section-head"><h2>Training overview</h2><small>YOUR ACADEMY</small></div>
+<div class="grid">
+<div class="tile"><div class="tile-top"><div class="tile-icon">🥋</div><span class="tile-kicker">RANK</span></div><strong id="belt">Not assigned</strong><small>Current belt level</small></div>
+<div class="tile"><div class="tile-top"><div class="tile-icon">◈</div><span class="tile-kicker">MEMBERSHIP</span></div><strong id="membership">—</strong><small id="memberSub">Account status</small></div>
+<div class="tile"><div class="tile-top"><div class="tile-icon">₿</div><span class="tile-kicker">FEES</span></div><strong id="feeStatus">—</strong><small id="feePeriod">Payment status</small></div>
+<div class="tile"><div class="tile-top"><div class="tile-icon">🏅</div><span class="tile-kicker">STUDENT</span></div><strong id="studentId">—</strong><small>Academy record number</small></div>
+</div>
+<div class="section-head"><h2>Belt journey</h2><small>PROGRESS</small></div>
+<div class="progress-card"><div class="progress-top"><strong id="beltCurrent">Your current rank</strong><span class="belt-label" id="beltNext">NEXT LEVEL · TBD</span></div><div class="belt-track" id="beltTrack"><i class="belt-step done"></i><i class="belt-step"></i><i class="belt-step"></i><i class="belt-step"></i><i class="belt-step"></i></div><div class="progress-note"><span>Current belt</span><span id="beltNote">Progress recorded by academy</span></div></div>
+<div class="section-head"><h2>Academy updates</h2><small>ANNOUNCEMENTS</small></div>
+<div class="panel list" id="updates"><div class="notice"><div class="empty-icon">✦</div><b>Stay ready.</b><br>New academy announcements will appear here.</div></div>
+</section>
+<section id="profile" class="page"><div class="section-head"><h2>My profile</h2><small>PERSONAL RECORD</small></div><div class="panel list" id="profileDetails"></div></section>
+<section id="fees" class="page"><div class="section-head"><h2>Fees & payments</h2><small>MEMBERSHIP</small></div><div class="panel list" id="feeDetails"></div></section>
+<section id="beltProgress" class="page"><div class="section-head"><h2>Belt progress</h2><small>RANK HISTORY</small></div><div class="panel list" id="beltDetails"></div></section>
+<section id="exams" class="page"><div class="section-head"><h2>Examination results</h2><small>ASSESSMENTS</small></div><div class="panel list" id="examDetails"></div></section>
+</div>
+<nav id="nav" class="nav hidden" aria-label="Student navigation"><button class="active" data-page="home"><span class="nav-icon">⌂</span>Home</button><button data-page="profile"><span class="nav-icon">♙</span>Profile</button><button data-page="fees"><span class="nav-icon">◈</span>Fees</button><button data-page="beltProgress"><span class="nav-icon">🥋</span>Belt</button><button data-page="exams"><span class="nav-icon">▤</span>Exams</button></nav>
+<script>
+(() => {
+  const API = "https://biruk-taekwondo-api.biruktesfa8181.workers.dev";
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const byId = id => document.getElementById(id);
+  const screens = ["loading","outside","error","app","nav"];
+  const show = id => { screens.forEach(x=>byId(x).classList.add("hidden")); byId(id).classList.remove("hidden"); };
+  const safe = v => v == null || v === "" ? "Not available" : String(v);
+  const esc = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const row = (label,value) => '<div class="list-row"><div><strong>'+esc(label)+'</strong></div><span class="list-value">'+esc(safe(value))+'</span></div>';
+  const setList = (id,items,message) => {byId(id).innerHTML=items&&items.length?items.join(""):'<div class="notice">'+esc(message)+'</div>';};
+  function applyTelegramTheme(){
+    if(!tg || !tg.themeParams)return;
+    const p=tg.themeParams,root=document.documentElement;
+    if(p.bg_color)root.style.setProperty("--tg-bg",p.bg_color);
+    if(p.text_color)root.style.setProperty("--tg-text",p.text_color);
+    if(p.hint_color)root.style.setProperty("--tg-hint",p.hint_color);
+    // Keep academy's premium navy/gold identity; Telegram theme values are used for safe-area/status integration only.
+    if(tg.setHeaderColor)tg.setHeaderColor("#101a29");
+    if(tg.setBackgroundColor)tg.setBackgroundColor("#0b1320");
+  }
+  function setBeltProgress(s){
+    byId("beltCurrent").textContent=s.currentBelt||s.beltRank||"Current belt not recorded";
+    byId("beltNext").textContent=s.nextBelt?("NEXT · "+String(s.nextBelt).toUpperCase()):"NEXT LEVEL · TBD";
+    byId("belt").textContent=s.currentBelt||s.beltRank||"Not assigned";
+    byId("beltNote").textContent=s.nextBelt?("Next: "+s.nextBelt):"Progress recorded by academy";
+  }
+  async function openPortal(){
+    if(!tg || !tg.initData){show("outside");return;}
+    tg.ready();tg.expand();applyTelegramTheme();
+    try{
+      // Use the academy's existing, production Telegram Web App authentication endpoint.
+      const login=await fetch(API+"/student/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({initData:tg.initData})});
+      const auth=await login.json().catch(()=>({}));
+      if(!login.ok||!auth.success||!auth.token)throw new Error(auth.error||"Telegram account is not linked to an active student record.");
+      // The signed Telegram initData is exchanged for a short-lived student bearer token.
+      const response=await fetch(API+"/student/me",{headers:{"Accept":"application/json","Authorization":"Bearer "+auth.token}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.success)throw new Error(data.error||"Could not load your academy student record.");
+      const s=data.student||{},fee=data.feeStatus||{};
+      const name=s.name||auth.student?.name||"Academy Student";
+      byId("studentName").textContent=name;byId("profileName").textContent=name;
+      byId("initials").textContent=name.split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+      byId("studentMeta").textContent="Student ID · "+safe(s.studentId||auth.student?.studentId);
+      byId("studentId").textContent=s.studentId||auth.student?.studentId||"—";
+      byId("membership").textContent=s.status||auth.student?.status||"Not available";
+      byId("memberTag").textContent=String(s.status||auth.student?.status||"MEMBER").toUpperCase();
+      byId("memberSub").textContent=s.branch||"Academy member";
+      byId("feeStatus").textContent=fee.status||"Not available";
+      byId("feePeriod").textContent=fee.currentPeriod||"Current billing period";
+      setBeltProgress(s);
+      setList("profileDetails",[
+        row("Full name",s.name),row("Student ID",s.studentId),row("Phone",s.phone),
+        row("Email",s.email),row("Date of birth",s.dateOfBirth),row("Gender",s.gender),
+        row("Current belt",s.currentBelt),row("Next belt",s.nextBelt),row("Coach",s.coach),
+        row("Training days",s.trainingDays),row("Class time",s.classTime),row("Branch",s.branch),
+        row("Membership status",s.status)
+      ],"Your profile details are not available yet.");
+      const feeRows=[
+        row("Payment status",fee.status),row("Current period",fee.currentPeriod),
+        row("Monthly fee",fee.monthlyFeeETB==null?null:Number(fee.monthlyFeeETB).toLocaleString()+" ETB"),
+        row("Payment details",fee.details),row("Billing calendar",fee.calendar)
+      ];
+      (data.paymentHistory||[]).slice(0,12).forEach(p=>feeRows.push(row((p.billingPeriod||"Payment")+" · "+(p.status||"RECORD"),p.amount==null?p.bankReference:(Number(p.amount).toLocaleString()+" "+(p.currency||"ETB")))));
+      setList("feeDetails",feeRows,"No fee records have been published yet.");
+      setList("beltDetails",[
+        row("Current belt",s.currentBelt),row("Next belt",s.nextBelt),
+        row("Belt rank",s.beltRank),row("Coach",s.coach),row("Training days",s.trainingDays),
+        row("Class time",s.classTime),row("Joined academy",s.joinedAt)
+      ],"Your belt history has not been published yet.");
+      const exams=(data.examResults||[]).map(e=>row(e.examTitle||"Examination",String(e.result||"Published")+(e.score?" · "+e.score:"")+(e.date?" · "+e.date.slice(0,10):"")));
+      setList("examDetails",exams,"No examination results have been published yet.");
+      const updates=(data.notifications||[]).map(n=>'<div class="list-row"><div><strong>'+esc(n.title||"Academy update")+'</strong><small>'+esc(n.message||"")+'</small></div><span class="pill '+(n.isRead?"neutral":"")+'">'+(n.isRead?"READ":"NEW")+'</span></div>');
+      setList("updates",updates,"No new academy announcements.");
+      show("app");byId("nav").classList.remove("hidden");
+      if(tg.BackButton)tg.BackButton.hide();
+    }catch(error){
+      byId("errorTitle").textContent="Your portal is not ready";
+      byId("errorText").textContent=error.message||"Please open the academy bot and try again.";
+      show("error");
+    }
+  }
+  document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{
+    const page=btn.dataset.page;
+    document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===page));
+    document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el===btn));
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  byId("retry").addEventListener("click",openPortal);
+  if(tg){tg.onEvent("themeChanged",applyTelegramTheme);}
+  openPortal();
+})();
+</script>
+</body>
+</html>
