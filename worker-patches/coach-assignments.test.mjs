@@ -339,7 +339,7 @@ test('Student Mini App v212 loads released exam results and available exams when
   const tabBody = appScript.slice(tabStart, tabEnd);
   assert.match(tabBody, /if\s*\(show\s*===\s*['"]exams['"]\)\s*\{\s*loadStudentExamResults\(\);\s*loadStudentExams\(\)\s*\}/);
   assert.match(appScript, /function renderBeltTimeline[\s\S]*levels\.findIndex\(level\s*=>\s*current\.includes\(level\)\)/);
-  assert.ok(html.includes('id="bt-exam-results-load-v212"'));
+  assert.ok(html.includes('name="bt-exam-results-load-v212"'));
   assert.ok(html.includes('id="telegramContinueBtn"'));
   assert.ok(html.includes('id="beltTimeline"'));
 });
