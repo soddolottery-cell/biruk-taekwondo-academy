@@ -200,3 +200,23 @@ The login JavaScript is syntax-checked by GitHub Actions, and a regression test 
 - [ ] Keep Worker v210 staged until the authenticated manual QA is complete and release approval is explicitly granted.
 
 Worker v210 ID: `882cd068-18ca-4c13-9a00-f0b219db6ac6`. Base source was Worker v209. A version-specific URL is available. Static source checks confirmed the premium CSS block, PIN toggle, Telegram theme-change handler, signed Telegram auto-login route, student payment route, and exam-results flow. Visual testing in a live authenticated Telegram client has not yet been performed.
+
+
+## Canva Student Mini App direct implementation — Worker v211
+
+- [ ] Open [Worker v211 Student Portal preview](https://227b46e7-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal) inside Telegram Android.
+- [ ] Confirm Telegram-first sign-in is primary, with Student ID/PIN hidden until requested.
+- [ ] Confirm a linked Telegram account auto-signs in and the Continue with Telegram button can retry.
+- [ ] Confirm unlinked or external-browser users receive clear guidance and can reveal Student ID/PIN.
+- [ ] Confirm account activation remains available and uses the existing registered phone workflow.
+- [ ] Confirm the home screen shows only live student profile, coach, schedule and membership details; missing fields use neutral states.
+- [ ] Confirm Home, Belts, Fees and Exams navigation works, and Profile remains accessible from Home.
+- [ ] Confirm belt path reflects the saved current belt and the established academy rank sequence without invented grading dates.
+- [ ] Confirm membership status, payment history, receipt submission and exam APIs remain operational.
+- [ ] Confirm available examinations and released exam results both load.
+- [ ] Confirm no Check-in/attendance action appears without a verified attendance backend.
+- [ ] Confirm Telegram theme changes, native header colors, and bottom safe-area spacing.
+- [ ] Complete the authenticated test cases in STUDENT_PORTAL_DESIGN_REVIEW_V211.md.
+- [ ] Keep v211 staged until all manual QA and explicit release authorization are complete.
+
+Worker v211 ID: `227b46e7-7e61-4dba-8907-37195453b012`. Source is saved in GitHub as `student-portal-v211.html`. GitHub Actions includes an inline JavaScript syntax and student-workflow regression test. Production remains Worker v199.
