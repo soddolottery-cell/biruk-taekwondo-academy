@@ -26,7 +26,7 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 
 ## Staged belt and coach administration routes — not production
 
-The following routes are included in Cloudflare Worker version **202** for pre-release testing. Version 202 is uploaded but not deployed; production remains on version 199. These controls must not be treated as active in production until a separately approved deployment is completed.
+The following routes are included in Cloudflare Worker version **203** for pre-release testing. Version 203 is uploaded but not deployed; production remains on version 199. These controls must not be treated as active in production until a separately approved deployment is completed.
 
 | Route | Required role | Control |
 |---|---|---|
@@ -108,3 +108,19 @@ This review inspected the current branch's `login.html` and `index.html` without
 Before adding frontend role-based navigation, expose or reuse a server-verified staff session endpoint that returns only the authenticated user's UID, active status, and allowed role. Do not infer role from email, browser storage, a client-supplied role, or Firebase token claims unless the Worker explicitly verifies those claims. Keep Worker route authorization authoritative; frontend navigation is only a usability layer.
 
 The complete Worker source for the latest staged version was not available through the version metadata endpoint during this review. Therefore no new session endpoint or Worker version was authored in this step; adding one without the exact latest source would risk overwriting staged changes. Existing production behavior was not changed.
+
+
+## Staged Telegram bot localization — Worker versions 204–209
+
+The following changes are staged in Cloudflare Worker versions 204–209 and are not part of the current production deployment (version 199). They must be verified in a dedicated Telegram test account before release:
+
+| Version | Staged scope | QA status |
+|---|---|---|
+| 204 | Language menus, prompts, fee and examination-related bot messages | Authenticated Telegram QA pending |
+| 205 | Student login, phone verification, OTP, registration entry and payment prompts | Authenticated Telegram QA pending |
+| 206 | Registration date-of-birth and gender controls plus validation prompts | Authenticated Telegram QA pending |
+| 207 | Consistent localized registration review summary, including optional fields and translated gender values | Authenticated Telegram QA pending |
+| 208 | Localized /help and Student Portal launch command | Authenticated Telegram QA pending |
+| 209 | Language-aware payment approval and rejection notifications, with English fallback | Authenticated payment/Telegram QA pending |
+
+These stages do not establish that the end-to-end flows have passed. In particular, confirm that the payment notification language is read from the intended Telegram preference record and that only the Telegram account linked to the payment beneficiary receives the notification. Do not infer permission changes from localization work; backend role guards remain authoritative.
