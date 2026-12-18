@@ -28,6 +28,16 @@
         }).sort((a,b) => a.studentId.localeCompare(b.studentId));
         return json({success:true,coaches,students});
       }
+      // Admin-only assignment audit history; newest changes first.
+      if (path === '/admin/student-assignment-audit' && method === 'GET') {
+        const auth = await requireAuthorized(request, env);
+        if (auth.role !== 'ADMIN') return json({success:false,error:'Only administrators can view assignment history'},403);
+        const docs = await firestoreListAll(env, auth.accessToken, 'studentAssignmentAudit');
+        const entries = docs.map(doc => ({id:doc.name.split('/').pop(),...parseFields(doc.fields || {})}))
+          .sort((a,b) => String(b.changedAt || '').localeCompare(String(a.changedAt || '')))
+          .slice(0,200);
+        return json({success:true,entries});
+      }
       const assignmentMatch = path.match(/^\/admin\/student-assignments\/([^/]+)$/);
       if (assignmentMatch && method === 'PUT') {
         const auth = await requireAuthorized(request, env);
