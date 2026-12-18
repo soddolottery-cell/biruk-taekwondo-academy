@@ -5,7 +5,7 @@ This checklist is the manual release gate for the current development branch. Au
 ## Environment and safety
 
 - [ ] Confirm the test is using the intended staging/preview Worker, not the production Worker.
-- [ ] Confirm the Worker version under test is version 203 (or a later approved staged version).
+- [ ] Confirm the Worker version under test is version 204 (or a later approved staged version).
 - [ ] Use a dedicated test administrator, coach, and student record.
 - [ ] Do not use real student/payment records for write tests.
 - [ ] Never share passwords, one-time codes, Firebase tokens, or Telegram bot tokens in chat or screenshots.
@@ -61,3 +61,21 @@ This checklist is the manual release gate for the current development branch. Au
 ## Current known test boundary
 
 The automated suite validates route behavior with mocked dependencies, including role checks, validation, atomic Firestore commit payloads, conflict handling, and frontend script parsing. It does **not** prove live Firebase permissions, real Telegram authentication, or authenticated end-to-end behavior against the staged Worker. Those require the manual staging checks above.
+
+
+## Telegram language and menu experience — staged Worker version 204
+
+- [ ] Verify English, Amharic, and Afaan Oromoo can each be selected and the preference is retained after reopening the bot.
+- [ ] Verify the language-selection alert and confirmation use the selected language.
+- [ ] Verify the bot refreshes the menu immediately after language selection without requiring the user to send /start again.
+- [ ] Verify the persistent reply keyboard has six localized actions: profile, fees, belt progress, notifications, exam results, and logout.
+- [ ] Verify the fee status card (PAID, UNDER REVIEW, and UNPAID) is localized in the selected language.
+- [ ] Verify pay-now, pay-for-another-student, payment-proof instructions, and cancellation buttons/messages are localized.
+- [ ] Verify empty and published exam-result messages are localized.
+- [ ] Verify logout removes the persistent reply keyboard and asks the user to sign in again in the selected language.
+- [ ] Verify the Telegram chat-menu button label follows the selected language.
+- [ ] Verify no regression to student linking, payment-evidence submission, or notification handling.
+- [ ] Confirm version 204 remains staged only; production deployment traffic is not changed.
+
+Version 204 ID: `f8603268-6ed4-421e-a6ab-1856384d72ce`.
+Preview flag reported by Cloudflare: `has_preview: true`. No authenticated Telegram end-to-end test has been performed yet.
