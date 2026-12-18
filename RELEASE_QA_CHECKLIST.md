@@ -124,3 +124,18 @@ Cloudflare reported `has_preview: true` and accepted the Worker version with no 
 
 Version 207 ID: `b43d475b-4a63-4ae5-b8f4-fb53fdfe3fef`.
 Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. No authenticated Telegram end-to-end test has been performed.
+
+
+## Telegram Help and Student Portal commands — staged Worker version 208
+
+- [ ] In English, send /help and verify all commands are explained clearly.
+- [ ] In Amharic, send /help and verify the help content is in Amharic.
+- [ ] In Afaan Oromoo, send /help and verify the help content is in Afaan Oromoo.
+- [ ] In each language, send /portal and verify the matching translated launch prompt and button are shown.
+- [ ] Tap Open Student Portal in a dedicated Telegram test account and verify the existing /portal page loads correctly.
+- [ ] Confirm the Web App URL matches the URL configured by the bot's existing setChatMenuButton behavior.
+- [ ] Confirm /help and /portal do not change the user's saved language or active registration/payment session.
+- [ ] Confirm version 208 remains staged only; production traffic remains unchanged.
+
+Version 208 ID: `1a82ec34-d6fc-46c8-9e3e-ca94d407fbcd`.
+Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. Portal launch has not been tested through an authenticated Telegram client.
