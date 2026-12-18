@@ -324,3 +324,22 @@ test('Canva-aligned Student Mini App v211 HTML and inline JavaScript are valid',
   const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   assert.deepEqual(duplicates, [], 'student portal must not contain duplicate IDs');
 });
+
+
+test('Student Mini App v212 loads released exam results and available exams whenever Exams opens', async () => {
+  const html = await readFile(new URL('../student-portal-v212.html', import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
+  const appScript = scripts.find(script => script.includes('async function telegramAutoLogin()'));
+  assert.ok(appScript, 'student portal script must be present');
+  new Script(appScript, { filename: 'student-portal-v212.html inline script' });
+
+  const tabStart = appScript.indexOf('function tab(show)');
+  const tabEnd = appScript.indexOf('function closeDrawer()', tabStart);
+  assert.ok(tabStart >= 0 && tabEnd > tabStart, 'tab controller must exist');
+  const tabBody = appScript.slice(tabStart, tabEnd);
+  assert.match(tabBody, /if\s*\(show\s*===\s*['"]exams['"]\)\s*\{\s*loadStudentExamResults\(\);\s*loadStudentExams\(\)\s*\}/);
+  assert.match(appScript, /function renderBeltTimeline[\s\S]*levels\.findIndex\(level\s*=>\s*current\.includes\(level\)\)/);
+  assert.ok(html.includes('id="bt-exam-results-load-v212"'));
+  assert.ok(html.includes('id="telegramContinueBtn"'));
+  assert.ok(html.includes('id="beltTimeline"'));
+});
