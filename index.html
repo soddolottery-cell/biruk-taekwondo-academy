@@ -806,7 +806,7 @@ async function releaseExamResults(id){
  try{const r=await fetch(API+'/admin/exams/'+encodeURIComponent(id)+'/release',{method:'POST',headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Could not release results');alert(d.message||'Results released.');await loadExams()}catch(e){alert(e.message)}
 }
 
-async async function saveStudentAssignment(studentId){
+async function saveStudentAssignment(studentId){
  const coachEl=document.getElementById('assignCoach_'+studentId);
  const groupEl=document.getElementById('assignGroup_'+studentId);
  if(!coachEl||!groupEl)return;
