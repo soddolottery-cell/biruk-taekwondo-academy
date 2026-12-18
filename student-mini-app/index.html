@@ -80,27 +80,48 @@ button{font:inherit;color:inherit}.app{max-width:720px;margin:auto;padding:14px 
     if(!tg || !tg.initData){show("outside");return;}
     tg.ready();tg.expand();applyTelegramTheme();
     try{
-      const response=await fetch(API+"/telegram/miniapp/session",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({initData:tg.initData})});
+      // Use the academy's existing, production Telegram Web App authentication endpoint.
+      const login=await fetch(API+"/student/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({initData:tg.initData})});
+      const auth=await login.json().catch(()=>({}));
+      if(!login.ok||!auth.success||!auth.token)throw new Error(auth.error||"Telegram account is not linked to an active student record.");
+      // The signed Telegram initData is exchanged for a short-lived student bearer token.
+      const response=await fetch(API+"/student/me",{headers:{"Accept":"application/json","Authorization":"Bearer "+auth.token}});
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.success)throw new Error(data.error||(response.status===404?"Telegram Mini App authentication is not yet enabled on the academy API.":"Your Telegram account is not linked to an active student record."));
-      const s=data.student||{},fee=data.fees||{};
-      const name=s.name||"Academy Student";
+      if(!response.ok||!data.success)throw new Error(data.error||"Could not load your academy student record.");
+      const s=data.student||{},fee=data.feeStatus||{};
+      const name=s.name||auth.student?.name||"Academy Student";
       byId("studentName").textContent=name;byId("profileName").textContent=name;
-      byId("initials").textContent=name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-      byId("studentMeta").textContent="Student ID · "+safe(s.studentId);
-      byId("studentId").textContent=s.studentId||"—";
-      byId("membership").textContent=s.status||"Not available";
-      byId("memberTag").textContent=String(s.status||"MEMBER").toUpperCase();
-      byId("memberSub").textContent=s.status?"Academy account":"Account status";
+      byId("initials").textContent=name.split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+      byId("studentMeta").textContent="Student ID · "+safe(s.studentId||auth.student?.studentId);
+      byId("studentId").textContent=s.studentId||auth.student?.studentId||"—";
+      byId("membership").textContent=s.status||auth.student?.status||"Not available";
+      byId("memberTag").textContent=String(s.status||auth.student?.status||"MEMBER").toUpperCase();
+      byId("memberSub").textContent=s.branch||"Academy member";
       byId("feeStatus").textContent=fee.status||"Not available";
-      byId("feePeriod").textContent=fee.period||"Current payment record";
+      byId("feePeriod").textContent=fee.currentPeriod||"Current billing period";
       setBeltProgress(s);
-      setList("profileDetails",[row("Full name",s.name),row("Student ID",s.studentId),row("Phone",s.maskedPhone||"Hidden for privacy"),row("Date of birth",s.dateOfBirth),row("Gender",s.gender),row("Current belt",s.currentBelt),row("Membership status",s.status)],"Your profile details are not available yet.");
-      setList("feeDetails",[row("Payment status",fee.status),row("Billing period",fee.period),row("Amount",fee.amountETB==null?null:fee.amountETB+" ETB"),row("Last payment",fee.lastPaymentDate)],"No fee records have been published yet.");
-      setList("beltDetails",[row("Current belt",s.currentBelt),row("Next belt",s.nextBelt),row("Last promotion",s.beltPromotedAt)],"Your belt history has not been published yet.");
-      const exams=(data.exams||[]).map(e=>row(e.name||"Examination",e.result||e.status));
+      setList("profileDetails",[
+        row("Full name",s.name),row("Student ID",s.studentId),row("Phone",s.phone),
+        row("Email",s.email),row("Date of birth",s.dateOfBirth),row("Gender",s.gender),
+        row("Current belt",s.currentBelt),row("Next belt",s.nextBelt),row("Coach",s.coach),
+        row("Training days",s.trainingDays),row("Class time",s.classTime),row("Branch",s.branch),
+        row("Membership status",s.status)
+      ],"Your profile details are not available yet.");
+      const feeRows=[
+        row("Payment status",fee.status),row("Current period",fee.currentPeriod),
+        row("Monthly fee",fee.monthlyFeeETB==null?null:Number(fee.monthlyFeeETB).toLocaleString()+" ETB"),
+        row("Payment details",fee.details),row("Billing calendar",fee.calendar)
+      ];
+      (data.paymentHistory||[]).slice(0,12).forEach(p=>feeRows.push(row((p.billingPeriod||"Payment")+" · "+(p.status||"RECORD"),p.amount==null?p.bankReference:(Number(p.amount).toLocaleString()+" "+(p.currency||"ETB")))));
+      setList("feeDetails",feeRows,"No fee records have been published yet.");
+      setList("beltDetails",[
+        row("Current belt",s.currentBelt),row("Next belt",s.nextBelt),
+        row("Belt rank",s.beltRank),row("Coach",s.coach),row("Training days",s.trainingDays),
+        row("Class time",s.classTime),row("Joined academy",s.joinedAt)
+      ],"Your belt history has not been published yet.");
+      const exams=(data.examResults||[]).map(e=>row(e.examTitle||"Examination",String(e.result||"Published")+(e.score?" · "+e.score:"")+(e.date?" · "+e.date.slice(0,10):"")));
       setList("examDetails",exams,"No examination results have been published yet.");
-      const updates=(data.notifications||[]).map(n=>'<div class="list-row"><div><strong>'+esc(n.title||"Academy update")+'</strong><small>'+esc(n.message||"")+'</small></div><span class="pill neutral">'+esc(n.date||"NEW")+'</span></div>');
+      const updates=(data.notifications||[]).map(n=>'<div class="list-row"><div><strong>'+esc(n.title||"Academy update")+'</strong><small>'+esc(n.message||"")+'</small></div><span class="pill '+(n.isRead?"neutral":"")+'">'+(n.isRead?"READ":"NEW")+'</span></div>');
       setList("updates",updates,"No new academy announcements.");
       show("app");byId("nav").classList.remove("hidden");
       if(tg.BackButton)tg.BackButton.hide();
