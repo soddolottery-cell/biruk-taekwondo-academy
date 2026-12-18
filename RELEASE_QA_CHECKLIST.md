@@ -253,3 +253,18 @@ Worker v212 ID: `6b7ee023-05fe-40db-ad1d-d5693a4e3f1f`. Production remains v199.
 - [ ] Keep v213 staged until manual Telegram Android theme QA is complete.
 
 Worker v213 ID: `775b754f-f57a-4131-87aa-f90251978d32`. Production remains v199.
+
+
+## Student Mini App v214 — mobile UX and accessibility regression
+
+- [ ] Verify the portal has no horizontal scrolling on common Android phone widths, including narrow 320–360px screens.
+- [ ] Verify all bottom navigation items remain tappable and labels do not overlap.
+- [ ] Verify the bottom navigation does not cover the last card or action; check Telegram's Android safe-area inset.
+- [ ] Verify keyboard focus is visible on buttons, links, and form controls when using an external keyboard.
+- [ ] Verify long student names, IDs, fee references, and exam titles wrap without breaking the layout.
+- [ ] Verify reduced-motion settings suppress nonessential transitions and animations.
+- [ ] Navigate Home, Belts, Fees, and Exams; confirm the active item exposes `aria-current="page"` and the state updates when navigating.
+- [ ] Confirm the existing Telegram theme, sign-in, profile, fee, and exam workflows remain unchanged.
+- [ ] Keep the UI preview isolated from production; do not enter real credentials into a preview using placeholder secrets.
+
+The v214 UI patch closes a malformed style-block boundary and adds mobile overflow, safe-area, touch-target, focus-visible, reduced-motion, and active-navigation accessibility safeguards. Static regression tests cover these safeguards; authenticated visual QA on an Android Telegram client is still required.
