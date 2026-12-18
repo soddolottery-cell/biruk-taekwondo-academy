@@ -165,9 +165,9 @@ test('assignment audit endpoint is admin-only and returns newest 200 records', a
 
 test('admin dashboard inline JavaScript parses and assignment audit UI is present', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.length, 1);
   assert.doesNotThrow(() => new Script(scripts[0][1], { filename: 'index.html inline script' }));
-  assert.match(html, /async function saveStudentAssignment\\(studentId\\)/);
+  assert.match(html, /async function saveStudentAssignment\(studentId\)/);
   assert.match(html, /Recent assignment history/);
 });
