@@ -235,3 +235,21 @@ Worker v211 ID: `227b46e7-7e61-4dba-8907-37195453b012`. Source is saved in GitHu
 - [ ] Keep v212 staged until authenticated Telegram Android QA passes.
 
 Worker v212 ID: `6b7ee023-05fe-40db-ad1d-d5693a4e3f1f`. Production remains v199.
+
+
+## Student Mini App v213 — Telegram theme QA
+
+- [ ] Open the v213 preview in Telegram with light theme enabled.
+- [ ] Confirm header, background, cards, buttons, forms and bottom navigation use Telegram's light theme colors.
+- [ ] Switch Telegram to dark theme while the Mini App is open.
+- [ ] Confirm the `themeChanged` event updates the page without a reload.
+- [ ] Confirm text, hint, section separators, inputs and navigation remain readable in dark theme.
+- [ ] Confirm gold academy accents remain visible without reducing contrast.
+- [ ] Switch back to light theme and confirm no dark colors remain stuck.
+- [ ] Confirm Telegram header, app background and bottom bar colors remain synchronized.
+- [ ] Confirm bottom navigation respects Telegram safe-area insets on Android.
+- [ ] Test Student ID/PIN fallback in both themes.
+- [ ] Test fees, receipt form, exams and belt path in both themes.
+- [ ] Keep v213 staged until manual Telegram Android theme QA is complete.
+
+Worker v213 ID: `775b754f-f57a-4131-87aa-f90251978d32`. Production remains v199.
