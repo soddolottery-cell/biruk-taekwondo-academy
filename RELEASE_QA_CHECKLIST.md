@@ -181,3 +181,22 @@ Cloudflare accepted the Worker package with no upload errors and reported `has_p
 - [ ] Confirm expired/invalid sessions still return the user to the login page when the Admin Portal API responds with 401.
 
 The login JavaScript is syntax-checked by GitHub Actions, and a regression test checks non-JSON handling and token-save ordering. Browser-based sign-in with real Firebase credentials has not been performed.
+
+
+## Premium Telegram Student Portal redesign — staged Worker v210
+
+- [ ] Review `STUDENT_PORTAL_DESIGN_REVIEW_V210.md` and open the [v210 Student Portal preview](https://882cd068-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal).
+- [ ] Confirm the redesigned sign-in is compact and the duplicated welcome panel is removed from the sign-in state.
+- [ ] Confirm Student ID and PIN fields remain keyboard-friendly and correctly labelled.
+- [ ] Confirm Show/Hide PIN works with mouse, touch, and keyboard.
+- [ ] Confirm existing Student ID/PIN sign-in and first-time PIN activation work with a dedicated test student.
+- [ ] Confirm Telegram signed init-data auto-login still works for an already-linked test student.
+- [ ] Switch Telegram between light and dark themes; verify app colors and Telegram shell colors remain legible.
+- [ ] Verify top and bottom safe-area spacing and bottom navigation on Android Telegram.
+- [ ] Confirm Home, Profile, Fees and Exams navigation loads the existing live student data.
+- [ ] Confirm fee receipt submission, profile photo, exam result, refresh, and logout flows remain unchanged.
+- [ ] Confirm no sample attendance or fabricated student, belt, fee, or examination data appears.
+- [ ] Verify errors and loading states on a slow or briefly disconnected mobile connection.
+- [ ] Keep Worker v210 staged until the authenticated manual QA is complete and release approval is explicitly granted.
+
+Worker v210 ID: `882cd068-18ca-4c13-9a00-f0b219db6ac6`. Base source was Worker v209. A version-specific URL is available. Static source checks confirmed the premium CSS block, PIN toggle, Telegram theme-change handler, signed Telegram auto-login route, student payment route, and exam-results flow. Visual testing in a live authenticated Telegram client has not yet been performed.
