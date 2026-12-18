@@ -24,7 +24,83 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c79a3b20}
 </style></head><body><main class="panel"><div class="brand"><div class="logo">BT</div><div><b>Biruk Taekwondo Academy</b><small>SECURE ADMINISTRATION PORTAL</small></div></div><div class="eyebrow">STAFF ACCESS</div><h1>Welcome back</h1><p class="sub">Sign in with your active academy staff account to continue.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com"><label for="password">Password <span class="show" id="toggle">Show</span></label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><div class="error" id="error" role="alert"></div><button class="btn" id="submit" type="submit">Sign in securely</button></form><div class="foot">Access is restricted to active academy staff with an assigned role.</div></main>
 <script>
 const API='https://biruk-taekwondo-api.biruktesfa8181.workers.dev';
-if(sessionStorage.getItem('bt_admin_token'))location.replace('./index.html');
-document.getElementById('toggle').onclick=()=>{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';document.getElementById('toggle').textContent=p.type==='password'?'Show':'Hide'};
-document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('submit'),err=document.getElementById('error');btn.disabled=true;btn.textContent='Verifying account…';err.style.display='none';try{const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value})});const data=await res.json();if(!res.ok||!data.success||!data.idToken)throw new Error(data.error||'Sign-in failed. Please check your details.');const check=await fetch(API+'/students?limit=1',{headers:{Authorization:'Bearer '+data.idToken,Accept:'application/json'}});const profile=await check.json().catch(()=>({}));if(!check.ok||!profile.success)throw new Error(profile.error||'Your account is not active or does not have an academy role.');sessionStorage.setItem('bt_admin_token',data.idToken);sessionStorage.setItem('bt_admin_email',data.email||'');location.replace('./index.html')}catch(ex){err.textContent=ex.message||'Unable to sign in. Please try again.';err.style.display='block';btn.disabled=false;btn.textContent='Sign in securely'}});
+if(sessionStorage.getItem('bt_admin_token')) location.replace('./index.html');
+
+const passwordInput=document.getElementById('password');
+const toggle=document.getElementById('toggle');
+toggle.addEventListener('click',()=>{
+  passwordInput.type=passwordInput.type==='password'?'text':'password';
+  toggle.textContent=passwordInput.type==='password'?'Show':'Hide';
+});
+
+async function requestJson(url,options,invalidResponseMessage){
+  let response;
+  try{
+    response=await fetch(url,options);
+  }catch(_){
+    throw new Error('Unable to reach the academy server. Check your internet connection and try again.');
+  }
+  let raw='';
+  try{
+    raw=await response.text();
+  }catch(_){
+    throw new Error('The academy server response could not be read. Please retry.');
+  }
+  let data={};
+  if(raw.trim()){
+    try{
+      data=JSON.parse(raw);
+    }catch(_){
+      throw new Error(invalidResponseMessage);
+    }
+  }
+  return {response,data};
+}
+
+document.getElementById('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=document.getElementById('submit');
+  const error=document.getElementById('error');
+  button.disabled=true;
+  button.textContent='Verifying account…';
+  error.style.display='none';
+
+  try{
+    const loginResult=await requestJson(
+      API+'/auth/login',
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({
+          email:document.getElementById('email').value.trim(),
+          password:passwordInput.value
+        })
+      },
+      'The sign-in service returned an unreadable response. Please retry; if this continues, contact the academy administrator.'
+    );
+    const loginData=loginResult.data;
+    if(!loginResult.response.ok||!loginData.success||!loginData.idToken){
+      throw new Error(loginData.error||'Sign-in failed. Please check your details.');
+    }
+
+    const accessResult=await requestJson(
+      API+'/students?limit=1',
+      {headers:{Authorization:'Bearer '+loginData.idToken,Accept:'application/json'},cache:'no-store'},
+      'The academy service returned an unreadable access-check response. Please retry.'
+    );
+    if(!accessResult.response.ok||!accessResult.data.success){
+      throw new Error(accessResult.data.error||'Your account is not active or does not have an academy role.');
+    }
+
+    sessionStorage.setItem('bt_admin_token',loginData.idToken);
+    sessionStorage.setItem('bt_admin_email',loginData.email||'');
+    location.replace('./index.html');
+  }catch(exception){
+    error.textContent=exception.message||'Unable to sign in. Please try again.';
+    error.style.display='block';
+  }finally{
+    button.disabled=false;
+    button.textContent='Sign in securely';
+  }
+});
 </script></body></html>
