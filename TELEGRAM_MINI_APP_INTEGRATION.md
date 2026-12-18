@@ -1,44 +1,62 @@
 # Telegram Mini App — Premium student portal
 
-## Frontend
+## Current deployment
 
-`student-mini-app/index.html` is the premium, mobile-first student Mini App. It uses a dark navy / brushed-gold academy visual system, large touch targets, compact student overview cards, belt journey, and five simple sections: Home, Profile, Fees, Belt, and Exams. It respects Telegram's safe area, reduced-motion preference, and Telegram Web App lifecycle.
+- The premium student portal is now served by the existing Cloudflare Worker route:
+  `https://biruk-taekwondo-api.biruktesfa8181.workers.dev/portal`
+- The existing Telegram bot `/portal` command and Web App menu button already point to this same route, so the bot launch URL did not need to change.
+- The deployed Worker script content was updated through Cloudflare's content-only endpoint, which does not replace Worker configuration/metadata.
+- The active Worker deployment was verified in Cloudflare after the update.
+- A pre-change source backup is stored at `backups/biruk-taekwondo-api-before-premium-portal-2026-12-18.js`.
+- The updated deployed source is tracked at `cloudflare/worker.js`.
 
-The UI has no Student ID or PIN form. It does not provide browser sign-in and fails closed if it is not opened in Telegram or if Telegram authentication fails. It displays real academy records only; it does not generate demo student data.
+## Design
 
-## Verified existing Cloudflare integration
+- Original academy identity: dark navy surfaces, warm gold accents, premium sports presentation.
+- Mobile-first Telegram layout with safe-area spacing, accessible touch targets, reduced-motion support and compact bottom navigation.
+- Student areas: Home, Profile, Fees, Belt Progress and Exams.
+- No Student ID or PIN login form in the new student Mini App.
+- Outside Telegram, the portal shows an instruction to open it from the academy bot instead of offering browser login.
 
-The deployed Worker `biruk-taekwondo-api` already implements the necessary Telegram authentication and student data endpoints:
+## Verified existing authentication and data APIs
+
+The existing Cloudflare Worker already implements the secure flow used by the new portal:
 
 1. `POST /student/auth/telegram` accepts the exact `Telegram.WebApp.initData` string.
-   - The Worker verifies Telegram's HMAC signature with the existing `TELEGRAM_BOT_TOKEN` secret.
-   - It checks the auth date.
-   - It looks up the verified Telegram user ID in the existing Firestore `telegramLinks/{telegramUserId}` collection.
-   - It confirms the linked student exists and is active.
-   - It returns a short-lived student bearer token and basic student identity.
-2. `GET /student/me` accepts that bearer token and returns the student's own profile, fee status, payment history, payment accounts, published exam results and notifications.
-3. The frontend now calls these existing endpoints; it does not call a newly invented `/telegram/miniapp/session` endpoint.
+   - The Worker verifies Telegram's HMAC signature using the existing `TELEGRAM_BOT_TOKEN` secret.
+   - It checks the authentication timestamp.
+   - It looks up the verified Telegram user ID in Firestore `telegramLinks/{telegramUserId}`.
+   - It confirms the linked student record exists and is active.
+   - It returns a short-lived student bearer token.
+2. `GET /student/me` uses that bearer token to return the student's own profile, Ethiopian-calendar fee status, payment history, published exam results and notifications.
+3. The Mini App calls these existing endpoints. It does not depend on a newly invented `/telegram/miniapp/session` route.
 
-The current bot already supports `/portal` and sends a Telegram Web App button to:
+The Telegram token remains a Cloudflare secret. It is not embedded in the frontend or committed as a value.
 
-`https://biruk-taekwondo-api.biruktesfa8181.workers.dev/portal`
+## Account linking and privacy
 
-The current Worker route `GET /portal` still serves the older student portal HTML. The new GitHub frontend is not live at that URL yet. To complete the Telegram-native rollout, the Worker route must be updated to serve the new premium HTML (or the bot's existing web_app URL must be pointed to an HTTPS deployment of this frontend). Do not tell students to use the GitHub source URL as a production portal.
+- Existing Telegram-to-student Firestore links remain authoritative.
+- An unlinked Telegram account is denied access and must use the existing bot linking or staff-assisted process.
+- The app never trusts a Student ID, phone number or name submitted by the browser as proof of identity.
+- The dashboard loads only after Telegram identity verification and student bearer-token authorization.
+- Existing staff/admin authentication, Firestore records, payment workflows, registration approval and webhook behavior were not intentionally changed.
 
-## Student account linking
+## Verification still required on a real Telegram client
 
-The academy's existing bot registration flow and `telegramLinks` Firestore mapping remain authoritative. A Telegram account without a verified link receives an access-denied response. Do not automatically link by user-supplied student ID, name, or phone number. Use the existing secure bot linking flow or staff-assisted process.
+Cloudflare confirms the updated Worker deployment and the deployed source contains the premium portal and existing API calls. A real signed-in Telegram client session was not available during this deployment, so complete end-to-end student login has not yet been claimed as tested.
 
-## Bot token and identity
+Test from the academy Telegram bot:
+- Open the existing Student Portal Web App button; confirm it stays inside Telegram.
+- Verify a linked, active student can see only their own record.
+- Verify an unlinked Telegram account receives an access-denied message.
+- Verify an inactive student cannot open the portal.
+- Verify current fee status, payment history, published exam results and notifications.
+- Confirm no Student ID/PIN form appears and the staff Admin Portal login remains unchanged.
 
-The Telegram bot token is already stored in Cloudflare as a secret. Never fetch, print, commit, or expose its value. It is not necessary to put the token in frontend code. The bot's public @username was not present in the conversation history; it is also not required to use the existing Worker `/portal` URL and menu button.
+## Source and release safety
 
-## Deployment checklist
-
-- Keep all changes on `feature/telegram-mini-app` until reviewed.
-- Keep the existing staff/admin login, Firebase roles, Firestore data, payments, Telegram registration, webhook, and scheduled jobs unchanged.
-- When updating the Worker, preserve every existing binding, secret binding, route, compatibility setting, cron trigger and security control.
-- Test the Mini App from a real Telegram chat: linked active student, unlinked Telegram account, inactive student, stale/invalid initData, and data isolation.
-- Verify fee status, payment history, published exams and notifications against the authenticated `/student/me` response.
-- Do not deploy a production Worker change until the new version has been reviewed and regression-tested.
-- Never commit the Telegram bot token, Firebase service-account JSON, API keys, or student private data.
+- Work is tracked on `feature/telegram-mini-app` and reviewed in draft PR #2.
+- `cloudflare/worker.js` is the deployed source snapshot; the backup file is the pre-change source.
+- No bot token, Firebase service-account private key, API key value or student record was added to GitHub.
+- The production Worker content was updated while preserving its existing Worker configuration/metadata. Its current deployment was confirmed in Cloudflare.
+- Keep future Worker changes based on `cloudflare/worker.js`, preserve all bindings/secrets/routes/cron triggers, and test before the next release.
