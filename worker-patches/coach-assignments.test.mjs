@@ -171,3 +171,87 @@ test('admin dashboard inline JavaScript parses and assignment audit UI is presen
   assert.match(html, /async function saveStudentAssignment\(studentId\)/);
   assert.match(html, /Recent assignment history/);
 });
+
+
+test('belt promotion accepts only the immediate next belt and records audit history', async () => {
+  const h = makeHarness();
+  h.state.studentDoc.fields.currentBelt = 'WHITE';
+  const result = await h.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE',
+    nextBelt: 'YELLOW',
+    masterCoachApprovalConfirmed: true
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.success, true);
+  assert.equal(result.body.newBelt, 'YELLOW');
+  assert.equal(h.state.auditWrites.length, 1);
+  assert.equal(h.state.auditWrites[0].collection, 'studentBeltPromotionAudit');
+  assert.equal(h.state.auditWrites[0].fields.previousBelt, 'WHITE');
+  assert.equal(h.state.auditWrites[0].fields.newBelt, 'YELLOW');
+  assert.equal(h.state.auditWrites[0].fields.masterCoachApprovalConfirmed, true);
+  const savedUrl = new URL(h.state.patchRequest.url);
+  assert.equal(savedUrl.searchParams.get('currentDocument.updateTime'), h.state.studentDoc.updateTime);
+});
+
+test('belt promotion is ADMIN-only and requires explicit Master Coach approval', async () => {
+  const denied = makeHarness({ role: 'COACH' });
+  assert.equal((await denied.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
+  })).status, 403);
+  const noApproval = makeHarness();
+  const result = await noApproval.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: false
+  });
+  assert.equal(result.status, 400);
+  assert.equal(noApproval.state.getCalls.length, 0);
+});
+
+test('belt promotion rejects skipped ranks and non-active students', async () => {
+  const skipped = makeHarness();
+  assert.equal((await skipped.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'GREEN', masterCoachApprovalConfirmed: true
+  })).status, 400);
+  const inactive = makeHarness();
+  inactive.state.studentDoc.fields.status = 'INACTIVE';
+  assert.equal((await inactive.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
+  })).status, 400);
+});
+
+test('belt promotion rejects stale expected rank and concurrent writes without audit entries', async () => {
+  const stale = makeHarness();
+  stale.state.studentDoc.fields.currentBelt = 'YELLOW';
+  assert.equal((await stale.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
+  })).status, 409);
+  assert.equal(stale.state.auditWrites.length, 0);
+
+  const conflict = makeHarness({ fetchStatus: 412 });
+  assert.equal((await conflict.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
+  })).status, 409);
+  assert.equal(conflict.state.auditWrites.length, 0);
+});
+
+test('belt promotion audit failure is reported as an incomplete save', async () => {
+  const h = makeHarness({ failAudit: true });
+  const result = await h.call('/admin/student-belt-promotions/12345', 'POST', {
+    expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
+  });
+  assert.equal(result.status, 502);
+  assert.match(result.body.error, /Belt updated but promotion history could not be recorded/);
+});
+
+test('belt promotion audit endpoint is admin-only and returns newest 200 entries', async () => {
+  const auditDocs = Array.from({ length: 205 }, (_, i) => ({
+    name: 'studentBeltPromotionAudit/promotion-' + i,
+    fields: { promotedAt: new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString(), studentId: String(10000 + i) }
+  }));
+  const h = makeHarness({ auditDocs });
+  const result = await h.call('/admin/student-belt-promotion-audit', 'GET');
+  assert.equal(result.status, 200);
+  assert.equal(result.body.entries.length, 200);
+  assert.ok(result.body.entries[0].promotedAt > result.body.entries[199].promotedAt);
+  const denied = makeHarness({ role: 'COACH', auditDocs });
+  assert.equal((await denied.call('/admin/student-belt-promotion-audit', 'GET')).status, 403);
+});
