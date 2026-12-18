@@ -397,3 +397,17 @@ test('Student Mini App v214 mobile UX safeguards and navigation accessibility re
   assert.match(tabBody, /setAttribute\('aria-current','page'\)/);
   assert.match(tabBody, /removeAttribute\('aria-current'\)/);
 });
+
+
+test('Admin workspace shows authenticated staff identity and accessible active navigation', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  new Script(script, { filename: 'index.html inline script' });
+  assert.ok(html.includes('id="staffIdentity"'), 'header must show the signed-in staff identity');
+  assert.ok(script.includes("sessionStorage.getItem('bt_admin_email')"), 'identity must come from the authenticated session');
+  assert.match(script, /setAttribute\('aria-current','page'\)/);
+  assert.match(script, /removeAttribute\('aria-current'\)/);
+  assert.ok(html.includes('prefers-reduced-motion:reduce'), 'admin UI must respect reduced-motion preferences');
+  assert.ok(html.includes('min-height:48px'), 'mobile navigation must have comfortable touch targets');
+  assert.ok(html.includes('focus-visible'), 'keyboard focus must be visible');
+});
