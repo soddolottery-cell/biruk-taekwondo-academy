@@ -108,3 +108,19 @@ Version 205 adds localized common student login, contact verification, OTP/passw
 
 Version 206 ID: `f3cd0514-168b-4156-b204-cc46f7cd6fcb`.
 Cloudflare reported `has_preview: true` and accepted the Worker version with no upload errors. No authenticated Telegram end-to-end test has been performed.
+
+
+## Registration review summary consistency — staged Worker version 207
+
+- [ ] Complete registration in English and verify the review screen displays the entered full name, phone, DOB, gender, emergency contact, emergency phone, and notes.
+- [ ] Repeat in Amharic and confirm every field label, gender value, optional-field marker, instruction, and approval note is translated.
+- [ ] Repeat in Afaan Oromoo and confirm every field label, gender value, optional-field marker, instruction, and approval note is translated.
+- [ ] Compare the review screen reached by entering notes with the review screen reached by pressing Skip; both must show the same field values and formatting.
+- [ ] Confirm entered notes are preserved on the review screen; skipped notes display an explicit optional/not-provided marker.
+- [ ] Confirm missing DOB/emergency details remain optional and are not fabricated or populated with sample values.
+- [ ] Confirm Confirm & Submit sends one pending application only; student ID allocation and Telegram auto-linking still occur only after academy approval.
+- [ ] Confirm the duplicate-pending-application guard still prevents a second pending application for the same phone number.
+- [ ] Confirm version 207 remains staged only; production traffic is unchanged.
+
+Version 207 ID: `b43d475b-4a63-4ae5-b8f4-fb53fdfe3fef`.
+Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. No authenticated Telegram end-to-end test has been performed.
