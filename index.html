@@ -881,11 +881,12 @@ function beltNext(current){const i=BELT_ORDER.indexOf(String(current||'WHITE').t
 function beltLabel(v){return String(v||'WHITE').replace(/_/g,' ').toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase())}
 async function loadBeltProgress(){
  const el=document.getElementById('content');
- el.innerHTML='<div class="welcome"><div><span class="welcome-tag">STUDENT DEVELOPMENT</span><h1>Belt progression</h1><div class="muted">Review live student belt levels and record approved promotions.</div></div><button class="btn" onclick="loadBeltProgress()">↻ Refresh</button></div><div class="card" style="margin-bottom:16px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="beltSearch" placeholder="Search by student name or ID" oninput="filterBeltRows()" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--line);border-radius:9px"><select id="beltFilter" onchange="filterBeltRows()" style="padding:11px;border:1px solid var(--line);border-radius:9px"><option value="">All belt levels</option>'+BELT_ORDER.map(b=>'<option value="'+b+'">'+beltLabel(b)+'</option>').join('')+'</select><span id="beltCount" class="muted">Loading students…</span></div></div><div class="tablebox"><table><thead><tr><th>Student ID</th><th>Student</th><th>Current belt</th><th>Next belt</th><th>Action</th></tr></thead><tbody id="beltRows"><tr><td colspan="5">Loading live student records…</td></tr></tbody></table></div><p class="muted" style="font-size:11px;margin-top:12px">Promotions update the student&#39;s current belt in their profile. Confirm eligibility and grading results with the Master Coach before saving. Promotion history is not yet stored separately.</p>';
+ el.innerHTML='<div class="welcome"><div><span class="welcome-tag">STUDENT DEVELOPMENT</span><h1>Belt progression</h1><div class="muted">Review live student belt levels and record approved promotions.</div></div><button class="btn" onclick="loadBeltProgress()">↻ Refresh</button></div><div class="card" style="margin-bottom:16px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="beltSearch" placeholder="Search by student name or ID" oninput="filterBeltRows()" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--line);border-radius:9px"><select id="beltFilter" onchange="filterBeltRows()" style="padding:11px;border:1px solid var(--line);border-radius:9px"><option value="">All belt levels</option>'+BELT_ORDER.map(b=>'<option value="'+b+'">'+beltLabel(b)+'</option>').join('')+'</select><span id="beltCount" class="muted">Loading students…</span></div></div><div class="tablebox"><table><thead><tr><th>Student ID</th><th>Student</th><th>Current belt</th><th>Next belt</th><th>Action</th></tr></thead><tbody id="beltRows"><tr><td colspan="5">Loading live student records…</td></tr></tbody></table></div><p class="muted" style="font-size:11px;margin-top:12px">Promotions require confirmed Master Coach approval. Each approved change is recorded in the academy promotion history.</p><div id="beltPromotionHistory" class="card" style="margin-top:18px"><b>Recent belt promotion history</b><p class="muted">Loading promotion history…</p></div</p>';
  try{
   const d=await apiGet('/students?limit=100');
   beltStudentRows=Array.isArray(d.students)?d.students:[];
   renderBeltRows();
+  await loadBeltPromotionHistory();
  }catch(e){document.getElementById('beltRows').innerHTML='<tr><td colspan="5">Could not load students: '+esc(e.message||'Please try again.')+'</td></tr>'}
 }
 let beltStudentRows=[];
@@ -898,6 +899,18 @@ function renderBeltRows(){
   return '<tr><td><b>'+esc(id)+'</b></td><td>'+esc(s.name||'—')+'</td><td><span class="status">'+esc(beltLabel(current))+'</span></td><td>'+ (next?'<b>'+esc(beltLabel(next))+'</b>':'<span class="muted">Highest listed belt</span>')+'</td><td>'+(next&&String(s.status||'ACTIVE').toUpperCase()==='ACTIVE'?'<button class="row-action" onclick="promoteStudentBelt(\''+esc(id)+'\',\''+esc(current)+'\',\''+esc(next)+'\')">Approve promotion</button>':'<span class="muted">'+(next?'Inactive student':'Completed')+'</span>')+'</td></tr>';
  }).join(''):'<tr><td colspan="5">No students match your filters.</td></tr>';
 }
+async function loadBeltPromotionHistory(){
+ const host=document.getElementById('beltPromotionHistory');
+ if(!host)return;
+ try{
+  const d=await apiGet('/admin/student-belt-promotion-audit');
+  const entries=Array.isArray(d.entries)?d.entries:[];
+  const rows=entries.map(a=>'<tr><td>'+esc(a.promotedAt||'—')+'</td><td><b>'+esc(a.studentName||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(a.studentId||'')+'</div></td><td>'+esc(beltLabel(a.previousBelt||''))+' → '+esc(beltLabel(a.newBelt||''))+'</td><td>'+esc(a.promotedBy||'—')+'</td></tr>').join('');
+  host.innerHTML='<b>Recent belt promotion history</b><p class="muted" style="margin:6px 0 14px">Latest 200 approved belt changes, with the administrator who recorded each change.</p><div class="tablebox"><table><thead><tr><th>Date</th><th>Student</th><th>Belt progression</th><th>Approved by</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">No belt promotions have been recorded yet.</td></tr>')+'</tbody></table></div>';
+ }catch(e){
+  host.innerHTML='<b>Recent belt promotion history</b><p class="muted">'+esc(e.message||'Promotion history is unavailable.')+'</p>';
+ }
+}
 function filterBeltRows(){renderBeltRows()}
 async function promoteStudentBelt(studentId,current,next){
  const student=beltStudentRows.find(s=>String(s.studentId||'')===studentId);
@@ -905,11 +918,11 @@ async function promoteStudentBelt(studentId,current,next){
  const approved=confirm('Confirm belt promotion?\\n\\nStudent: '+(student.name||studentId)+'\\nCurrent belt: '+beltLabel(current)+'\\nNew belt: '+beltLabel(next)+'\\n\\nConfirm that the Master Coach has approved this grading result.');
  if(!approved)return;
  try{
-  const response=await fetch(API+'/students/'+encodeURIComponent(studentId),{method:'PATCH',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify({currentBelt:next})});
+  const response=await fetch(API+'/admin/student-belt-promotions/'+encodeURIComponent(studentId),{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify({expectedCurrentBelt:current,nextBelt:next,masterCoachApprovalConfirmed:true})});
   let result={};try{result=await response.json()}catch{}
-  if(response.status===401||response.status===403){logout();return}
+  if(response.status===401){logout();return}
   if(!response.ok||!result.success)throw new Error(result.error||'Promotion could not be saved.');
-  alert('Belt updated successfully for '+(student.name||studentId)+'.');
+  alert(result.message||('Belt updated successfully for '+(student.name||studentId)+'.'));
   await loadBeltProgress();
  }catch(e){alert('Promotion failed: '+e.message)}
 }
