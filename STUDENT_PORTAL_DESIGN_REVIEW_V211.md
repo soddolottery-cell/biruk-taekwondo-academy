@@ -59,3 +59,15 @@ The eight-page Canva concept was translated into the existing Telegram Mini App 
 - [ ] Confirm v211 is not deployed to production until all tests and release approval are complete.
 
 Static source validation confirms the embedded portal, required design markers, preserved student endpoints, inherited bindings and unique element IDs. GitHub Actions browser-script syntax testing is the next automated gate. No authenticated Telegram end-to-end test has been represented as complete.
+
+
+## Follow-up refinement — Worker v212
+
+- Fixed navigation behavior so every entry into the Exams screen loads both released examination results (`/student/exam-results`) and currently assigned examinations (`/student/exams`).
+- Centralized exam data loading in the screen controller so the bottom navigation, Home shortcut, and legacy Exams entry use the same behavior without duplicate requests.
+- Belt-path normalization now recognizes saved belt labels that include additional belt/grade wording, not only an exact rank string.
+- Exact v212 source is saved as `student-portal-v212.html`.
+- Cloudflare Worker v212 ID: `6b7ee023-05fe-40db-ad1d-d5693a4e3f1f`.
+- Preview: https://6b7ee023-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal
+- All 10 bindings are inherited from v211. Production remains on v199; v212 is staged only.
+- GitHub regression coverage now syntax-checks v212 and checks that both result and exam loading run whenever the Exams page opens.
