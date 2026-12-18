@@ -1,0 +1,79 @@
+# Backend Permission Matrix — Phase 1
+
+This matrix is based on the current Cloudflare Worker source inspection. It records verified controls and identifies areas that still need route-by-route regression testing. It is not a claim that every route has passed end-to-end tests.
+
+## Authentication principals
+
+| Principal | Authentication | Verified constraints |
+|---|---|---|
+| Academy staff | Firebase ID token, verified by Worker; active `userRoles/{uid}` record required | Role must be one of ADMIN, COACH, REGISTRATION_OFFICER, STUDENT_ADMIN |
+| Student Admin | Same staff authentication | Explicitly restricted in `requireAuthorized` to `/students` and GET/PATCH student profile operations |
+| Telegram administrator | Telegram Web App init data validated by Worker, then matched to active academy administrator | Not accepted from a client-supplied role or Telegram user ID alone |
+| Student | Student portal session/token verified by Worker | Student identity is resolved from verified session; student-specific endpoints should use session student ID, not an untrusted request parameter |
+| Telegram bot user | Telegram webhook secret token required | Student account linking uses the academy's existing phone/contact and student-link workflow |
+
+## Verified high-risk operations
+
+| Operation | Verified authorization/control | Implementation notes |
+|---|---|---|
+| Staff role assignment | ADMIN-only role update endpoint | Prevents self-role changes and ADMIN downgrade; writes role audit record |
+| Student directory | Staff role authentication; STUDENT_ADMIN has narrow route restriction | Student Admin cannot access unrelated staff functions through this guard |
+| Exam administration | ADMIN-only create/manage/grade operations | Exam creation validates title, audience, dates, question count and points |
+| Student exam submission | Verified student session | Eligibility, exam window and one-attempt checks are applied |
+| Payment approval/rejection | ADMIN-only | Requires PENDING state; uses Firestore update-time precondition to prevent stale concurrent decisions; writes review metadata and updates period lock |
+| Manual payment recording | Admin-authenticated endpoint | Validates period, amount, payment method and payment-period lock; writes payment and audit records atomically |
+| Telegram Admin | Verified Telegram Web App init data plus active admin mapping | Rejects unlinked/inactive Telegram accounts |
+
+## Data ownership and access rules for the upgrade
+
+| Data | Student | Registration Officer | Student Admin | Coach | Admin |
+|---|---|---|---|---|---|
+| Own profile | Read; permitted self-service fields only | View as needed for intake | Manage directory/profile within allowed fields | View assigned students only (to be verified) | Full authorized management |
+| Other students' private profile | Deny | Only intake/assigned workflow | Student directory/profile scope | Assigned students only (to be verified) | Authorized |
+| New registration application | Create own application | Review/approve per current workflow (verify exact route) | No approval permission unless explicitly granted | No | Authorized |
+| Fee status/history | Own only | Read if needed for intake (verify) | No payment decision permission | No | Authorized |
+| Payment receipt | Submit own receipt | No approval | No approval | No | Review/approve/reject |
+| Belt promotion | Read own | No | No | Proposed/record only if assigned and explicitly authorized (verify) | Authorized |
+| Exam results | Own published results | No | No | Assigned students only (verify) | Create, grade and publish |
+| Staff roles | Deny | Deny | Deny | Deny | Manage with audit |
+
+**Important:** Items marked “to be verified” or “verify” are policy targets, not confirmed existing permissions. They must be checked against the complete route dispatch and data query scopes before those roles are enabled for the workflow.
+
+## Security checks required before release
+
+1. Confirm every staff route calls `requireAuthorized` or a stricter purpose-built guard before reading or mutating protected data.
+2. Confirm every student route verifies a student token and scopes reads/writes to the session's student ID.
+3. Confirm Telegram Mini App routes validate signed `initData` server-side and never trust a client-supplied Telegram ID, student ID or role.
+4. Confirm registration approval and student ID allocation are restricted to authorized staff and are concurrency-safe.
+5. Confirm profile edits use field allow-lists; students cannot edit belt, status, fee balance, exam grade or staff-only fields.
+6. Confirm payment decisions remain ADMIN-only and cannot be bypassed by bot callback data or direct API calls.
+7. Confirm receipt downloads require staff authorization and valid storage keys.
+8. Confirm staff role changes, payment decisions, registration approvals, belt promotions and exam grading are audited.
+9. Confirm rate limits and duplicate protection for login, registration, payment submission and Telegram linking.
+10. Test denied requests as well as successful requests for every role.
+
+## Regression test scenarios
+
+- Unauthenticated request to every protected staff/student endpoint returns 401/403.
+- Inactive staff role cannot access staff endpoints.
+- Student Admin can read/update permitted student profile fields but cannot change belt/status or access fees, exams, payments, settings or roles.
+- Student A cannot read or mutate Student B's profile, payment, receipt, exam attempt or notifications by changing IDs.
+- Telegram init data with invalid hash, expired auth date or altered user data is rejected.
+- Registration duplicate pending phone is detected; existing active student is directed to account linking.
+- Payment approval is rejected for already reviewed submissions and stale update times.
+- Receipt file access is denied without staff authorization.
+- Coach and Registration Officer cannot perform Admin-only financial or role-management actions.
+- All audit records contain actor, action, target, timestamp and reason where appropriate.
+
+## Phase 1 permission audit status
+
+- [x] Confirm Firebase staff token and active role validation in Worker source.
+- [x] Confirm Student Admin's explicit narrow route guard.
+- [x] Confirm Telegram Web App init-data validation and admin account mapping.
+- [x] Confirm ADMIN-only payment decision logic and concurrency precondition.
+- [x] Confirm ADMIN-only exam creation/grading controls.
+- [ ] Build exhaustive endpoint-by-endpoint route map from the Worker dispatch.
+- [ ] Verify all student endpoints enforce ownership at the data query/mutation level.
+- [ ] Verify registration approval and student ID allocation permissions.
+- [ ] Run role-based negative tests against a staging environment.
+- [ ] Complete production-safe regression tests before any backend changes.
