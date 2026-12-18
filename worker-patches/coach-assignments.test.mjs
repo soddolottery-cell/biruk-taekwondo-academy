@@ -60,7 +60,17 @@ function makeHarness(options = {}) {
     json: (body, status = 200) => ({ status, body }),
     fetch: async (url, init) => {
       state.patchRequest = { url: String(url), init };
-      return { ok: state.fetchStatus >= 200 && state.fetchStatus < 300, status: state.fetchStatus, text: async () => 'simulated Firestore error' };
+      let requestBody = {};
+      try { requestBody = JSON.parse(init.body || '{}'); } catch {}
+      if (!state.failAudit && state.fetchStatus >= 200 && state.fetchStatus < 300) {
+        for (const write of requestBody.writes || []) {
+          const name = write.update?.name || '';
+          const collection = name.split('/').slice(-2,-1)[0];
+          if (collection === 'studentAssignmentAudit' || collection === 'studentBeltPromotionAudit') state.auditWrites.push({collection,id:name.split('/').pop(),fields:write.update.fields||{}});
+        }
+      }
+      const status = state.failAudit ? 500 : state.fetchStatus;
+      return {ok:status>=200&&status<300,status,text:async()=>'simulated Firestore commit error'};
     },
     URL,
     crypto: { randomUUID },
@@ -112,10 +122,12 @@ test('admin assignment updates use a Firestore precondition and write an audit r
   assert.equal(h.state.auditWrites[0].fields.newTrainingGroup, 'Evening');
 
   const savedUrl = new URL(h.state.patchRequest.url);
-  assert.equal(savedUrl.searchParams.get('currentDocument.updateTime'), h.state.studentDoc.updateTime);
-  assert.deepEqual(savedUrl.searchParams.getAll('updateMask.fieldPaths').sort(), [
-    'assignmentUpdatedAt', 'assignmentUpdatedBy', 'coachEmail', 'coachName', 'coachUid', 'trainingGroup'
-  ].sort());
+  assert.ok(savedUrl.pathname.endsWith(':commit'));
+  const commitWrites = JSON.parse(h.state.patchRequest.init.body).writes;
+  assert.equal(commitWrites.length, 2);
+  assert.equal(commitWrites[0].currentDocument.updateTime, h.state.studentDoc.updateTime);
+  assert.deepEqual(commitWrites[0].updateMask.fieldPaths.sort(), ['assignmentUpdatedAt','assignmentUpdatedBy','coachEmail','coachName','coachUid','trainingGroup']);
+  assert.equal(commitWrites[1].currentDocument.exists, false);
 });
 
 test('assignment update rejects malformed student IDs before database access', async () => {
@@ -141,11 +153,12 @@ test('concurrent student edits return 409 and do not write an audit entry', asyn
   assert.equal(h.state.auditWrites.length, 0);
 });
 
-test('audit write failure is reported as a partial save, not a success', async () => {
+test('atomic Firestore commit failure prevents assignment and audit from being saved', async () => {
   const h = makeHarness({ failAudit: true });
   const result = await h.call('/admin/student-assignments/12345', 'PUT', { trainingGroup: 'Evening' });
   assert.equal(result.status, 502);
-  assert.match(result.body.error, /Assignment saved but audit confirmation failed/);
+  assert.match(result.body.error, /atomically save student assignment and audit history/);
+  assert.equal(h.state.auditWrites.length, 0);
 });
 
 test('assignment audit endpoint is admin-only and returns newest 200 records', async () => {
@@ -190,7 +203,11 @@ test('belt promotion accepts only the immediate next belt and records audit hist
   assert.equal(h.state.auditWrites[0].fields.newBelt, 'YELLOW');
   assert.equal(h.state.auditWrites[0].fields.masterCoachApprovalConfirmed, true);
   const savedUrl = new URL(h.state.patchRequest.url);
-  assert.equal(savedUrl.searchParams.get('currentDocument.updateTime'), h.state.studentDoc.updateTime);
+  assert.ok(savedUrl.pathname.endsWith(':commit'));
+  const commitWrites = JSON.parse(h.state.patchRequest.init.body).writes;
+  assert.equal(commitWrites.length, 2);
+  assert.equal(commitWrites[0].currentDocument.updateTime, h.state.studentDoc.updateTime);
+  assert.equal(commitWrites[1].currentDocument.exists, false);
 });
 
 test('belt promotion is ADMIN-only and requires explicit Master Coach approval', async () => {
@@ -233,13 +250,14 @@ test('belt promotion rejects stale expected rank and concurrent writes without a
   assert.equal(conflict.state.auditWrites.length, 0);
 });
 
-test('belt promotion audit failure is reported as an incomplete save', async () => {
+test('atomic Firestore commit failure prevents belt promotion and audit from being saved', async () => {
   const h = makeHarness({ failAudit: true });
   const result = await h.call('/admin/student-belt-promotions/12345', 'POST', {
     expectedCurrentBelt: 'WHITE', nextBelt: 'YELLOW', masterCoachApprovalConfirmed: true
   });
   assert.equal(result.status, 502);
-  assert.match(result.body.error, /Belt updated but promotion history could not be recorded/);
+  assert.match(result.body.error, /atomically save belt promotion and audit history/);
+  assert.equal(h.state.auditWrites.length, 0);
 });
 
 test('belt promotion audit endpoint is admin-only and returns newest 200 entries', async () => {
