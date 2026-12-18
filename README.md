@@ -61,9 +61,10 @@ The current development branch includes live dashboard reporting, belt progressi
 - **Version 203:** admin-only coach assignment and belt promotion/audit APIs.
 - **Versions 204–209:** Telegram bot localization improvements, including student login and payment prompts, registration screens, localized help/portal launch, and payment notifications.
 - **Version 210:** first premium student-portal pass with compact login, PIN visibility, Telegram theme support and safe areas.
-- **Version 211:** Canva design applied directly to the existing Student Mini App: Telegram-first sign-in with Student ID/PIN fallback, live-data home screen, belt-path destination, redesigned membership and exam views, and four-item Home/Belts/Fees/Exams navigation. Source: [student-portal-v211.html](student-portal-v211.html). Design and QA notes: [STUDENT_PORTAL_DESIGN_REVIEW_V211.md](STUDENT_PORTAL_DESIGN_REVIEW_V211.md).
-- **Preview URL:** [Worker v211 Student Portal](https://227b46e7-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal). This version-specific URL is separate from production.
-- **Production:** Worker v199 remains at 100% traffic. Worker v203–v211 are staged only and have not been deployed.
+- **Version 211:** Canva design applied directly to the existing Student Mini App: Telegram-first sign-in with Student ID/PIN fallback, live-data home screen, belt-path destination, redesigned membership and exam views, and four-item Home/Belts/Fees/Exams navigation. Source: [student-portal-v211.html](student-portal-v211.html).
+- **Version 212:** follow-up navigation fix ensures published exam results and available examinations both load whenever Exams opens. Belt labels now handle common rank-name variants. Source: [student-portal-v212.html](student-portal-v212.html). Review notes: [STUDENT_PORTAL_DESIGN_REVIEW_V211.md](STUDENT_PORTAL_DESIGN_REVIEW_V211.md).
+- **Preview URL:** [Worker v212 Student Portal](https://6b7ee023-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal). This version-specific URL is separate from production.
+- **Production:** Worker v199 remains at 100% traffic. Worker v203–v212 are staged only and have not been deployed.
 - Authenticated Telegram, payment, profile and exam end-to-end testing remains a release gate.
 
 The draft pull request remains open and unmerged. No production deployment has been performed.
