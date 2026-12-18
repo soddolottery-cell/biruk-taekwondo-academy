@@ -39,7 +39,7 @@ function makeHarness(options = {}) {
     firestoreListAll: async (_env, _token, collection) => {
       if (collection === 'userRoles') return state.roleDocs;
       if (collection === 'students') return state.studentDocs;
-      if (collection === 'studentAssignmentAudit') return state.auditDocs;
+      if (collection === 'studentAssignmentAudit' || collection === 'studentBeltPromotionAudit') return state.auditDocs;
       return [];
     },
     firestoreGet: async (_env, _token, path) => {
