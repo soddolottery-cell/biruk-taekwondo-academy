@@ -71,3 +71,18 @@ Static source validation confirms the embedded portal, required design markers, 
 - Preview: https://6b7ee023-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal
 - All 10 bindings are inherited from v211. Production remains on v199; v212 is staged only.
 - GitHub regression coverage now syntax-checks v212 and checks that both result and exam loading run whenever the Exams page opens.
+
+
+## Follow-up refinement — Worker v213 (Telegram theme support)
+
+- Student Mini App now reads Telegram `themeParams` and applies available background, secondary/section background, text, hint, link, button, button text and separator colors as CSS variables.
+- Telegram `colorScheme` selects the light or dark color scheme and toggles a dark-theme class on the portal body.
+- Added dark-theme treatments for navigation, cards, inputs, form controls, exam/fee panels, belt progression and status notices.
+- The existing `themeChanged` event refreshes the theme without reloading the app.
+- Existing safe-area padding and Telegram header/background/bottom-bar synchronization remain in place.
+- Source: `student-portal-v213.html`.
+- Cloudflare Worker v213 ID: `775b754f-f57a-4131-87aa-f90251978d32`.
+- Preview: https://775b754f-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal
+- All 10 bindings are inherited from v212. v213 is staged only; production remains v199.
+- GitHub Actions now checks theme-variable application, dark-mode styles, Telegram theme-change listener and inline JavaScript syntax.
+- Manual Telegram Android light/dark switching remains a release QA requirement.
