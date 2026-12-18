@@ -343,3 +343,25 @@ test('Student Mini App v212 loads released exam results and available exams when
   assert.ok(html.includes('id="telegramContinueBtn"'));
   assert.ok(html.includes('id="beltTimeline"'));
 });
+
+
+test('Student Mini App v213 applies Telegram theme colors and dark-mode styles', async () => {
+  const html = await readFile(new URL('../student-portal-v213.html', import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
+  const appScript = scripts.find(script => script.includes('async function telegramAutoLogin()'));
+  assert.ok(appScript, 'student portal script must be present');
+  new Script(appScript, { filename: 'student-portal-v213.html inline script' });
+
+  for (const token of [
+    'p.bg_color', 'p.secondary_bg_color', 'p.section_bg_color',
+    'p.text_color', 'p.hint_color', 'p.section_separator_color',
+    "wa.colorScheme==='dark'", "root.style.colorScheme",
+    "wa.onEvent('themeChanged',syncTelegramChrome)"
+  ]) assert.ok(appScript.includes(token), 'Telegram theme integration missing: ' + token);
+
+  assert.ok(html.includes('id="bt-telegram-dark-v213"'));
+  assert.match(html, /body\.tg-dark\s*\{[^}]*--bt-page:var\(--tg-theme-bg-color/);
+  assert.match(html, /body\.tg-dark input,body\.tg-dark textarea,body\.tg-dark select/);
+  assert.ok(html.includes('var(--tg-safe-area-inset-bottom'));
+  assert.ok(html.includes('data-view="home"'));
+});
