@@ -287,3 +287,40 @@ test('belt promotion audit endpoint is admin-only and returns newest 200 entries
   const denied = makeHarness({ role: 'COACH', auditDocs });
   assert.equal((await denied.call('/admin/student-belt-promotion-audit', 'GET')).status, 403);
 });
+
+
+test('Canva-aligned Student Mini App v211 HTML and inline JavaScript are valid', async () => {
+  const html = await readFile(new URL('../student-portal-v211.html', import.meta.url), 'utf8');
+  const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(match => match[1]).filter(script => script.trim());
+  const appScript = inlineScripts.find(script => script.includes('async function telegramAutoLogin()'));
+  assert.ok(appScript, 'student portal inline script must be present');
+  new Script(appScript, { filename: 'student-portal-v211.html inline script' });
+
+  for (const marker of [
+    'id="telegramContinueBtn"',
+    'id="studentCodeAccess"',
+    'id="studentCodeToggleBtn"',
+    'id="beltTimeline"',
+    'id="nextSessionCard"',
+    'id="homeShortcutsCard"',
+    'data-view="belts"',
+    'id="fees"',
+    'id="exams"',
+    'themeChanged'
+  ]) assert.ok(html.includes(marker), 'missing Canva implementation marker: ' + marker);
+
+  for (const route of [
+    '/student/auth/telegram',
+    '/student/auth/login',
+    '/student/auth/register',
+    '/student/me',
+    '/student/payment-evidence',
+    '/student/exams'
+  ]) assert.ok(appScript.includes(route), 'existing student workflow must remain: ' + route);
+
+  assert.doesNotMatch(html, /Check in|sample student|ETB 38 400/i);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  assert.deepEqual(duplicates, [], 'student portal must not contain duplicate IDs');
+});
