@@ -168,3 +168,16 @@ Cloudflare accepted the Worker package with no upload errors and reported `has_p
 - [ ] Confirm the server-verified role endpoint returns only the minimum session fields required by the UI.
 
 **Review finding:** the current frontend stores the Firebase ID token and checks access through `GET /students?limit=1`, but does not yet fetch a verified staff role for role-aware navigation. This is a usability gap, not a replacement for backend authorization. Do not implement a new Worker endpoint until the exact latest staged Worker source is available, to avoid overwriting versions 206–209.
+
+
+## Staff login response resilience — branch commit 0e33b972
+
+- [ ] Submit invalid credentials and confirm the user sees a readable sign-in error without being redirected.
+- [ ] Simulate a network failure and confirm the page shows a connection message and allows retry.
+- [ ] Simulate an HTML/non-JSON response from the login endpoint and confirm no raw JSON parser error is shown.
+- [ ] Simulate an HTML/non-JSON response from the academy access-check endpoint and confirm no session token is stored.
+- [ ] Confirm the session token is saved only after the protected academy access check succeeds.
+- [ ] Confirm the submit button returns to its ready state after success or failure.
+- [ ] Confirm expired/invalid sessions still return the user to the login page when the Admin Portal API responds with 401.
+
+The login JavaScript is syntax-checked by GitHub Actions, and a regression test checks non-JSON handling and token-save ordering. Browser-based sign-in with real Firebase credentials has not been performed.
