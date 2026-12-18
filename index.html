@@ -259,6 +259,15 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
 @media(max-width:700px){.finance-heading{align-items:flex-start;flex-direction:column}.finance-heading-actions{width:100%}.finance-heading-actions .btn{flex:1}.finance-tabs{margin:0 -2px 15px}.finance-metrics{gap:9px}.finance-metric-card{padding:14px}.finance-metric-card>strong{font-size:22px}.finance-overview-grid,.finance-settings-grid,.finance-form-layout{grid-template-columns:1fr}.finance-side-stack{grid-template-columns:1fr}.finance-filterbar{grid-template-columns:1fr 1fr}.finance-filterbar input{grid-column:1/-1}.finance-form-grid{grid-template-columns:1fr}.finance-form-grid .span-two{grid-column:auto}.finance-account-row{grid-template-columns:28px minmax(0,1fr);gap:9px}.finance-account-row-fields{grid-column:1/-1;grid-template-columns:1fr}.finance-account-row>.row-action{grid-column:2;justify-self:start}.finance-form-footer{align-items:flex-start;flex-direction:column}.finance-form-footer .btn{width:100%}.finance-student-lookup{grid-template-columns:1fr}.finance-student-lookup button{width:100%}.finance-quick-actions{padding:15px}.finance-action-grid{gap:8px}.finance-action-grid button{padding:11px}.finance-panel{padding:15px}}
 @media(max-width:390px){.finance-metrics{grid-template-columns:1fr}.finance-action-grid{grid-template-columns:1fr}.finance-filterbar{grid-template-columns:1fr}.finance-filterbar input{grid-column:auto}}
 
+
+/* Admin workspace accessibility and small-screen refinements */
+.nav button[data-page]{min-height:44px;touch-action:manipulation}
+.nav button[data-page]:focus-visible,.mobile-menu:focus-visible,.top-signout:focus-visible,.notification-btn:focus-visible{outline:3px solid #c79a3b88;outline-offset:3px}
+.nav button[aria-current="page"]{font-weight:800}
+.admin-profile-text b{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:950px){.side{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.nav button[data-page]{min-height:48px}.app.nav-open .side{overscroll-behavior:contain}}
+@media(max-width:650px){.top-right{gap:8px}.admin-profile{gap:7px}.admin-profile-text{max-width:118px}.admin-profile-text b{max-width:118px;font-size:10px}.admin-profile-text small{font-size:9px}.top-signout{padding:8px 9px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div class="app"><aside class="side">
   <div class="brand"><div class="logo">B</div><div><b>BIRUK ACADEMY</b><small>TAEKWONDO<br>MANAGEMENT</small></div></div>
   <div class="label">OVERVIEW</div>
@@ -271,7 +280,7 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
     <button data-page="exams"><span class="nav-icon">✦</span>Examinations</button>
     <div class="nav-section">MANAGEMENT</div>
     <button data-page="payments"><span class="nav-icon">▤</span>Fees &amp; payments</button>
-    <button data-page="staff"><span class="nav-icon">♧</span>Staff &amp; roles</button>
+    <button data-page="coaches"><span class="nav-icon">🥋</span>Coaches & groups</button><button data-page="staff"><span class="nav-icon">♧</span>Staff &amp; roles</button>
     <button data-page="reports"><span class="nav-icon">▥</span>Reports</button>
     <div class="nav-section">SYSTEM</div>
     <button data-page="telegram"><span class="nav-icon">➤</span>Telegram</button>
@@ -280,14 +289,14 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,A
   <div class="side-foot"><span class="side-status-dot"></span> Academy workspace</div>
 </aside><main class="main"><header class="top">
   <div class="top-left"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false" onclick="toggleMobileNav()">☰</button><div><div class="breadcrumb">Academy workspace / <span id="crumb">Dashboard</span></div><div class="top-page-title" id="topPageTitle">Dashboard</div></div></div>
-  <div class="top-right"><button class="notification-btn" type="button" aria-label="Notifications" title="Notifications are not connected yet">♧</button><span class="top-divider"></span><div class="admin-profile"><span class="avatar" id="userAvatar">A</span><div class="admin-profile-text"><b>Academy Admin</b><small>Administrator</small></div><span class="profile-chevron">⌄</span></div><button class="btn top-signout" onclick="logout()">Sign out</button></div>
+  <div class="top-right"><button class="notification-btn" type="button" aria-label="Notifications" title="Notifications are not connected yet">♧</button><span class="top-divider"></span><div class="admin-profile"><span class="avatar" id="userAvatar">A</span><div class="admin-profile-text"><b id="staffIdentity">Staff account</b><small>Authenticated session</small></div><span class="profile-chevron">⌄</span></div><button class="btn top-signout" onclick="logout()">Sign out</button></div>
 </header><section class="content" id="content"></section></main><div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="profile-panel"><div class="pagehead"><div><h2 id="profileTitle">Student profile</h2><p class="muted" id="profileSub">Secure student record</p></div><button class="row-action" type="button" onclick="closeStudentProfile()">✕</button></div><div id="profileMessage" class="muted" style="margin-bottom:12px"></div><form id="profileForm" onsubmit="saveStudentProfile(event)"><input type="hidden" id="profileStudentId"><div class="profile-grid"><label>Full name<input id="pfName" required maxlength="100"></label><label>Phone number<input id="pfPhone" required maxlength="20"></label><label>Date of birth<input id="pfDob" type="date"></label><label>Gender<select id="pfGender"><option value="">Not specified</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="OTHER">Other</option></select></label><label>Emergency contact<input id="pfEmergency"></label><label>Emergency phone<input id="pfEmergencyPhone"></label><label>Current belt<select id="pfBelt"><option>WHITE</option><option>YELLOW</option><option>GREEN</option><option>BLUE</option><option>RED</option><option>BLACK</option></select></label><label>Membership status<select id="pfStatus"><option>ACTIVE</option><option>INACTIVE</option></select></label><label style="grid-column:1/-1">Notes<textarea id="pfNotes" maxlength="500"></textarea></label></div><div class="profile-actions"><button class="btn btn-light" type="button" onclick="closeStudentProfile()">Cancel</button><button class="btn" id="profileSave" type="submit">Save changes</button></div></form></div></div></div>
 <script>
 const data={
 overview:'<div class="welcome"><div><h1>Good day, Admin 👋</h1><div class="muted">Here is what is happening at your academy today.</div></div><div class="muted" id="date"></div></div><div class="grid"><div class="card"><div class="metric-label">Total Students</div><div class="metric">248</div><div class="metric-label">+12 this month</div></div><div class="card"><div class="metric-label">Active Coaches</div><div class="metric">8</div><div class="metric-label">Across 4 training groups</div></div><div class="card"><div class="metric-label">Fees Collected</div><div class="metric">ETB 38,400</div><div class="metric-label">Current month · sample</div></div><div class="card"><div class="metric-label">Pending Reviews</div><div class="metric">7</div><div class="metric-label">Payment submissions</div></div></div><div class="cols"><div class="card"><h2>Recent Activity</h2><div class="activity"><b>New student registration received</b><small>Student BT-1028 · 18 minutes ago</small></div><div class="activity"><b>Monthly fee payment submitted</b><small>Student BT-0941 · 1 hour ago</small></div><div class="activity"><b>Attendance recorded for morning class</b><small>Coach Daniel · Today</small></div><div class="activity"><b>Belt grading result updated</b><small>Student BT-0872 · Yesterday</small></div></div><div class="card"><h2>Student Belt Distribution</h2><div>White belt · 82</div><div class="bar"><span style="width:33%"></span></div><div>Yellow belt · 61</div><div class="bar"><span style="width:25%"></span></div><div>Green belt · 48</div><div class="bar"><span style="width:19%"></span></div><div>Blue / Red / Black · 57</div><div class="bar"><span style="width:23%"></span></div></div></div>',
 students:'Students|Manage student profiles, registration and membership|Student ID,Student,Age,Belt,Group,Status|BT-1028,Mekdes Tadesse,14,Yellow,Junior A,Active|BT-1027,Abel Bekele,18,Green,Senior B,Active|BT-1026,Hana Gemechu,12,White,Junior A,Active|BT-1025,Dawit Kebede,21,Blue,Senior A,Active',
 staff:'Staff & Roles|Manage academy staff and access responsibilities|Name,Staff ID,Role,Phone,Status|Daniel Bekele,ST-001,Master Coach,Hidden,Active|Martha Gemechu,ST-002,Registration Officer,Hidden,Active|Samuel Tadesse,ST-003,Accountant,Hidden,Active|Rahel Kebede,ST-004,Coach,Hidden,Active',
-attendance:'Attendance|Review student attendance and daily participation|Date,Class,Coach,Present,Absent|Today,Morning Junior,Daniel,24,2|Today,Senior Training,Biruk,18,1|Yesterday,Evening Junior,Rahel,21,3',
+attendance:'Attendance|Coming soon',
 classes:'Class Schedule|Organize training groups, coaches and weekly sessions|Class,Coach,Days,Time,Students|Junior A,Daniel Bekele,Mon Wed Fri,8:30 AM,26|Senior A,Biruk Tesfaye,Tue Thu Sat,4:00 PM,32|Junior B,Rahel Kebede,Mon Wed Fri,3:00 PM,22',
 payments:'Fees & Payments|Review submitted payment evidence and monthly fee status|Student,Month,Amount,Submitted,Status|Mekdes Tadesse,December 2026,ETB 200,Today,Pending|Abel Bekele,December 2026,ETB 200,Yesterday,Approved|Hana Gemechu,December 2026,ETB 200,Yesterday,Pending|Dawit Kebede,December 2026,ETB 200,Dec 14,Rejected',
 belts:'Belt Progress|Track student belt levels and grading history|Student,Current Belt,Last Grading,Next Target,Status|Mekdes Tadesse,Yellow,Oct 2026,Green,On track|Abel Bekele,Green,Sep 2026,Blue,On track|Hana Gemechu,White,Nov 2026,Yellow,Review',
@@ -299,16 +308,28 @@ const API='https://biruk-taekwondo-api.biruktesfa8181.workers.dev';
 const token=sessionStorage.getItem('bt_admin_token');
 if(!token) location.replace('./login.html');
 const authHeaders={'Authorization':'Bearer '+token,'Accept':'application/json'};
-document.getElementById('userAvatar').textContent=(sessionStorage.getItem('bt_admin_email')||'A').slice(0,1).toUpperCase();
+const signedInEmail=sessionStorage.getItem('bt_admin_email')||'';
+document.getElementById('userAvatar').textContent=(signedInEmail||'S').slice(0,1).toUpperCase();
+document.getElementById('staffIdentity').textContent=signedInEmail||'Staff account';
 function logout(){sessionStorage.removeItem('bt_admin_token');sessionStorage.removeItem('bt_admin_email');location.replace('./login.html')}
-async function apiGet(path){const r=await fetch(API+path,{headers:authHeaders});const d=await r.json();if(r.status===401){logout();throw new Error(d.error||'Your session has expired. Please sign in again.')}if(r.status===403){throw new Error(d.error||'Your account does not have permission to open this section.')}if(!r.ok||!d.success)throw new Error(d.error||'Unable to load academy information.');return d}
+async function apiGet(path){
+ let r;
+ try{r=await fetch(API+path,{headers:authHeaders,cache:'no-store'})}
+ catch(_){throw new Error('The academy server could not be reached. Check your internet connection and try again.')}
+ const raw=await r.text();let d={};
+ if(raw){try{d=JSON.parse(raw)}catch(_){throw new Error('The academy server returned an unreadable response. Please retry; if this continues, contact the administrator.') }}
+ if(r.status===401){logout();throw new Error(d.error||'Your session has expired. Please sign in again.')}
+ if(r.status===403){throw new Error(d.error||'Your account does not have permission to open this section.')}
+ if(!r.ok||!d.success)throw new Error(d.error||('Unable to load academy information (HTTP '+r.status+').'));
+ return d;
+}
 async function loadOverview(){
  const el=document.getElementById('content');
  const now=new Date();
  const hour=now.getHours();
  const greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
  const dateLabel=now.toLocaleDateString('en-ET',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
- el.innerHTML='<div class="welcome"><div><span class="welcome-tag">ACADEMY OVERVIEW</span><h1>'+greeting+', Admin ✦</h1><div class="muted">Here is what is happening at your academy today.</div></div><div class="welcome-actions"><span class="period-pill">Current overview⌄</span><button class="btn export-btn" type="button" onclick="exportAcademyReport()">↓ &nbsp; Export report</button></div></div><div class="grid" id="overviewMetrics"><div class="card metric-card"><div class="metric-head"><span class="metric-label">Total students</span><span class="metric-icon">♙</span></div><div class="metric">—</div><div class="metric-note">Loading live student records…</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Active members</span><span class="metric-icon">✓</span></div><div class="metric">—</div><div class="metric-note">Loading active memberships…</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Attendance today</span><span class="metric-icon">◷</span></div><div class="metric">—</div><div class="metric-note pending-note">Attendance API not connected</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Fees collected</span><span class="metric-icon">▤</span></div><div class="metric">—</div><div class="metric-note pending-note">Payment API not connected</div></div></div><div class="cols"><div class="card growth-card"><div class="growth-head"><div><h2>Membership overview</h2><p>Current student distribution by belt level</p></div><button class="link-btn" type="button" onclick="show(\'students\')">View students →</button></div><div class="belt-bars" id="overviewBelts"><p class="muted">Loading student breakdown…</p></div></div></div><p class="muted" style="font-size:10px;margin:17px 3px 0">Overview date: '+esc(dateLabel)+' · Live data from the secure academy API.</p>';
+ el.innerHTML='<div class="welcome"><div><span class="welcome-tag">ACADEMY OVERVIEW</span><h1>'+greeting+', Admin ✦</h1><div class="muted">Here is what is happening at your academy today.</div></div><div class="welcome-actions"><span class="period-pill">Current overview⌄</span><button class="btn export-btn" type="button" onclick="exportAcademyReport()">↓ &nbsp; Export report</button></div></div><div class="grid" id="overviewMetrics"><div class="card metric-card"><div class="metric-head"><span class="metric-label">Total students</span><span class="metric-icon">♙</span></div><div class="metric">—</div><div class="metric-note">Loading live student records…</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Active members</span><span class="metric-icon">✓</span></div><div class="metric">—</div><div class="metric-note">Loading active memberships…</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Attendance</span><span class="metric-icon">◷</span></div><div class="metric">Soon</div><div class="metric-note pending-note">Coming soon</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Verified fees</span><span class="metric-icon">▤</span></div><div class="metric">—</div><div class="metric-note pending-note">Loading finance summary…</div></div></div><div class="cols"><div class="card growth-card"><div class="growth-head"><div><h2>Membership overview</h2><p>Current student distribution by belt level</p></div><button class="link-btn" type="button" onclick="show(\'students\')">View students →</button></div><div class="belt-bars" id="overviewBelts"><p class="muted">Loading student breakdown…</p></div></div></div><p class="muted" style="font-size:10px;margin:17px 3px 0">Overview date: '+esc(dateLabel)+' · Live data from the secure academy API.</p>';
  try{
   const s=await apiGet('/admin/student-stats');
   const count=Number(s.totalStudents??0);
@@ -318,9 +339,17 @@ async function loadOverview(){
   const inactive=Number(status.INACTIVE??status.Inactive??0);
   const beltEntries=Object.entries(belts).filter(([k,v])=>Number(v)>0).sort((a,b)=>Number(b[1])-Number(a[1]));
   const beltTotal=beltEntries.reduce((sum,[k,v])=>sum+(Number(v)||0),0);
+  let financeSummary=null;
+  try{
+   const finance=await apiGet('/admin/payment-submissions');
+   const records=Array.isArray(finance.submissions)?finance.submissions:[];
+   const verifiedRecords=records.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED');
+   const pendingRecords=records.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
+   financeSummary={amount:verifiedRecords.reduce((sum,x)=>sum+Number(x.amountETB??x.amount??0),0),verifiedCount:verifiedRecords.length,pendingCount:pendingRecords.length};
+  }catch(_){/* Finance summary is restricted to administrators; keep the student overview available to other roles. */}
   document.getElementById('studentNavCount').textContent=count>=1000?(count/1000).toFixed(1)+'k':String(count);
   const metrics=document.getElementById('overviewMetrics');
-  metrics.innerHTML='<div class="card metric-card"><div class="metric-head"><span class="metric-label">Total students</span><span class="metric-icon">♙</span></div><div class="metric">'+count.toLocaleString()+'</div><div class="metric-note"><strong>●</strong> Live academy records</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Active members</span><span class="metric-icon">✓</span></div><div class="metric">'+active.toLocaleString()+'</div><div class="metric-note"><strong>●</strong> Active membership status</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Attendance today</span><span class="metric-icon">◷</span></div><div class="metric">—</div><div class="metric-note pending-note">Attendance API not connected</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Fees collected</span><span class="metric-icon">▤</span></div><div class="metric">—</div><div class="metric-note pending-note">Payment API not connected</div></div>';
+  metrics.innerHTML='<div class="card metric-card"><div class="metric-head"><span class="metric-label">Total students</span><span class="metric-icon">♙</span></div><div class="metric">'+count.toLocaleString()+'</div><div class="metric-note"><strong>●</strong> Live academy records</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Active members</span><span class="metric-icon">✓</span></div><div class="metric">'+active.toLocaleString()+'</div><div class="metric-note"><strong>●</strong> Active membership status</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Attendance</span><span class="metric-icon">◷</span></div><div class="metric">—</div><div class="metric-note pending-note">Coming soon</div></div><div class="card metric-card"><div class="metric-head"><span class="metric-label">Verified fees</span><span class="metric-icon">▤</span></div><div class="metric">'+(financeSummary?'ETB '+financeSummary.amount.toLocaleString('en-ET',{maximumFractionDigits:2}):'—')+'</div><div class="metric-note '+(financeSummary?'':'pending-note')+'">'+(financeSummary?financeSummary.verifiedCount+' verified payments · '+financeSummary.pendingCount+' pending review':'Finance summary available to administrators')+'</div></div>';
   const container=document.getElementById('overviewBelts');
   if(beltEntries.length){
    const colors=['#d0a33f','#7b95b7','#79a992','#9b85b4','#c88e78','#8794a7'];
@@ -334,8 +363,14 @@ let academyReportData=null;
 async function exportAcademyReport(){
  try{
   if(!academyReportData){const s=await apiGet('/admin/student-stats');academyReportData=s;}
+  let financeReport=null;
+  try{financeReport=await apiGet('/admin/payment-submissions')}catch(_){/* Coaches and other non-finance roles may not have access. */}
   const s=academyReportData,status=s.statusCounts||{},belts=s.beltCounts||{};
-  const rows=[['Biruk Taekwondo Academy - Overview Report'],['Generated',new Date().toISOString()],['Total students',Number(s.totalStudents??0)],['Active members',Number(status.ACTIVE??status.Active??0)],['Inactive members',Number(status.INACTIVE??status.Inactive??0)],['Attendance today','Not connected'],['Fees collected','Not connected'],[],['Belt level','Students'],...Object.entries(belts).map(([k,v])=>[k,v])];
+  const financeRecords=Array.isArray(financeReport?.submissions)?financeReport.submissions:[];
+  const verifiedRecords=financeRecords.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED');
+  const pendingRecords=financeRecords.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
+  const verifiedAmount=verifiedRecords.reduce((sum,x)=>sum+Number(x.amountETB??x.amount??0),0);
+  const rows=[['Biruk Taekwondo Academy - Overview Report'],['Generated',new Date().toISOString()],['Total students',Number(s.totalStudents??0)],['Active members',Number(status.ACTIVE??status.Active??0)],['Inactive members',Number(status.INACTIVE??status.Inactive??0)],['Attendance','Coming soon'],['Verified fees collected (all records)',financeReport?'ETB '+verifiedAmount.toLocaleString('en-ET',{maximumFractionDigits:2}):'Admin access required'],['Verified payments',financeReport?verifiedRecords.length:'Admin access required'],['Pending payment reviews',financeReport?pendingRecords.length:'Admin access required'],[],['Belt level','Students'],...Object.entries(belts).map(([k,v])=>[k,v])];
   const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='biruk-academy-overview.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -792,6 +827,50 @@ async function releaseExamResults(id){
  try{const r=await fetch(API+'/admin/exams/'+encodeURIComponent(id)+'/release',{method:'POST',headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Could not release results');alert(d.message||'Results released.');await loadExams()}catch(e){alert(e.message)}
 }
 
+async function saveStudentAssignment(studentId){
+ const coachEl=document.getElementById('assignCoach_'+studentId);
+ const groupEl=document.getElementById('assignGroup_'+studentId);
+ if(!coachEl||!groupEl)return;
+ const payload={coachUid:coachEl.value,trainingGroup:groupEl.value.trim()};
+ if(!confirm('Save coach and training-group assignment for student '+studentId+'?'))return;
+ try{
+  const r=await fetch(API+'/admin/student-assignments/'+encodeURIComponent(studentId),{method:'PUT',headers:authHeaders,body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(r.status===401){logout();return}
+  if(!r.ok||!d.success)throw new Error(d.error||'Could not save assignment');
+  alert('Assignment saved and audit recorded.');
+  await loadCoachDirectory();
+ }catch(e){alert(e.message||'Could not save assignment.');}
+}
+async function loadCoachDirectory(){
+ const el=document.getElementById('content');
+ el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Administrator-controlled student assignments.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="card"><p class="muted">Loading coach and student assignments…</p></div>';
+ try{
+  const d=await apiGet('/admin/student-assignments');
+  const coaches=Array.isArray(d.coaches)?d.coaches:[];
+  const students=Array.isArray(d.students)?d.students:[];
+  const groups=new Set(students.map(st=>String(st.trainingGroup||'').trim()).filter(Boolean));
+  const assigned=students.filter(st=>st.coachUid||st.coachEmail||st.coachName);
+  const coachOptions='<option value="">Unassigned</option>'+coaches.map(c=>'<option value="'+esc(c.uid)+'">'+esc(c.displayName||c.email||'Coach')+(c.email?' · '+esc(c.email):'')+'</option>').join('');
+  const rows=students.map(st=>{
+   const id=String(st.studentId||'');
+   const coach=coaches.find(c=>c.uid===st.coachUid)||(st.coachUid?{uid:st.coachUid}:null);
+   return '<tr><td><b>'+esc(st.name||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(id)+'</div></td><td><select id="assignCoach_'+esc(id)+'">'+coachOptions+'</select></td><td><input id="assignGroup_'+esc(id)+'" maxlength="80" value="'+esc(st.trainingGroup||'')+'" placeholder="e.g. Morning Group"></td><td><button class="btn" type="button" onclick="saveStudentAssignment(&quot;'+esc(id)+'&quot;)">Save</button></td></tr>';
+  }).join('');
+  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Assign students to active coaches and organize training groups. All changes are audited.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="grid"><div class="card"><div class="metric-label">Active coaches</div><div class="metric">'+coaches.length+'</div></div><div class="card"><div class="metric-label">Student records</div><div class="metric">'+students.length+'</div></div><div class="card"><div class="metric-label">Assigned students</div><div class="metric">'+assigned.length+'</div></div><div class="card"><div class="metric-label">Training groups</div><div class="metric">'+groups.size+'</div></div></div><div class="card" style="margin-top:18px"><b>Student assignment management</b><p class="muted" style="margin:6px 0 14px">Choose an active coach, enter a group name, and save. Leave coach unassigned to remove an assignment.</p><div class="tablebox"><table><thead><tr><th>Student</th><th>Coach</th><th>Training group</th><th>Action</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">No student records found.</td></tr>')+'</tbody></table></div></div>';
+  students.forEach(st=>{const id=String(st.studentId||''),select=document.getElementById('assignCoach_'+id);if(select)select.value=st.coachUid||'';});
+  try{
+   const audit=await apiGet('/admin/student-assignment-audit');
+   const entries=Array.isArray(audit.entries)?audit.entries:[];
+   const auditRows=entries.map(a=>'<tr><td>'+esc(a.changedAt||'—')+'</td><td><b>'+esc(a.studentName||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(a.studentId||'')+'</div></td><td>'+esc(a.previousCoachName||'Unassigned')+' → '+esc(a.newCoachName||'Unassigned')+'</td><td>'+esc(a.previousTrainingGroup||'—')+' → '+esc(a.newTrainingGroup||'—')+'</td><td>'+esc(a.changedBy||'—')+'</td></tr>').join('');
+   el.insertAdjacentHTML('beforeend','<div class="card" style="margin-top:18px"><b>Recent assignment history</b><p class="muted" style="margin:6px 0 14px">Latest 200 changes, recorded by the secure backend.</p><div class="tablebox"><table><thead><tr><th>Date</th><th>Student</th><th>Coach change</th><th>Group change</th><th>Changed by</th></tr></thead><tbody>'+(auditRows||'<tr><td colspan="5">No assignment changes recorded yet.</td></tr>')+'</tbody></table></div></div>');
+  }catch(auditError){
+   el.insertAdjacentHTML('beforeend','<div class="card" style="margin-top:18px"><b>Assignment history unavailable</b><p class="muted">'+esc(auditError.message||'The audit endpoint is not available yet.')+'</p></div>');
+  }
+ }catch(e){
+  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Administrator-controlled assignments</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Retry</button></div><div class="card"><b>Assignment service unavailable</b><p class="muted" style="line-height:1.6">'+esc(e.message||'The assignment API is not available yet.')+'</p><p class="muted">The secure Cloudflare backend endpoint must be added and deployed before assignment changes can be saved.</p></div>';
+ }
+}
 async function loadStaffRoles(){
  const el=document.getElementById('content');
  el.innerHTML='<div class="pagehead"><div><h1>Staff & Roles</h1><p class="muted">Manage access for existing academy accounts. Changes are recorded in the audit log.</p></div><button class="btn" onclick="loadStaffRoles()">Refresh</button></div><div class="card"><p class="muted">Loading registered staff accounts…</p></div>';
@@ -817,7 +896,88 @@ async function saveStaffRole(uid){
   await loadStaffRoles();
  }catch(e){alert('Staff role update failed: '+e.message)}
 }
-function show(p){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p.charAt(0).toUpperCase()+p.slice(1);document.getElementById('topPageTitle').textContent=(p==='overview'?'Dashboard':p.charAt(0).toUpperCase()+p.slice(1));let el=document.getElementById('content');if(p==='overview'){loadOverview();return}if(p==='students'){loadStudents();return}if(p==='payments'){loadPayments();return}if(p==='exams'){loadExams();return}if(p==='staff'){loadStaffRoles();return}if(!['settings'].includes(p)){el.innerHTML='<div class="card"><h2>'+p.charAt(0).toUpperCase()+p.slice(1)+' module</h2><p class="muted">This module is not connected to live academy data yet. It is intentionally hidden rather than showing sample records as real information.</p><span class="status pending">Integration in progress</span></div>';return}if(p==='settings'){el.innerHTML='<div class="pagehead"><h1>Settings</h1></div><div class="card"><h2>Academy Information</h2><p>Biruk Taekwondo Academy</p><hr style="border:0;border-top:1px solid #eee"><h2>API Connection</h2><p class="muted">Existing academy API endpoint</p><input style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px" disabled value="https://biruk-taekwondo-api.biruktesfa8181.workers.dev"><p class="muted">Secure API authentication is active for this administrator session.</p><span class="status pending">Authenticated</span></div>';return}let a=data[p].split('|'),rows=a.slice(2).map(x=>x.split(','));let h=a[2].split(',');let out='<div class="pagehead"><div><h1>'+a[0]+'</h1><p class="muted">'+a[1]+'</p></div><button class="btn" onclick="alert(\'This action will be enabled after secure API integration.\')">＋ Add / Manage</button></div><div class="toolbar"><input id="search" placeholder="Search records..." oninput="filterRows()"><select><option>All statuses</option><option>Active</option><option>Pending</option></select></div><div class="tablebox"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody id="rows">'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i===0?'<b>'+v+'</b>':v==='Pending'?'<span class="status pending">Pending</span>':v==='Active'||v==='Approved'?'<span class="status">'+v+'</span>':v==='Rejected'?'<span class="status inactive">Rejected</span>':v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="notice">DEMO DATA — sample records only. Actions are disabled until the secure production API is connected.</div>';el.innerHTML=out}
+function show(p){document.querySelectorAll('.nav button[data-page]').forEach(x=>{const active=x.dataset.page===p;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});document.getElementById('crumb').textContent=p.charAt(0).toUpperCase()+p.slice(1);document.getElementById('topPageTitle').textContent=(p==='overview'?'Dashboard':p.charAt(0).toUpperCase()+p.slice(1));let el=document.getElementById('content');if(p==='overview'){loadOverview();return}if(p==='students'){loadStudents();return}if(p==='belts'){loadBeltProgress();return}if(p==='payments'){loadPayments();return}if(p==='exams'){loadExams();return}if(p==='coaches'){loadCoachDirectory();return}if(p==='staff'){loadStaffRoles();return}if(p==='reports'){loadReports();return}if(p==='attendance'){el.innerHTML='<div class="card" style="max-width:760px;margin:36px auto;text-align:center;padding:42px 24px"><div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:#f6efdf;color:#a47c2b;display:grid;place-items:center;font-size:30px">◷</div><span class="status pending">Coming soon</span><h1 style="margin:17px 0 9px">Attendance management</h1><p class="muted" style="max-width:480px;margin:0 auto;line-height:1.7">Attendance tracking is being planned for a future update. No attendance records or sample statistics are displayed yet.</p></div>';return}if(!['settings'].includes(p)){el.innerHTML='<div class="card"><h2>'+p.charAt(0).toUpperCase()+p.slice(1)+' module</h2><p class="muted">This module is not connected to live academy data yet. It is intentionally hidden rather than showing sample records as real information.</p><span class="status pending">Integration in progress</span></div>';return}if(p==='settings'){el.innerHTML='<div class="pagehead"><h1>Settings</h1></div><div class="card"><h2>Academy Information</h2><p>Biruk Taekwondo Academy</p><hr style="border:0;border-top:1px solid #eee"><h2>API Connection</h2><p class="muted">Existing academy API endpoint</p><input style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px" disabled value="https://biruk-taekwondo-api.biruktesfa8181.workers.dev"><p class="muted">Secure API authentication is active for this administrator session.</p><span class="status pending">Authenticated</span></div>';return}let a=data[p].split('|'),rows=a.slice(2).map(x=>x.split(','));let h=a[2].split(',');let out='<div class="pagehead"><div><h1>'+a[0]+'</h1><p class="muted">'+a[1]+'</p></div><button class="btn" onclick="alert(\'This action will be enabled after secure API integration.\')">＋ Add / Manage</button></div><div class="toolbar"><input id="search" placeholder="Search records..." oninput="filterRows()"><select><option>All statuses</option><option>Active</option><option>Pending</option></select></div><div class="tablebox"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody id="rows">'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i===0?'<b>'+v+'</b>':v==='Pending'?'<span class="status pending">Pending</span>':v==='Active'||v==='Approved'?'<span class="status">'+v+'</span>':v==='Rejected'?'<span class="status inactive">Rejected</span>':v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="notice">DEMO DATA — sample records only. Actions are disabled until the secure production API is connected.</div>';el.innerHTML=out}
+const BELT_ORDER=['WHITE','YELLOW','GREEN','BLUE','RED','BLACK'];
+function beltNext(current){const i=BELT_ORDER.indexOf(String(current||'WHITE').toUpperCase());return i>=0&&i<BELT_ORDER.length-1?BELT_ORDER[i+1]:null}
+function beltLabel(v){return String(v||'WHITE').replace(/_/g,' ').toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase())}
+async function loadBeltProgress(){
+ const el=document.getElementById('content');
+ el.innerHTML='<div class="welcome"><div><span class="welcome-tag">STUDENT DEVELOPMENT</span><h1>Belt progression</h1><div class="muted">Review live student belt levels and record approved promotions.</div></div><button class="btn" onclick="loadBeltProgress()">↻ Refresh</button></div><div class="card" style="margin-bottom:16px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="beltSearch" placeholder="Search by student name or ID" oninput="filterBeltRows()" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--line);border-radius:9px"><select id="beltFilter" onchange="filterBeltRows()" style="padding:11px;border:1px solid var(--line);border-radius:9px"><option value="">All belt levels</option>'+BELT_ORDER.map(b=>'<option value="'+b+'">'+beltLabel(b)+'</option>').join('')+'</select><span id="beltCount" class="muted">Loading students…</span></div></div><div class="tablebox"><table><thead><tr><th>Student ID</th><th>Student</th><th>Current belt</th><th>Next belt</th><th>Action</th></tr></thead><tbody id="beltRows"><tr><td colspan="5">Loading live student records…</td></tr></tbody></table></div><p class="muted" style="font-size:11px;margin-top:12px">Promotions require confirmed Master Coach approval. Each approved change is recorded in the academy promotion history.</p><div id="beltPromotionHistory" class="card" style="margin-top:18px"><b>Recent belt promotion history</b><p class="muted">Loading promotion history…</p></div>';
+ try{
+  const d=await apiGet('/students?limit=100');
+  beltStudentRows=Array.isArray(d.students)?d.students:[];
+  renderBeltRows();
+  await loadBeltPromotionHistory();
+ }catch(e){document.getElementById('beltRows').innerHTML='<tr><td colspan="5">Could not load students: '+esc(e.message||'Please try again.')+'</td></tr>'}
+}
+let beltStudentRows=[];
+function renderBeltRows(){
+ const q=(document.getElementById('beltSearch')?.value||'').trim().toLowerCase(),filter=document.getElementById('beltFilter')?.value||'';
+ const rows=beltStudentRows.filter(s=>(!q||[s.studentId,s.name].some(v=>String(v||'').toLowerCase().includes(q)))&&(!filter||String(s.currentBelt||s.belt||'WHITE').toUpperCase()===filter));
+ document.getElementById('beltCount').textContent=rows.length+' of '+beltStudentRows.length+' students';
+ document.getElementById('beltRows').innerHTML=rows.length?rows.map(s=>{
+  const current=String(s.currentBelt||s.belt||'WHITE').toUpperCase(),next=beltNext(current),id=String(s.studentId||'');
+  return '<tr><td><b>'+esc(id)+'</b></td><td>'+esc(s.name||'—')+'</td><td><span class="status">'+esc(beltLabel(current))+'</span></td><td>'+ (next?'<b>'+esc(beltLabel(next))+'</b>':'<span class="muted">Highest listed belt</span>')+'</td><td>'+(next&&String(s.status||'ACTIVE').toUpperCase()==='ACTIVE'?'<button class="row-action" onclick="promoteStudentBelt(\''+esc(id)+'\',\''+esc(current)+'\',\''+esc(next)+'\')">Approve promotion</button>':'<span class="muted">'+(next?'Inactive student':'Completed')+'</span>')+'</td></tr>';
+ }).join(''):'<tr><td colspan="5">No students match your filters.</td></tr>';
+}
+async function loadBeltPromotionHistory(){
+ const host=document.getElementById('beltPromotionHistory');
+ if(!host)return;
+ try{
+  const d=await apiGet('/admin/student-belt-promotion-audit');
+  const entries=Array.isArray(d.entries)?d.entries:[];
+  const rows=entries.map(a=>'<tr><td>'+esc(a.promotedAt||'—')+'</td><td><b>'+esc(a.studentName||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(a.studentId||'')+'</div></td><td>'+esc(beltLabel(a.previousBelt||''))+' → '+esc(beltLabel(a.newBelt||''))+'</td><td>'+esc(a.promotedBy||'—')+'</td></tr>').join('');
+  host.innerHTML='<b>Recent belt promotion history</b><p class="muted" style="margin:6px 0 14px">Latest 200 approved belt changes, with the administrator who recorded each change.</p><div class="tablebox"><table><thead><tr><th>Date</th><th>Student</th><th>Belt progression</th><th>Approved by</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">No belt promotions have been recorded yet.</td></tr>')+'</tbody></table></div>';
+ }catch(e){
+  host.innerHTML='<b>Recent belt promotion history</b><p class="muted">'+esc(e.message||'Promotion history is unavailable.')+'</p>';
+ }
+}
+function filterBeltRows(){renderBeltRows()}
+async function promoteStudentBelt(studentId,current,next){
+ const student=beltStudentRows.find(s=>String(s.studentId||'')===studentId);
+ if(!student)return;
+ const approved=confirm('Confirm belt promotion?\\n\\nStudent: '+(student.name||studentId)+'\\nCurrent belt: '+beltLabel(current)+'\\nNew belt: '+beltLabel(next)+'\\n\\nConfirm that the Master Coach has approved this grading result.');
+ if(!approved)return;
+ try{
+  const response=await fetch(API+'/admin/student-belt-promotions/'+encodeURIComponent(studentId),{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:JSON.stringify({expectedCurrentBelt:current,nextBelt:next,masterCoachApprovalConfirmed:true})});
+  let result={};try{result=await response.json()}catch{}
+  if(response.status===401){logout();return}
+  if(!response.ok||!result.success)throw new Error(result.error||'Promotion could not be saved.');
+  alert(result.message||('Belt updated successfully for '+(student.name||studentId)+'.'));
+  await loadBeltProgress();
+ }catch(e){alert('Promotion failed: '+e.message)}
+}
+async function loadReports(){
+ const el=document.getElementById('content');
+ el.innerHTML='<div class="welcome"><div><span class="welcome-tag">ACADEMY INSIGHTS</span><h1>Reports</h1><div class="muted">Live student and finance summaries from academy records.</div></div><button class="btn export-btn" type="button" onclick="exportLiveAcademyReport()">↓ &nbsp; Export report</button></div><div class="grid" id="reportMetrics"><div class="card metric-card"><div class="metric-label">Students</div><div class="metric">—</div><div class="metric-note">Loading live records…</div></div><div class="card metric-card"><div class="metric-label">Active members</div><div class="metric">—</div><div class="metric-note">Loading membership…</div></div><div class="card metric-card"><div class="metric-label">Verified fees</div><div class="metric">—</div><div class="metric-note">Loading finance…</div></div><div class="card metric-card"><div class="metric-label">Pending payments</div><div class="metric">—</div><div class="metric-note">Loading review queue…</div></div></div><div class="cols"><div class="card"><h2>Student belt distribution</h2><div id="reportBelts" class="muted">Loading student breakdown…</div></div><div class="card"><h2>Report notes</h2><p class="muted">Figures are calculated from current academy records. Attendance reporting will be added when attendance management becomes available.</p><p class="muted" id="reportFinanceNote">Finance summary is loading.</p></div></div>';
+ try{
+  const students=await apiGet('/admin/student-stats');
+  let finance=null;
+  try{finance=await apiGet('/admin/payment-submissions')}catch(_){/* Finance summary is restricted to authorized administrators. */}
+  const status=students.statusCounts||{},belts=students.beltCounts||{};
+  const total=Number(students.totalStudents||0),active=Number(status.ACTIVE??status.Active??0);
+  const submissions=Array.isArray(finance?.submissions)?finance.submissions:[];
+  const verified=submissions.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED');
+  const pending=submissions.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
+  const verifiedAmount=verified.reduce((sum,x)=>sum+Number(x.amountETB??x.amount??0),0);
+  document.getElementById('reportMetrics').innerHTML='<div class="card metric-card"><div class="metric-label">Total students</div><div class="metric">'+total.toLocaleString()+'</div><div class="metric-note">Live academy records</div></div><div class="card metric-card"><div class="metric-label">Active members</div><div class="metric">'+active.toLocaleString()+'</div><div class="metric-note">Active membership status</div></div><div class="card metric-card"><div class="metric-label">Verified fees</div><div class="metric">'+(finance?'ETB '+verifiedAmount.toLocaleString('en-ET',{maximumFractionDigits:2}):'Restricted')+'</div><div class="metric-note">'+(finance?verified.length+' verified payments':'Admin finance access required')+'</div></div><div class="card metric-card"><div class="metric-label">Pending payments</div><div class="metric">'+(finance?pending.length.toLocaleString():'—')+'</div><div class="metric-note">'+(finance?'Awaiting review':'Admin finance access required')+'</div></div>';
+  const beltRows=Object.entries(belts).filter(([,v])=>Number(v)>0).sort((a,b)=>Number(b[1])-Number(a[1]));
+  document.getElementById('reportBelts').innerHTML=beltRows.length?beltRows.map(([name,count])=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f4"><b>'+esc(name)+'</b><span>'+Number(count).toLocaleString()+' students</span></div>').join(''):'No belt distribution data is available.';
+  document.getElementById('reportFinanceNote').textContent=finance?'Finance totals include verified submissions returned by the payment review API.':'Finance details are hidden for this account role.';
+  window.liveReportData={students,finance,generatedAt:new Date().toISOString()};
+ }catch(e){el.innerHTML='<div class="card"><h2>Reports could not be loaded</h2><p class="muted">'+esc(e.message||'Please try again.')+'</p><button class="btn" onclick="loadReports()">Retry</button></div>'}
+}
+function exportLiveAcademyReport(){
+ const d=window.liveReportData;
+ if(!d){alert('Please wait until the live report has loaded.');return}
+ const s=d.students,status=s.statusCounts||{},belts=s.beltCounts||{},records=Array.isArray(d.finance?.submissions)?d.finance.submissions:[];
+ const verified=records.filter(x=>String(x.status||'').toUpperCase()==='VERIFIED'),pending=records.filter(x=>String(x.status||'').toUpperCase()==='PENDING');
+ const amount=verified.reduce((sum,x)=>sum+Number(x.amountETB??x.amount??0),0);
+ const rows=[['Biruk Taekwondo Academy — Live Report'],['Generated',d.generatedAt],['Total students',Number(s.totalStudents||0)],['Active members',Number(status.ACTIVE??status.Active??0)],['Verified fees',d.finance?'ETB '+amount.toLocaleString('en-ET',{maximumFractionDigits:2}):'Restricted'],['Verified payments',d.finance?verified.length:'Restricted'],['Pending payments',d.finance?pending.length:'Restricted'],['Attendance','Coming soon'],[],['Belt level','Students'],...Object.entries(belts).map(([k,v])=>[k,v])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='biruk-academy-live-report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
 function filterRows(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#rows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b){show(b.dataset.page);closeMobileNav()}});show('overview');
 </script></body></html>

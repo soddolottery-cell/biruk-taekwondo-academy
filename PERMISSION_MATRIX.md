@@ -24,6 +24,20 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 | Manual payment recording | Admin-authenticated endpoint | Validates period, amount, payment method and payment-period lock; writes payment and audit records atomically |
 | Telegram Admin | Verified Telegram Web App init data plus active admin mapping | Rejects unlinked/inactive Telegram accounts |
 
+## Staged belt and coach administration routes — not production
+
+The following routes are included in Cloudflare Worker version **203** for pre-release testing. Version 203 is uploaded but not deployed; production remains on version 199. These controls must not be treated as active in production until a separately approved deployment is completed.
+
+| Route | Required role | Control |
+|---|---|---|
+| `POST /admin/student-belt-promotions/:studentId` | ADMIN | Requires explicit Master Coach approval confirmation, exactly one next belt in the configured progression, active student status, matching expected current belt, and Firestore update-time precondition; creates `studentBeltPromotionAudit` entry |
+| `GET /admin/student-belt-promotion-audit` | ADMIN | Returns the latest 200 promotion audit records |
+| `GET /admin/student-assignments` | ADMIN | Returns active coaches and a limited student assignment projection |
+| `PUT /admin/student-assignments/:studentId` | ADMIN | Validates active COACH account and records coach/group changes in `studentAssignmentAudit` |
+| `GET /admin/student-assignment-audit` | ADMIN | Returns the latest 200 assignment audit records |
+
+The current unit tests use mocked Firestore/helper functions. They validate route decisions and data shaping, but do not prove the live Firebase credentials, Firestore rules, or browser sign-in flow. Authenticated integration tests remain a release gate.
+
 ## Data ownership and access rules for the upgrade
 
 | Data | Student | Registration Officer | Student Admin | Coach | Admin |
@@ -33,7 +47,7 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 | New registration application | Create own application | Review/approve per current workflow (verify exact route) | No approval permission unless explicitly granted | No | Authorized |
 | Fee status/history | Own only | Read if needed for intake (verify) | No payment decision permission | No | Authorized |
 | Payment receipt | Submit own receipt | No approval | No approval | No | Review/approve/reject |
-| Belt promotion | Read own | No | No | Proposed/record only if assigned and explicitly authorized (verify) | Authorized |
+| Belt promotion | Read own | No | No | No | ADMIN-only approval; Master Coach approval must be confirmed and each promotion is audited |
 | Exam results | Own published results | No | No | Assigned students only (verify) | Create, grade and publish |
 | Staff roles | Deny | Deny | Deny | Deny | Manage with audit |
 
@@ -77,3 +91,36 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 - [ ] Verify registration approval and student ID allocation permissions.
 - [ ] Run role-based negative tests against a staging environment.
 - [ ] Complete production-safe regression tests before any backend changes.
+
+
+## Staff portal frontend authentication review — 18 Dec 2026
+
+This review inspected the current branch's `login.html` and `index.html` without changing production code.
+
+- The login page calls `POST /auth/login`, receives a Firebase ID token, and stores it in session storage as `bt_admin_token`.
+- After login, the page calls `GET /students?limit=1` as an account check. This confirms that the token can access that endpoint, but the frontend does not receive or display a verified staff role from this response.
+- The dashboard checks for a stored token and sends it as a bearer token on API calls. A 401 clears the session; a 403 is displayed as a permission error.
+- The dashboard navigation is currently rendered as a common static navigation. The inspected frontend does not first fetch a verified staff session/role and hide or disable role-inappropriate navigation items.
+- The avatar is derived from the stored email, not a verified display name or role.
+
+### Required next implementation step
+
+Before adding frontend role-based navigation, expose or reuse a server-verified staff session endpoint that returns only the authenticated user's UID, active status, and allowed role. Do not infer role from email, browser storage, a client-supplied role, or Firebase token claims unless the Worker explicitly verifies those claims. Keep Worker route authorization authoritative; frontend navigation is only a usability layer.
+
+The complete Worker source for the latest staged version was not available through the version metadata endpoint during this review. Therefore no new session endpoint or Worker version was authored in this step; adding one without the exact latest source would risk overwriting staged changes. Existing production behavior was not changed.
+
+
+## Staged Telegram bot localization — Worker versions 204–209
+
+The following changes are staged in Cloudflare Worker versions 204–209 and are not part of the current production deployment (version 199). They must be verified in a dedicated Telegram test account before release:
+
+| Version | Staged scope | QA status |
+|---|---|---|
+| 204 | Language menus, prompts, fee and examination-related bot messages | Authenticated Telegram QA pending |
+| 205 | Student login, phone verification, OTP, registration entry and payment prompts | Authenticated Telegram QA pending |
+| 206 | Registration date-of-birth and gender controls plus validation prompts | Authenticated Telegram QA pending |
+| 207 | Consistent localized registration review summary, including optional fields and translated gender values | Authenticated Telegram QA pending |
+| 208 | Localized /help and Student Portal launch command | Authenticated Telegram QA pending |
+| 209 | Language-aware payment approval and rejection notifications, with English fallback | Authenticated payment/Telegram QA pending |
+
+These stages do not establish that the end-to-end flows have passed. In particular, confirm that the payment notification language is read from the intended Telegram preference record and that only the Telegram account linked to the payment beneficiary receives the notification. Do not infer permission changes from localization work; backend role guards remain authoritative.
