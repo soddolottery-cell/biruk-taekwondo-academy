@@ -365,3 +365,35 @@ test('Student Mini App v213 applies Telegram theme colors and dark-mode styles',
   assert.ok(html.includes('var(--tg-safe-area-inset-bottom'));
   assert.ok(html.includes('data-view="home"'));
 });
+
+
+test('Student Mini App v214 mobile UX safeguards and navigation accessibility remain valid', async () => {
+  const html = await readFile(new URL('../student-portal-v213.html', import.meta.url), 'utf8');
+  const inlineScripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1]).filter(script => script.trim());
+  const appScript = inlineScripts.find(script => script.includes('async function telegramAutoLogin()'));
+  assert.ok(appScript, 'student portal inline script must be present');
+  new Script(appScript, { filename: 'student-portal-v213.html inline script' });
+
+  const styleOpen = [...html.matchAll(/<style\\b/gi)].length;
+  const styleClose = [...html.matchAll(/<\\/style>/gi)].length;
+  assert.equal(styleOpen, styleClose, 'every style block must be closed before the next block');
+
+  const uxStyle = html.match(/<style id="bt-student-ux-fix-v214">([\\s\\S]*?)<\\/style>/);
+  assert.ok(uxStyle, 'v214 mobile UX stylesheet must be present');
+  for (const token of [
+    'overflow-x:hidden',
+    'env(safe-area-inset-bottom)',
+    'focus-visible',
+    'min-height:48px',
+    '@media(max-width:360px)',
+    '@media(prefers-reduced-motion:reduce)'
+  ]) assert.ok(uxStyle[1].includes(token), 'missing mobile UX safeguard: ' + token);
+
+  const tabStart = appScript.indexOf('function tab(show)');
+  const tabEnd = appScript.indexOf('function closeDrawer()', tabStart);
+  assert.ok(tabStart >= 0 && tabEnd > tabStart, 'tab controller must exist');
+  const tabBody = appScript.slice(tabStart, tabEnd);
+  assert.match(tabBody, /setAttribute\\('aria-current','page'\\)/);
+  assert.match(tabBody, /removeAttribute\\('aria-current'\\)/);
+});
