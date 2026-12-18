@@ -186,6 +186,20 @@ test('admin dashboard inline JavaScript parses and assignment audit UI is presen
 });
 
 
+test('staff login inline JavaScript parses and handles unreadable API responses safely', async () => {
+  const html = await readFile(new URL('../login.html', import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  assert.equal(scripts.length, 1);
+  new Script(scripts[0][1], { filename: 'login.html inline script' });
+  assert.match(scripts[0][1], /async function requestJson\\(/);
+  assert.match(scripts[0][1], /await response\\.text\\(\\)/);
+  assert.match(scripts[0][1], /The sign-in service returned an unreadable response/);
+  assert.doesNotMatch(scripts[0][1], /response\\.json\\(\\)/);
+  const roleCheck = scripts[0][1].indexOf("API+'/students?limit=1'");
+  const tokenSave = scripts[0][1].indexOf("sessionStorage.setItem('bt_admin_token'");
+  assert.ok(roleCheck >= 0 && tokenSave > roleCheck, 'the session token must only be stored after the access check succeeds');
+});
+
 test('belt promotion accepts only the immediate next belt and records audit history', async () => {
   const h = makeHarness();
   h.state.studentDoc.fields.currentBelt = 'WHITE';
