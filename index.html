@@ -806,7 +806,7 @@ async function releaseExamResults(id){
  try{const r=await fetch(API+'/admin/exams/'+encodeURIComponent(id)+'/release',{method:'POST',headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Could not release results');alert(d.message||'Results released.');await loadExams()}catch(e){alert(e.message)}
 }
 
-async function saveStudentAssignment(studentId){
+async async function saveStudentAssignment(studentId){
  const coachEl=document.getElementById('assignCoach_'+studentId);
  const groupEl=document.getElementById('assignGroup_'+studentId);
  if(!coachEl||!groupEl)return;
@@ -815,7 +815,7 @@ async function saveStudentAssignment(studentId){
  try{
   const r=await fetch(API+'/admin/student-assignments/'+encodeURIComponent(studentId),{method:'PUT',headers:authHeaders,body:JSON.stringify(payload)});
   const d=await r.json();
-  if(r.status===401||r.status===403){logout();return}
+  if(r.status===401){logout();return}
   if(!r.ok||!d.success)throw new Error(d.error||'Could not save assignment');
   alert('Assignment saved and audit recorded.');
   await loadCoachDirectory();
@@ -838,6 +838,14 @@ async function loadCoachDirectory(){
   }).join('');
   el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Assign students to active coaches and organize training groups. All changes are audited.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="grid"><div class="card"><div class="metric-label">Active coaches</div><div class="metric">'+coaches.length+'</div></div><div class="card"><div class="metric-label">Student records</div><div class="metric">'+students.length+'</div></div><div class="card"><div class="metric-label">Assigned students</div><div class="metric">'+assigned.length+'</div></div><div class="card"><div class="metric-label">Training groups</div><div class="metric">'+groups.size+'</div></div></div><div class="card" style="margin-top:18px"><b>Student assignment management</b><p class="muted" style="margin:6px 0 14px">Choose an active coach, enter a group name, and save. Leave coach unassigned to remove an assignment.</p><div class="tablebox"><table><thead><tr><th>Student</th><th>Coach</th><th>Training group</th><th>Action</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">No student records found.</td></tr>')+'</tbody></table></div></div>';
   students.forEach(st=>{const id=String(st.studentId||''),select=document.getElementById('assignCoach_'+id);if(select)select.value=st.coachUid||'';});
+  try{
+   const audit=await apiGet('/admin/student-assignment-audit');
+   const entries=Array.isArray(audit.entries)?audit.entries:[];
+   const auditRows=entries.map(a=>'<tr><td>'+esc(a.changedAt||'—')+'</td><td><b>'+esc(a.studentName||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(a.studentId||'')+'</div></td><td>'+esc(a.previousCoachName||'Unassigned')+' → '+esc(a.newCoachName||'Unassigned')+'</td><td>'+esc(a.previousTrainingGroup||'—')+' → '+esc(a.newTrainingGroup||'—')+'</td><td>'+esc(a.changedBy||'—')+'</td></tr>').join('');
+   el.insertAdjacentHTML('beforeend','<div class="card" style="margin-top:18px"><b>Recent assignment history</b><p class="muted" style="margin:6px 0 14px">Latest 200 changes, recorded by the secure backend.</p><div class="tablebox"><table><thead><tr><th>Date</th><th>Student</th><th>Coach change</th><th>Group change</th><th>Changed by</th></tr></thead><tbody>'+(auditRows||'<tr><td colspan="5">No assignment changes recorded yet.</td></tr>')+'</tbody></table></div></div>');
+  }catch(auditError){
+   el.insertAdjacentHTML('beforeend','<div class="card" style="margin-top:18px"><b>Assignment history unavailable</b><p class="muted">'+esc(auditError.message||'The audit endpoint is not available yet.')+'</p></div>');
+  }
  }catch(e){
   el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Administrator-controlled assignments</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Retry</button></div><div class="card"><b>Assignment service unavailable</b><p class="muted" style="line-height:1.6">'+esc(e.message||'The assignment API is not available yet.')+'</p><p class="muted">The secure Cloudflare backend endpoint must be added and deployed before assignment changes can be saved.</p></div>';
  }
