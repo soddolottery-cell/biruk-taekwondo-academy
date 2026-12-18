@@ -139,3 +139,18 @@ Cloudflare accepted the Worker package with no upload errors and reported `has_p
 
 Version 208 ID: `1a82ec34-d6fc-46c8-9e3e-ca94d407fbcd`.
 Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. Portal launch has not been tested through an authenticated Telegram client.
+
+
+## Telegram payment approval/rejection language — staged Worker version 209
+
+- [ ] Submit a pending payment receipt using a dedicated test student linked to Telegram.
+- [ ] Approve the receipt as an authorized administrator; confirm the linked student receives a localized approval message in English, Amharic, or Afaan Oromoo according to the saved Telegram preference.
+- [ ] Repeat with a rejected receipt; confirm the linked student receives the correct localized rejection guidance.
+- [ ] Verify the notification is sent only to the Telegram account linked to the beneficiary student ID on the payment record, not the payer or another student.
+- [ ] Verify a missing language preference safely falls back to English.
+- [ ] Verify a Telegram notification failure does not undo or alter the saved payment decision.
+- [ ] Verify payment status and audit fields remain unchanged except for the existing approved/rejected decision.
+- [ ] Confirm version 209 remains staged only; production traffic is unchanged.
+
+Version 209 ID: `91726a8c-eb2c-4c33-ad7d-e641828e9159`.
+Cloudflare accepted the Worker package with no upload errors and reported `has_preview: true`. Authenticated payment approval/rejection testing has not been performed.
