@@ -30,6 +30,7 @@ The platform is being upgraded in five phases:
 5. Quality assurance, security, and production release.
 
 See:
+- [Staging release QA checklist](RELEASE_QA_CHECKLIST.md)
 - [Five-phase upgrade plan](PROJECT_UPGRADE_PLAN.md)
 - [Phase 1 system audit](SYSTEM_AUDIT.md)
 
@@ -53,4 +54,4 @@ Do not commit API keys, service-account JSON, bot tokens, passwords, or other se
 
 ## Development status
 
-The current development branch includes improvements to reporting, belt progression and audit history, and coach/training-group assignments. The new coach-assignment and belt-promotion backend APIs are staged in Cloudflare Worker version 202 and remain undeployed pending authenticated integration testing and release approval.
+The current development branch includes improvements to reporting, belt progression and audit history, and coach/training-group assignments. The new coach-assignment and belt-promotion backend APIs are staged in Cloudflare Worker version 203 and remain undeployed pending authenticated integration testing and release approval. See the [release QA checklist](RELEASE_QA_CHECKLIST.md) for the manual staging and release gates.
