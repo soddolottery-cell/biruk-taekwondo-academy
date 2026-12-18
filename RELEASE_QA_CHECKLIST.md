@@ -220,3 +220,18 @@ Worker v210 ID: `882cd068-18ca-4c13-9a00-f0b219db6ac6`. Base source was Worker v
 - [ ] Keep v211 staged until all manual QA and explicit release authorization are complete.
 
 Worker v211 ID: `227b46e7-7e61-4dba-8907-37195453b012`. Source is saved in GitHub as `student-portal-v211.html`. GitHub Actions includes an inline JavaScript syntax and student-workflow regression test. Production remains Worker v199.
+
+
+## Student Mini App v212 — exam screen loading regression
+
+- [ ] Open Exams from the bottom navigation and confirm published results load automatically.
+- [ ] Confirm available examinations also load on the same screen.
+- [ ] Open Exams from the Home shortcut and confirm it uses the same single navigation flow.
+- [ ] Confirm no duplicate exam/result requests occur from one navigation action.
+- [ ] Confirm an empty published-results state is shown when no results exist.
+- [ ] Confirm an empty available-exams state is shown when no exams are assigned.
+- [ ] Confirm loading or API errors appear in the correct results or exams area.
+- [ ] Confirm belt-path display recognizes belt labels with common suffixes such as "Belt" or dan/rank text.
+- [ ] Keep v212 staged until authenticated Telegram Android QA passes.
+
+Worker v212 ID: `6b7ee023-05fe-40db-ad1d-d5693a4e3f1f`. Production remains v199.
