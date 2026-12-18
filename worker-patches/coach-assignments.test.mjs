@@ -67,7 +67,7 @@ function makeHarness(options = {}) {
     console: { error: () => {} }
   };
 
-  const routeFactory = new Function(...Object.keys(helpers), 'return async function(request, env, path, method) {\\n' + arguments[0] + '\\n};');
+  const routeFactory = new Function(...Object.keys(helpers), 'return async function(request, env, path, method) {\n' + patch + '\n};');
   const route = routeFactory(...Object.values(helpers));
   return {
     state,
