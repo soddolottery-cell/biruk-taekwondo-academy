@@ -95,3 +95,16 @@ Preview flag reported by Cloudflare: `has_preview: true`. No authenticated Teleg
 - [ ] Confirm version 205 remains staged only; production deployment traffic is not changed.
 
 Version 205 adds localized common student login, contact verification, OTP/password, and payment guidance. It has not been tested end-to-end with a live Telegram test account.
+
+
+## Registration date-of-birth and gender localization — staged Worker version 206
+
+- [ ] Select Amharic and verify date-of-birth prompt, skip button, invalid-date guidance, gender heading, and gender choices are in Amharic.
+- [ ] Select Afaan Oromoo and verify date-of-birth prompt, skip button, invalid-date guidance, gender heading, and gender choices are in Afaan Oromoo.
+- [ ] Select English and verify the same screens remain in English.
+- [ ] Verify the emergency-contact phone validation message is localized in the selected language.
+- [ ] Verify all date parsing, optional DOB behavior, gender values, registration steps, and stored application fields remain unchanged.
+- [ ] Verify version 206 remains staged only; do not deploy to production until the three-language test passes.
+
+Version 206 ID: `f3cd0514-168b-4156-b204-cc46f7cd6fcb`.
+Cloudflare reported `has_preview: true` and accepted the Worker version with no upload errors. No authenticated Telegram end-to-end test has been performed.
