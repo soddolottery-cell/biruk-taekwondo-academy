@@ -59,10 +59,11 @@ The current development branch includes live dashboard reporting, belt progressi
 ### Cloudflare Worker release state
 
 - **Version 203:** admin-only coach assignment and belt promotion/audit APIs.
-- **Versions 204–209:** Telegram bot localization improvements, including language menus and prompts, student login/OTP and payment prompts, registration fields and review summaries, localized help and Student Portal launch, and language-aware payment approval/rejection notifications.
-- **Version 210:** premium Student Mini App redesign based on the exact staged v209 source. It adds a compact sign-in screen, accessible show/hide PIN, Telegram theme synchronization, safe-area support, and persistent Home/Profile/Fees/Exams navigation. See [Student Portal design review and QA](STUDENT_PORTAL_DESIGN_REVIEW_V210.md).
-- **Preview URL:** [Worker v210 Student Portal](https://882cd068-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal). This is a version-specific staged URL, not the production Worker URL.
-- **Production:** Worker version **199** remains at 100% traffic. Versions 203–210 are staged only and have not been deployed.
-- Authenticated Telegram, Firestore, and browser end-to-end testing remains a release gate. A version URL or preview flag is not proof that a feature passed QA.
+- **Versions 204–209:** Telegram bot localization improvements, including student login and payment prompts, registration screens, localized help/portal launch, and payment notifications.
+- **Version 210:** first premium student-portal pass with compact login, PIN visibility, Telegram theme support and safe areas.
+- **Version 211:** Canva design applied directly to the existing Student Mini App: Telegram-first sign-in with Student ID/PIN fallback, live-data home screen, belt-path destination, redesigned membership and exam views, and four-item Home/Belts/Fees/Exams navigation. Source: [student-portal-v211.html](student-portal-v211.html). Design and QA notes: [STUDENT_PORTAL_DESIGN_REVIEW_V211.md](STUDENT_PORTAL_DESIGN_REVIEW_V211.md).
+- **Preview URL:** [Worker v211 Student Portal](https://227b46e7-biruk-taekwondo-api.biruktesfa8181.workers.dev/portal). This version-specific URL is separate from production.
+- **Production:** Worker v199 remains at 100% traffic. Worker v203–v211 are staged only and have not been deployed.
+- Authenticated Telegram, payment, profile and exam end-to-end testing remains a release gate.
 
-See the [release QA checklist](RELEASE_QA_CHECKLIST.md) for test cases and release gates. The draft pull request remains open and unmerged. No production deployment has been performed.
+The draft pull request remains open and unmerged. No production deployment has been performed.
