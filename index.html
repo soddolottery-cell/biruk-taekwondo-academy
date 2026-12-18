@@ -806,38 +806,40 @@ async function releaseExamResults(id){
  try{const r=await fetch(API+'/admin/exams/'+encodeURIComponent(id)+'/release',{method:'POST',headers:authHeaders});const d=await r.json();if(r.status===401||r.status===403){logout();return}if(!r.ok||!d.success)throw new Error(d.error||'Could not release results');alert(d.message||'Results released.');await loadExams()}catch(e){alert(e.message)}
 }
 
+async function saveStudentAssignment(studentId){
+ const coachEl=document.getElementById('assignCoach_'+studentId);
+ const groupEl=document.getElementById('assignGroup_'+studentId);
+ if(!coachEl||!groupEl)return;
+ const payload={coachUid:coachEl.value,trainingGroup:groupEl.value.trim()};
+ if(!confirm('Save coach and training-group assignment for student '+studentId+'?'))return;
+ try{
+  const r=await fetch(API+'/admin/student-assignments/'+encodeURIComponent(studentId),{method:'PUT',headers:authHeaders,body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(r.status===401||r.status===403){logout();return}
+  if(!r.ok||!d.success)throw new Error(d.error||'Could not save assignment');
+  alert('Assignment saved and audit recorded.');
+  await loadCoachDirectory();
+ }catch(e){alert(e.message||'Could not save assignment.');}
+}
 async function loadCoachDirectory(){
  const el=document.getElementById('content');
- el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Live coach accounts and student group overview.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="card"><p class="muted">Loading coach accounts and student records…</p></div>';
+ el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Administrator-controlled student assignments.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="card"><p class="muted">Loading coach and student assignments…</p></div>';
  try{
-  const staff=await apiGet('/admin/user-roles');
-  const coaches=(Array.isArray(staff.users)?staff.users:[]).filter(u=>u.role==='COACH');
-  const active=coaches.filter(u=>String(u.status||'ACTIVE').toUpperCase()==='ACTIVE');
-  let students=[],token=null,guard=0;
-  do{
-   const path='/students?limit=100'+(token?'&pageToken='+encodeURIComponent(token):'');
-   const page=await apiGet(path);
-   students=students.concat(Array.isArray(page.students)?page.students:[]);
-   token=page.nextPageToken||null;
-   guard++;
-  }while(token&&guard<20);
-  const groupMap=new Map();
-  students.forEach(st=>{
-   const group=String(st.trainingGroup||st.groupName||st.group||'').trim();
-   if(!group)return;
-   if(!groupMap.has(group))groupMap.set(group,{name:group,count:0,active:0});
-   const g=groupMap.get(group);g.count++;if(String(st.status||'ACTIVE').toUpperCase()==='ACTIVE')g.active++;
-  });
-  const assigned=students.filter(st=>st.coachUid||st.coachId||st.coachEmail||st.coachName);
-  const coachCards=active.map(c=>{
-   const linked=students.filter(st=>[st.coachUid,st.coachId,st.coachEmail].some(v=>v&&String(v).toLowerCase()===[c.uid,c.email].filter(Boolean).map(x=>String(x).toLowerCase()).find(Boolean)));
-   return '<article class="card"><div style="display:flex;align-items:center;gap:12px"><div style="width:42px;height:42px;border-radius:13px;background:#f6efdf;color:#9c762e;display:grid;place-items:center;font-size:20px">🥋</div><div style="min-width:0"><b>'+esc(c.displayName||c.email||'Coach')+'</b><div class="muted" style="font-size:11px;word-break:break-word">'+esc(c.email||'Email not recorded')+'</div></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><span class="status">Active coach</span><b>'+linked.length+' linked students</b></div></article>';
+  const d=await apiGet('/admin/student-assignments');
+  const coaches=Array.isArray(d.coaches)?d.coaches:[];
+  const students=Array.isArray(d.students)?d.students:[];
+  const groups=new Set(students.map(st=>String(st.trainingGroup||'').trim()).filter(Boolean));
+  const assigned=students.filter(st=>st.coachUid||st.coachEmail||st.coachName);
+  const coachOptions='<option value="">Unassigned</option>'+coaches.map(c=>'<option value="'+esc(c.uid)+'">'+esc(c.displayName||c.email||'Coach')+(c.email?' · '+esc(c.email):'')+'</option>').join('');
+  const rows=students.map(st=>{
+   const id=String(st.studentId||'');
+   const coach=coaches.find(c=>c.uid===st.coachUid)||(st.coachUid?{uid:st.coachUid}:null);
+   return '<tr><td><b>'+esc(st.name||'Student')+'</b><div class="muted" style="font-size:11px">ID: '+esc(id)+'</div></td><td><select id="assignCoach_'+esc(id)+'">'+coachOptions+'</select></td><td><input id="assignGroup_'+esc(id)+'" maxlength="80" value="'+esc(st.trainingGroup||'')+'" placeholder="e.g. Morning Group"></td><td><button class="btn" type="button" onclick="saveStudentAssignment(&quot;'+esc(id)+'&quot;)">Save</button></td></tr>';
   }).join('');
-  const groups=[...groupMap.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  const groupRows=groups.map(g=>'<tr><td><b>'+esc(g.name)+'</b></td><td>'+g.count+'</td><td>'+g.active+'</td></tr>').join('');
-  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Live directory · '+coaches.length+' coach accounts · '+students.length+' student records scanned</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="grid"><div class="card"><div class="metric-label">Registered coaches</div><div class="metric">'+coaches.length+'</div><div class="metric-label">Accounts with COACH role</div></div><div class="card"><div class="metric-label">Active coaches</div><div class="metric">'+active.length+'</div><div class="metric-label">Active role status</div></div><div class="card"><div class="metric-label">Training groups</div><div class="metric">'+groups.length+'</div><div class="metric-label">Groups found in student records</div></div><div class="card"><div class="metric-label">Students with coach data</div><div class="metric">'+assigned.length+'</div><div class="metric-label">Existing assignment fields only</div></div></div><h2 style="margin:24px 0 12px">Active Coach Directory</h2><div class="grid">'+(coachCards||'<div class="card"><p class="muted">No active coach accounts were found.</p></div>')+'</div><h2 style="margin:24px 0 12px">Training Groups</h2><div class="tablebox"><table><thead><tr><th>Group</th><th>Total students</th><th>Active students</th></tr></thead><tbody>'+(groupRows||'<tr><td colspan="3">No training group information is recorded yet.</td></tr>')+'</tbody></table></div><div class="card" style="margin-top:16px"><b>Assignment management</b><p class="muted" style="line-height:1.6;margin:8px 0 0">This release provides a live coach and group overview. The current student API does not yet support saving coach or training-group assignments, so this screen does not create or change assignments. The next backend update must add admin-only assignment endpoints and audit history before those controls are enabled.</p></div>';
+  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Assign students to active coaches and organize training groups. All changes are audited.</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Refresh</button></div><div class="grid"><div class="card"><div class="metric-label">Active coaches</div><div class="metric">'+coaches.length+'</div></div><div class="card"><div class="metric-label">Student records</div><div class="metric">'+students.length+'</div></div><div class="card"><div class="metric-label">Assigned students</div><div class="metric">'+assigned.length+'</div></div><div class="card"><div class="metric-label">Training groups</div><div class="metric">'+groups.size+'</div></div></div><div class="card" style="margin-top:18px"><b>Student assignment management</b><p class="muted" style="margin:6px 0 14px">Choose an active coach, enter a group name, and save. Leave coach unassigned to remove an assignment.</p><div class="tablebox"><table><thead><tr><th>Student</th><th>Coach</th><th>Training group</th><th>Action</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">No student records found.</td></tr>')+'</tbody></table></div></div>';
+  students.forEach(st=>{const id=String(st.studentId||''),select=document.getElementById('assignCoach_'+id);if(select)select.value=st.coachUid||'';});
  }catch(e){
-  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Live directory</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Retry</button></div><div class="card"><p class="muted">'+esc(e.message||'Could not load coach information.')+'</p></div>';
+  el.innerHTML='<div class="pagehead"><div><h1>Coaches & Training Groups</h1><p class="muted">Administrator-controlled assignments</p></div><button class="btn" onclick="loadCoachDirectory()">↻ Retry</button></div><div class="card"><b>Assignment service unavailable</b><p class="muted" style="line-height:1.6">'+esc(e.message||'The assignment API is not available yet.')+'</p><p class="muted">The secure Cloudflare backend endpoint must be added and deployed before assignment changes can be saved.</p></div>';
  }
 }
 async function loadStaffRoles(){
