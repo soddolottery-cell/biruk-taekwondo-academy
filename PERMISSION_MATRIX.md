@@ -91,3 +91,20 @@ The current unit tests use mocked Firestore/helper functions. They validate rout
 - [ ] Verify registration approval and student ID allocation permissions.
 - [ ] Run role-based negative tests against a staging environment.
 - [ ] Complete production-safe regression tests before any backend changes.
+
+
+## Staff portal frontend authentication review — 18 Dec 2026
+
+This review inspected the current branch's `login.html` and `index.html` without changing production code.
+
+- The login page calls `POST /auth/login`, receives a Firebase ID token, and stores it in session storage as `bt_admin_token`.
+- After login, the page calls `GET /students?limit=1` as an account check. This confirms that the token can access that endpoint, but the frontend does not receive or display a verified staff role from this response.
+- The dashboard checks for a stored token and sends it as a bearer token on API calls. A 401 clears the session; a 403 is displayed as a permission error.
+- The dashboard navigation is currently rendered as a common static navigation. The inspected frontend does not first fetch a verified staff session/role and hide or disable role-inappropriate navigation items.
+- The avatar is derived from the stored email, not a verified display name or role.
+
+### Required next implementation step
+
+Before adding frontend role-based navigation, expose or reuse a server-verified staff session endpoint that returns only the authenticated user's UID, active status, and allowed role. Do not infer role from email, browser storage, a client-supplied role, or Firebase token claims unless the Worker explicitly verifies those claims. Keep Worker route authorization authoritative; frontend navigation is only a usability layer.
+
+The complete Worker source for the latest staged version was not available through the version metadata endpoint during this review. Therefore no new session endpoint or Worker version was authored in this step; adding one without the exact latest source would risk overwriting staged changes. Existing production behavior was not changed.
