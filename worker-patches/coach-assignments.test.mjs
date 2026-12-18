@@ -1,0 +1,173 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
+import { randomUUID } from 'node:crypto';
+
+const patch = await readFile(new URL('./coach-assignments.js', import.meta.url), 'utf8');
+
+function makeHarness(options = {}) {
+  const state = {
+    role: options.role || 'ADMIN',
+    studentDoc: options.studentDoc || {
+      name: 'projects/test/databases/(default)/documents/students/12345',
+      updateTime: '2026-12-18T05:00:00.000000Z',
+      fields: { studentId: '12345', name: 'Sample Student', currentBelt: 'WHITE', status: 'ACTIVE', coachUid: 'old-coach', coachName: 'Old Coach', trainingGroup: 'Morning' }
+    },
+    coachDoc: options.coachDoc || {
+      name: 'projects/test/databases/(default)/documents/userRoles/coach-1',
+      fields: { role: 'COACH', status: 'ACTIVE', email: 'coach@example.test', displayName: 'Test Coach' }
+    },
+    roleDocs: options.roleDocs || [
+      { name: 'projects/test/documents/userRoles/coach-1', fields: { role: 'COACH', status: 'ACTIVE', email: 'coach@example.test', displayName: 'Test Coach' } },
+      { name: 'projects/test/documents/userRoles/coach-2', fields: { role: 'COACH', status: 'INACTIVE', email: 'inactive@example.test', displayName: 'Inactive Coach' } },
+      { name: 'projects/test/documents/userRoles/staff-1', fields: { role: 'REGISTRATION_OFFICER', status: 'ACTIVE', email: 'staff@example.test' } }
+    ],
+    studentDocs: options.studentDocs || [
+      { name: 'projects/test/documents/students/12345', fields: { studentId: '12345', name: 'Sample Student', currentBelt: 'WHITE', status: 'ACTIVE', coachUid: 'old-coach', trainingGroup: 'Morning', privatePhone: '+251900000000' } }
+    ],
+    auditDocs: options.auditDocs || [],
+    auditWrites: [],
+    patchRequest: null,
+    fetchStatus: options.fetchStatus ?? 200,
+    failAudit: options.failAudit ?? false,
+    getCalls: []
+  };
+
+  const helpers = {
+    requireAuthorized: async () => ({ role: state.role, user: { uid: 'admin-uid' }, accessToken: 'test-access-token' }),
+    firestoreListAll: async (_env, _token, collection) => {
+      if (collection === 'userRoles') return state.roleDocs;
+      if (collection === 'students') return state.studentDocs;
+      if (collection === 'studentAssignmentAudit') return state.auditDocs;
+      return [];
+    },
+    firestoreGet: async (_env, _token, path) => {
+      state.getCalls.push(path);
+      if (path === 'students/12345') return state.studentDoc;
+      if (path === 'userRoles/coach-1') return state.coachDoc;
+      return null;
+    },
+    firestoreCreate: async (_env, _token, collection, id, fields) => {
+      if (state.failAudit) throw new Error('Simulated audit write failure');
+      state.auditWrites.push({ collection, id, fields });
+      return { name: collection + '/' + id };
+    },
+    firestoreBase: () => 'https://firestore.example/v1',
+    firestoreFields: value => value,
+    parseFields: value => value || {},
+    studentFromDocument: document => ({ ...(document.fields || {}), studentId: document.fields?.studentId || document.name.split('/').pop() }),
+    json: (body, status = 200) => ({ status, body }),
+    fetch: async (url, init) => {
+      state.patchRequest = { url: String(url), init };
+      return { ok: state.fetchStatus >= 200 && state.fetchStatus < 300, status: state.fetchStatus, text: async () => 'simulated Firestore error' };
+    },
+    URL,
+    crypto: { randomUUID },
+    console: { error: () => {} }
+  };
+
+  const route = new Function('request', 'env', 'path', 'method', ...Object.keys(helpers), patch);
+  return {
+    state,
+    call: (path, method, body = {}) => route(
+      { json: async () => body },
+      { FIREBASE_PROJECT_ID: 'test-project' },
+      path,
+      method,
+      ...Object.values(helpers)
+    )
+  };
+}
+
+test('assignment directory exposes only active coaches and a limited student projection', async () => {
+  const h = makeHarness();
+  const result = await h.call('/admin/student-assignments', 'GET');
+  assert.equal(result.status, 200);
+  assert.equal(result.body.coaches.length, 1);
+  assert.equal(result.body.coaches[0].uid, 'coach-1');
+  assert.equal(result.body.students.length, 1);
+  assert.equal(result.body.students[0].studentId, '12345');
+  assert.equal(result.body.students[0].privatePhone, undefined);
+});
+
+test('non-admin users cannot read the assignment directory', async () => {
+  const h = makeHarness({ role: 'COACH' });
+  const result = await h.call('/admin/student-assignments', 'GET');
+  assert.equal(result.status, 403);
+});
+
+test('admin assignment updates use a Firestore precondition and write an audit record', async () => {
+  const h = makeHarness();
+  const result = await h.call('/admin/student-assignments/12345', 'PUT', {
+    coachUid: 'coach-1',
+    trainingGroup: 'Evening'
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.success, true);
+  assert.equal(h.state.auditWrites.length, 1);
+  assert.equal(h.state.auditWrites[0].collection, 'studentAssignmentAudit');
+  assert.equal(h.state.auditWrites[0].fields.previousCoachName, 'Old Coach');
+  assert.equal(h.state.auditWrites[0].fields.newCoachName, 'Test Coach');
+  assert.equal(h.state.auditWrites[0].fields.newTrainingGroup, 'Evening');
+
+  const savedUrl = new URL(h.state.patchRequest.url);
+  assert.equal(savedUrl.searchParams.get('currentDocument.updateTime'), h.state.studentDoc.updateTime);
+  assert.deepEqual(savedUrl.searchParams.getAll('updateMask.fieldPaths').sort(), [
+    'assignmentUpdatedAt', 'assignmentUpdatedBy', 'coachEmail', 'coachName', 'coachUid', 'trainingGroup'
+  ].sort());
+});
+
+test('assignment update rejects malformed student IDs before database access', async () => {
+  const h = makeHarness();
+  const result = await h.call('/admin/student-assignments/123', 'PUT', { coachUid: 'coach-1' });
+  assert.equal(result.status, 400);
+  assert.equal(h.state.getCalls.length, 0);
+});
+
+test('assignment update rejects inactive coach accounts', async () => {
+  const h = makeHarness({
+    coachDoc: { name: 'userRoles/coach-1', fields: { role: 'COACH', status: 'INACTIVE' } }
+  });
+  const result = await h.call('/admin/student-assignments/12345', 'PUT', { coachUid: 'coach-1' });
+  assert.equal(result.status, 400);
+  assert.equal(h.state.auditWrites.length, 0);
+});
+
+test('concurrent student edits return 409 and do not write an audit entry', async () => {
+  const h = makeHarness({ fetchStatus: 412 });
+  const result = await h.call('/admin/student-assignments/12345', 'PUT', { coachUid: 'coach-1' });
+  assert.equal(result.status, 409);
+  assert.equal(h.state.auditWrites.length, 0);
+});
+
+test('audit write failure is reported as a partial save, not a success', async () => {
+  const h = makeHarness({ failAudit: true });
+  const result = await h.call('/admin/student-assignments/12345', 'PUT', { trainingGroup: 'Evening' });
+  assert.equal(result.status, 502);
+  assert.match(result.body.error, /Assignment saved but audit confirmation failed/);
+});
+
+test('assignment audit endpoint is admin-only and returns newest 200 records', async () => {
+  const auditDocs = Array.from({ length: 205 }, (_, i) => ({
+    name: 'studentAssignmentAudit/audit-' + i,
+    fields: { changedAt: new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString(), studentId: String(10000 + i) }
+  }));
+  const h = makeHarness({ auditDocs });
+  const result = await h.call('/admin/student-assignment-audit', 'GET');
+  assert.equal(result.status, 200);
+  assert.equal(result.body.entries.length, 200);
+  assert.ok(result.body.entries[0].changedAt > result.body.entries[199].changedAt);
+
+  const denied = makeHarness({ role: 'REGISTRATION_OFFICER', auditDocs });
+  assert.equal((await denied.call('/admin/student-assignment-audit', 'GET')).status, 403);
+});
+
+test('admin dashboard inline JavaScript parses and assignment audit UI is present', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new Script(scripts[0][1], { filename: 'index.html inline script' }));
+  assert.match(html, /async function saveStudentAssignment\\(studentId\\)/);
+  assert.match(html, /Recent assignment history/);
+});
