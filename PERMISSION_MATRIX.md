@@ -24,6 +24,20 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 | Manual payment recording | Admin-authenticated endpoint | Validates period, amount, payment method and payment-period lock; writes payment and audit records atomically |
 | Telegram Admin | Verified Telegram Web App init data plus active admin mapping | Rejects unlinked/inactive Telegram accounts |
 
+## Staged belt and coach administration routes — not production
+
+The following routes are included in Cloudflare Worker version **202** for pre-release testing. Version 202 is uploaded but not deployed; production remains on version 199. These controls must not be treated as active in production until a separately approved deployment is completed.
+
+| Route | Required role | Control |
+|---|---|---|
+| `POST /admin/student-belt-promotions/:studentId` | ADMIN | Requires explicit Master Coach approval confirmation, exactly one next belt in the configured progression, active student status, matching expected current belt, and Firestore update-time precondition; creates `studentBeltPromotionAudit` entry |
+| `GET /admin/student-belt-promotion-audit` | ADMIN | Returns the latest 200 promotion audit records |
+| `GET /admin/student-assignments` | ADMIN | Returns active coaches and a limited student assignment projection |
+| `PUT /admin/student-assignments/:studentId` | ADMIN | Validates active COACH account and records coach/group changes in `studentAssignmentAudit` |
+| `GET /admin/student-assignment-audit` | ADMIN | Returns the latest 200 assignment audit records |
+
+The current unit tests use mocked Firestore/helper functions. They validate route decisions and data shaping, but do not prove the live Firebase credentials, Firestore rules, or browser sign-in flow. Authenticated integration tests remain a release gate.
+
 ## Data ownership and access rules for the upgrade
 
 | Data | Student | Registration Officer | Student Admin | Coach | Admin |
@@ -33,7 +47,7 @@ This matrix is based on the current Cloudflare Worker source inspection. It reco
 | New registration application | Create own application | Review/approve per current workflow (verify exact route) | No approval permission unless explicitly granted | No | Authorized |
 | Fee status/history | Own only | Read if needed for intake (verify) | No payment decision permission | No | Authorized |
 | Payment receipt | Submit own receipt | No approval | No approval | No | Review/approve/reject |
-| Belt promotion | Read own | No | No | Proposed/record only if assigned and explicitly authorized (verify) | Authorized |
+| Belt promotion | Read own | No | No | No | ADMIN-only approval; Master Coach approval must be confirmed and each promotion is audited |
 | Exam results | Own published results | No | No | Assigned students only (verify) | Create, grade and publish |
 | Staff roles | Deny | Deny | Deny | Deny | Manage with audit |
 
