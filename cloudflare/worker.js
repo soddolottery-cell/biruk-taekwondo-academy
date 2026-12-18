@@ -1466,8 +1466,9 @@ async function verifyTelegramWebAppInitData(initData, env) {
   if (!/^[a-f0-9]{64}$/.test(receivedHash) || !Number.isInteger(authDate) || authDate > now + 60 || now - authDate > 3600) throw new Error('Telegram session expired. Close and reopen the portal.');
   const checkString = [...params.entries()].filter(([key]) => key !== 'hash').sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0).map(([key,value]) => key+'='+value).join('\n');
   const encoder = new TextEncoder();
-  const botTokenKey = await crypto.subtle.importKey('raw', encoder.encode(env.TELEGRAM_BOT_TOKEN), {name:'HMAC',hash:'SHA-256'}, false, ['sign']);
-  const secret = await crypto.subtle.sign('HMAC', botTokenKey, encoder.encode('WebAppData'));
+  // Telegram Web App validation: secret_key = HMAC_SHA256("WebAppData", bot_token).
+  const webAppDataKey = await crypto.subtle.importKey('raw', encoder.encode('WebAppData'), {name:'HMAC',hash:'SHA-256'}, false, ['sign']);
+  const secret = await crypto.subtle.sign('HMAC', webAppDataKey, encoder.encode(env.TELEGRAM_BOT_TOKEN));
   const dataKey = await crypto.subtle.importKey('raw', secret, {name:'HMAC',hash:'SHA-256'}, false, ['sign']);
   const digest = new Uint8Array(await crypto.subtle.sign('HMAC', dataKey, encoder.encode(checkString)));
   const expectedHash = Array.from(digest, byte => byte.toString(16).padStart(2,'0')).join('');
