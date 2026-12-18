@@ -49,3 +49,13 @@ See:
 - Database: Firestore.
 
 Do not commit API keys, service-account JSON, bot tokens, passwords, or other secrets.
+
+
+## Premium Telegram Mini App
+
+The student portal is served inside Telegram from the existing Worker route `/portal`. The premium navy-and-gold student interface uses the existing signed Telegram authentication flow and `GET /student/me`; students do not enter a Student ID or PIN to open the Mini App.
+
+- Student UI: `student-mini-app/index.html`
+- Deployed Worker source: `cloudflare/worker.js`
+- Pre-change Worker backup: `backups/biruk-taekwondo-api-before-premium-portal-2026-12-18.js`
+- Integration and real-device test checklist: `TELEGRAM_MINI_APP_INTEGRATION.md`
