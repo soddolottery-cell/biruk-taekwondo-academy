@@ -1,45 +1,51 @@
 # Biruk Taekwondo Academy
 
-A digital management platform for Biruk Taekwondo Academy.
+A digital management platform for Biruk Taekwondo Academy, combining a student Telegram bot and Mini App, an academy Admin Portal, and a Cloudflare Worker / Firestore backend.
 
-## Product goals
+## Current platform
 
-Provide a secure, mobile-friendly system for academy administration, coaching, student self-service, and Telegram communication.
+- **Student Telegram bot** — student registration, account linking, profile, fees and payment workflows, belt progress, notifications, and published examination results.
+- **Student Mini App** — mobile student portal for academy information and self-service.
+- **Admin Portal** — dashboard, student directory and profiles, fees and payments, examinations, staff roles, and settings.
+- **Backend** — Cloudflare Worker with Firestore integration.
 
-## User roles
+## Product principles
 
-- **Admin** — manage students, staff accounts, tuition fees, attendance oversight, reports, grading, and academy settings.
-- **Coach** — record attendance, manage training sessions, track student progress, and submit belt-grading assessments.
-- **Student** — view profile, attendance, training schedule, belt progress, tuition status, and payment evidence.
+- Student-first, simple and mobile-friendly.
+- Premium navy, white and restrained gold visual identity.
+- Short labels, clear status indicators, and predictable navigation.
+- Server-side authorization for all protected operations.
+- Telegram Web App identity must be validated on the server.
+- Keep student and payment records private.
+- Preserve existing production data and integrations during upgrades.
 
-## Core modules
+## Upgrade scope
 
-1. Authentication and role-based authorization
-2. Student registration and profiles
-3. Coach and staff management
-4. Attendance and training schedules
-5. Tuition fees and payment evidence
-6. Belt progression and grading
-7. Telegram bot notifications and secure account linking
-8. Admin dashboard and reports
+The platform is being upgraded in five phases:
 
-## Development principles
+1. System audit, security baseline, and design foundation.
+2. Telegram bot and student registration.
+3. Student Mini App redesign.
+4. Admin Portal and academy operations.
+5. Quality assurance, security, and production release.
 
-- Keep development and production environments separate.
-- Never commit API keys, service-account JSON, bot tokens, passwords, or other secrets.
-- Enforce authorization on the server for every protected operation.
-- Validate Telegram Web App data on the server; never trust client-supplied identity fields.
-- Test changes before deploying to production.
-- Preserve existing production data and behavior unless a change is explicitly reviewed.
+See:
+- [Five-phase upgrade plan](PROJECT_UPGRADE_PLAN.md)
+- [Phase 1 system audit](SYSTEM_AUDIT.md)
 
-## Project status
+## Scope guardrails
 
-The repository is initialized, but the application source and framework configuration have not yet been added. Implementation should begin after the existing frontend/backend source is located or supplied.
+- Keep the existing Firebase / Firestore project and Cloudflare Worker integration.
+- Preserve existing student IDs, payment history, staff roles, and Worker bindings.
+- No destructive database migration without explicit approval.
+- Do not change real student or payment records during development.
+- No unnecessary features, public social feed, gamification, or unrelated modules.
+- Treat a feature as complete only after source validation and practical end-to-end testing.
 
-## Next development steps
+## Deployment
 
-1. Add the existing application source and document its framework.
-2. Review authentication and Admin / Coach / Student authorization.
-3. Audit student registration, attendance, fees, and payment evidence flows.
-4. Review Telegram bot account linking and message text.
-5. Add automated tests and a safe deployment workflow.
+- Student/Admin website: GitHub Pages.
+- API and Telegram webhook: Cloudflare Worker.
+- Database: Firestore.
+
+Do not commit API keys, service-account JSON, bot tokens, passwords, or other secrets.
