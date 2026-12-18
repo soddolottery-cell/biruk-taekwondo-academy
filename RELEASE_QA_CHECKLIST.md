@@ -5,7 +5,7 @@ This checklist is the manual release gate for the current development branch. Au
 ## Environment and safety
 
 - [ ] Confirm the test is using the intended staging/preview Worker, not the production Worker.
-- [ ] Confirm the Worker version under test is version 204 (or a later approved staged version).
+- [ ] Confirm the Worker version under test is version 205 (or a later approved staged version).
 - [ ] Use a dedicated test administrator, coach, and student record.
 - [ ] Do not use real student/payment records for write tests.
 - [ ] Never share passwords, one-time codes, Firebase tokens, or Telegram bot tokens in chat or screenshots.
@@ -63,7 +63,7 @@ This checklist is the manual release gate for the current development branch. Au
 The automated suite validates route behavior with mocked dependencies, including role checks, validation, atomic Firestore commit payloads, conflict handling, and frontend script parsing. It does **not** prove live Firebase permissions, real Telegram authentication, or authenticated end-to-end behavior against the staged Worker. Those require the manual staging checks above.
 
 
-## Telegram language and menu experience — staged Worker version 204
+## Telegram language and menu experience — staged Worker version 205
 
 - [ ] Verify English, Amharic, and Afaan Oromoo can each be selected and the preference is retained after reopening the bot.
 - [ ] Verify the language-selection alert and confirmation use the selected language.
@@ -78,4 +78,20 @@ The automated suite validates route behavior with mocked dependencies, including
 - [ ] Confirm version 204 remains staged only; production deployment traffic is not changed.
 
 Version 204 ID: `f8603268-6ed4-421e-a6ab-1856384d72ce`.
+
+Version 205 ID: `92942b8f-c69f-414b-a4d6-f25aaed207b0`.
 Preview flag reported by Cloudflare: `has_preview: true`. No authenticated Telegram end-to-end test has been performed yet.
+
+
+## Student account, phone verification, OTP, and payment prompts — staged Worker version 205
+
+- [ ] Test the existing-student phone-sharing prompt and own-contact validation in English, Amharic, and Afaan Oromoo.
+- [ ] Test missing, invalid, duplicate, and already-linked student records; verify the correct localized guidance appears.
+- [ ] Test Student ID entry errors and password-login prompts in all three languages.
+- [ ] Test OTP verification, expiry, retry-limit, password creation, confirmation, and mismatch messages in all three languages.
+- [ ] Test payment-for-another-student ID validation, missing payment accounts, bank-reference/receipt instructions, and cancellation in all three languages.
+- [ ] Confirm OTPs and passwords are not exposed in logs or shared screenshots. Use only dedicated test accounts.
+- [ ] Confirm existing student linking, OTP expiry, attempt limits, and payment submission rules remain unchanged.
+- [ ] Confirm version 205 remains staged only; production deployment traffic is not changed.
+
+Version 205 adds localized common student login, contact verification, OTP/password, and payment guidance. It has not been tested end-to-end with a live Telegram test account.
