@@ -54,4 +54,13 @@ Do not commit API keys, service-account JSON, bot tokens, passwords, or other se
 
 ## Development status
 
-The current development branch includes improvements to reporting, belt progression and audit history, and coach/training-group assignments. The new coach-assignment and belt-promotion backend APIs are staged in Cloudflare Worker version 203 and remain undeployed pending authenticated integration testing and release approval. See the [release QA checklist](RELEASE_QA_CHECKLIST.md) for the manual staging and release gates.
+The current development branch includes live dashboard reporting, belt progression and audit history, coach/training-group assignments, improved API error handling, and a hardened staff login flow. The login page now handles network failures and unreadable/non-JSON API responses without exposing a raw JSON parser error; it stores the session token only after the academy access check succeeds.
+
+### Cloudflare Worker release state
+
+- **Version 203:** admin-only coach assignment and belt promotion/audit APIs.
+- **Versions 204–209:** Telegram bot localization improvements, including language menus and prompts, student login/OTP and payment prompts, registration fields and review summaries, localized help and Student Portal launch, and language-aware payment approval/rejection notifications.
+- **Production:** Worker version **199** was verified at 100% traffic during the 18 December 2026 review. Staged versions 203–209 have not been deployed.
+- Cloudflare reports preview capability for the staged versions, but authenticated Telegram, Firestore, and browser end-to-end testing has not yet been completed. A preview flag is not treated as proof that a feature passed QA.
+
+See the [release QA checklist](RELEASE_QA_CHECKLIST.md) for test cases and release gates. The draft pull request remains open and unmerged. No production deployment has been performed.
