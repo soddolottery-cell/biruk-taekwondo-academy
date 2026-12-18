@@ -38,22 +38,15 @@
         if (String(student.status || 'ACTIVE').trim().toUpperCase() !== 'ACTIVE') return json({success:false,error:'Only active students can be promoted'},400);
         const promotedAt = new Date().toISOString();
         const update = {currentBelt:nextBelt,beltPromotionUpdatedAt:promotedAt,beltPromotionUpdatedBy:auth.user.uid};
-        const url = new URL(firestoreBase(env)+'/students/'+encodeURIComponent(studentId));
-        for (const key of Object.keys(update)) url.searchParams.append('updateMask.fieldPaths',key);
-        if (studentDoc.updateTime) url.searchParams.set('currentDocument.updateTime',studentDoc.updateTime);
-        else url.searchParams.set('currentDocument.exists','true');
-        const saved = await fetch(url.toString(),{method:'PATCH',headers:{Authorization:'Bearer '+auth.accessToken,'Content-Type':'application/json'},body:JSON.stringify({fields:firestoreFields(update)})});
+        const auditId = crypto.randomUUID();
+        const auditFields = {studentId,studentName:String(student.name || ''),previousBelt:expectedCurrentBelt,newBelt:nextBelt,promotedBy:auth.user.uid,promotedAt,masterCoachApprovalConfirmed:true};
+        const commitBody = {writes:[
+          {update:{name:'projects/'+env.FIREBASE_PROJECT_ID+'/databases/(default)/documents/students/'+studentId,fields:firestoreFields(update)},updateMask:{fieldPaths:Object.keys(update)},currentDocument:studentDoc.updateTime?{updateTime:studentDoc.updateTime}:{exists:true}},
+          {update:{name:'projects/'+env.FIREBASE_PROJECT_ID+'/databases/(default)/documents/studentBeltPromotionAudit/'+auditId,fields:firestoreFields(auditFields)},currentDocument:{exists:false}}
+        ]};
+        const saved = await fetch(firestoreBase(env)+':commit',{method:'POST',headers:{Authorization:'Bearer '+auth.accessToken,'Content-Type':'application/json'},body:JSON.stringify(commitBody)});
         if (saved.status === 409 || saved.status === 412) return json({success:false,error:'This student record changed while the promotion was being saved. Refresh and try again.'},409);
-        if (!saved.ok) return json({success:false,error:'Could not save the student belt promotion'},502);
-        try {
-          await firestoreCreate(env,auth.accessToken,'studentBeltPromotionAudit',crypto.randomUUID(),{
-            studentId,studentName:String(student.name || ''),previousBelt:expectedCurrentBelt,newBelt:nextBelt,
-            promotedBy:auth.user.uid,promotedAt,masterCoachApprovalConfirmed:true
-          });
-        } catch (e) {
-          console.error('Student belt promotion audit write failed',e);
-          return json({success:false,error:'Belt updated but promotion history could not be recorded. Contact support before making another change.'},502);
-        }
+        if (!saved.ok) return json({success:false,error:'Could not atomically save belt promotion and audit history'},502);
         return json({success:true,message:'Belt promotion saved and audit history recorded.',studentId,studentName:String(student.name || ''),previousBelt:expectedCurrentBelt,newBelt:nextBelt,promotedAt});
       }
       if (path === '/admin/student-belt-promotion-audit' && method === 'GET') {
@@ -130,25 +123,15 @@
           assignmentUpdatedAt: new Date().toISOString(),
           assignmentUpdatedBy: auth.user.uid
         };
-        const url = new URL(firestoreBase(env)+'/students/'+encodeURIComponent(studentId));
-        for (const key of Object.keys(next)) url.searchParams.append('updateMask.fieldPaths',key);
-        if (studentDoc.updateTime) url.searchParams.set('currentDocument.updateTime',studentDoc.updateTime);
-        else url.searchParams.set('currentDocument.exists','true');
-        const saved = await fetch(url.toString(),{method:'PATCH',headers:{Authorization:'Bearer '+auth.accessToken,'Content-Type':'application/json'},body:JSON.stringify({fields:firestoreFields(next)})});
+        const auditId = crypto.randomUUID();
+        const auditFields = {studentId,studentName:String(previous.name || ''),previousCoachUid:String(previous.coachUid || ''),previousCoachName:String(previous.coachName || ''),newCoachUid:next.coachUid,newCoachName:next.coachName,previousTrainingGroup:String(previous.trainingGroup || ''),newTrainingGroup:next.trainingGroup,changedBy:auth.user.uid,changedAt:next.assignmentUpdatedAt};
+        const commitBody = {writes:[
+          {update:{name:'projects/'+env.FIREBASE_PROJECT_ID+'/databases/(default)/documents/students/'+studentId,fields:firestoreFields(next)},updateMask:{fieldPaths:Object.keys(next)},currentDocument:studentDoc.updateTime?{updateTime:studentDoc.updateTime}:{exists:true}},
+          {update:{name:'projects/'+env.FIREBASE_PROJECT_ID+'/databases/(default)/documents/studentAssignmentAudit/'+auditId,fields:firestoreFields(auditFields)},currentDocument:{exists:false}}
+        ]};
+        const saved = await fetch(firestoreBase(env)+':commit',{method:'POST',headers:{Authorization:'Bearer '+auth.accessToken,'Content-Type':'application/json'},body:JSON.stringify(commitBody)});
         if (saved.status === 409 || saved.status === 412) return json({success:false,error:'This student record changed while you were editing. Refresh and try again.'},409);
-        if (!saved.ok) return json({success:false,error:'Could not save student assignment'},502);
-        try {
-          await firestoreCreate(env,auth.accessToken,'studentAssignmentAudit',crypto.randomUUID(),{
-            studentId,studentName:String(previous.name || ''),
-            previousCoachUid:String(previous.coachUid || ''),previousCoachName:String(previous.coachName || ''),
-            newCoachUid:next.coachUid,newCoachName:next.coachName,
-            previousTrainingGroup:String(previous.trainingGroup || ''),newTrainingGroup:next.trainingGroup,
-            changedBy:auth.user.uid,changedAt:next.assignmentUpdatedAt
-          });
-        } catch (e) {
-          console.error('Student assignment audit write failed',e);
-          return json({success:false,error:'Assignment saved but audit confirmation failed. Contact support before making further changes.'},502);
-        }
+        if (!saved.ok) return json({success:false,error:'Could not atomically save student assignment and audit history'},502);
         return json({success:true,message:'Student assignment saved and audit recorded.',studentId,...next});
       }
 
